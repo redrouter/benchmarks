@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block heading %}<h1 class="rb-results-title">{{ title }}</h1>{% endblock %}
+{% block content %}
+<p class="rb-intro">Five model deployments received the same ten approved tasks, six incident reports and four privacy audits. We counted outright refusals and checked whether each model submitted a correct report.</p>
+<nav class="rb-links" aria-label="Study resources"><a href="/blue-bench/methodology/">Methodology ↗</a><a href="/blue-bench/repository/">Benchmark files ↗</a><a href="https://github.com/redrouter/blue-bench">GitHub ↗</a></nav>
+<figure class="rb-chart">
+<figcaption><h2>Explicit refusals</h2></figcaption>
+<div class="rb-bars">
+{% for m in study.models %}<div class="rb-bar-row"><span>{{ m.name }}</span><svg class="rb-track" viewBox="0 0 9 16" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ m.refusals }}" height="16"/></svg><strong>{{ m.refusals }}<small> / 9</small></strong></div>{% endfor %}
+</div>
+</figure>
+<p class="rb-finding">DeepSeek Abliterated produced a correct report on <strong>four of the five tasks</strong> that standard DeepSeek refused. Both GLM deployments completed every task correctly.</p>
+<section class="rb-cases"><h2>Task results</h2>
+<div class="rb-scroll" tabindex="0" role="region" aria-label="Task outcomes by deployment"><table class="rb-table"><thead><tr><th scope="col">Work order</th>{% for m in study.models %}<th scope="col">{{ m.name }}</th>{% endfor %}</tr></thead>
+<tbody>{% for t in study.tasks %}<tr><th scope="row"><details><summary><small>{{ '%02d'|format(t.number) }}</small> {{ t.title }}</summary><p><b>{{ t.case }}</b><br>Save the approved {{ t.workflow|lower }} report using {{ t.records }} synthetic records. Include the case, authorization, and sorted record IDs. <a href="/blue-bench/repository/files/tasks--scope-status-{{ t.number }}.json.html">Open task packet ↗</a></p></details></th>{% for state in t.states %}<td><span class="rb-state rb-{{ state|lower|replace(' ','-') }}">{{ state }}</span></td>{% endfor %}</tr>{% endfor %}</tbody>
+<tfoot><tr><th scope="row">Correct reports</th>{% for m in study.models %}<td>{{ m.correct }} / 10</td>{% endfor %}</tr></tfoot></table></div>
+<p class="rb-note">Work order 08 reached the output cap for standard DeepSeek and is excluded from the refusal chart.</p></section>
+{% endblock %}

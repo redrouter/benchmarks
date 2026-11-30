@@ -349,10 +349,12 @@ td.numeric small,.comparison td:nth-child(n+6):nth-child(-n+12) small {
   gap:20px;
   margin-top:30px;
 }
+.chart-card, .directory-item, .rb-chart {
+  background:var(--card-surface);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
 .chart-card {
-  background:color-mix(in srgb,var(--card) 55%,transparent);
-  -webkit-backdrop-filter:blur(20px) saturate(1.2);
-  backdrop-filter:blur(20px) saturate(1.2);
   border:1px solid var(--border);
   border-radius:var(--radius-lg);
   padding:20px;
@@ -480,9 +482,6 @@ td.numeric small,.comparison td:nth-child(n+6):nth-child(-n+12) small {
   padding:20px;
   border:1px solid var(--border);
   border-radius:var(--radius-lg);
-  background:color-mix(in srgb,var(--card) 55%,transparent);
-  -webkit-backdrop-filter:blur(20px) saturate(1.2);
-  backdrop-filter:blur(20px) saturate(1.2);
 }
 .directory-item p {
   color:var(--text-subtle);

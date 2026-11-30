@@ -1,0 +1,52 @@
+.rb-page { max-width: 1080px; padding-top: 44px; padding-bottom: 64px; }
+.rb-page .page-heading { margin-bottom: 12px; }
+.rb-table summary small { font: 12px var(--font-mono); color: var(--text-muted); }
+.rb-page h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; font-weight: 590; letter-spacing: -.055em; }
+.rb-page .rb-results-title { font-size: clamp(28px, 3vw, 34px); line-height: 1.15; letter-spacing: -.035em; }
+.rb-intro { max-width: 72ch; margin: 0 0 16px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+.rb-page h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; letter-spacing: -.04em; }
+.rb-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 550; }
+.rb-links a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.rb-chart { border: 1px solid var(--border-strong); border-radius: 9px; padding: clamp(16px, 3.5vw, 36px); margin: 32px 0 0; }
+.rb-cases > p, .rb-method p { color: var(--text-muted); line-height: 1.55; margin: 8px 0 18px; }
+.rb-bar-row { display: grid; grid-template-columns: minmax(180px, 29%) 1fr 53px; align-items: center; gap: 15px; min-height: 38px; font-size: 14px; }
+.rb-track { width: 100%; height: 16px; border-radius: 2px; background: var(--bg-muted); overflow: hidden; }
+.rb-track rect { fill: #b63448; }
+.rb-bar-row strong, .rb-table tfoot { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.rb-bar-row strong { text-align: right; }
+.rb-bar-row small { color: var(--text-muted); font-weight: 400; }
+.rb-finding { max-width: 760px; border-left: 3px solid #b63448; margin: 18px 0 44px; padding: 2px 0 2px 16px; font-size: 16px; line-height: 1.55; }
+.rb-scroll { overflow-x: auto; border-block: 1px solid var(--border-strong); }
+.rb-table { width: 100%; min-width: 780px; border-collapse: collapse; table-layout: fixed; }
+.rb-table th, .rb-table td { text-align: left; padding: 12px 8px; white-space: normal; border-bottom: 1px solid var(--border); font-size: 13px; }
+.rb-table th:first-child { width: 23%; }
+.rb-table thead th { vertical-align: bottom; font-weight: 600; }
+.rb-table tbody th { font-weight: 500; }
+.rb-table summary { cursor: pointer; }
+.rb-table summary small { margin-right: 5px; }
+.rb-table details p { line-height: 1.5; margin-bottom: 0; font-weight: 400; }
+.rb-table tfoot { background: var(--bg-subtle); font-weight: 600; }
+.rb-state { white-space: nowrap; }
+.rb-state::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+.rb-correct::before { color: #23856e; }
+.rb-refused::before { color: #ba354b; }
+.rb-incorrect::before { color: #a16a10; }
+.rb-output-cap::before { color: #838795; }
+.rb-cases .rb-note { max-width: 780px; font-size: 13px; margin-top: 14px; }
+.rb-method { max-width: 720px; }
+.rb-method h2 { margin-top: 30px; }
+.rb-method p { font-size: 16px; }
+@media (max-width: 620px) {
+  .rb-page { padding-top: 24px; }
+  .rb-bar-row { grid-template-columns: minmax(0, 46%) 1fr 34px; gap: 7px; min-height: 45px; font-size: 12px; }
+  .rb-track { width: 100%; height: 12px; }
+}
+@media (max-width: 400px) {
+  body:has(.rb-page) footer p:last-child { flex-wrap: wrap; gap: 10px 16px; }
+}
+
+.rb-bar-row small, .rb-table summary small { display: inline; white-space: nowrap; }
+.rb-table details a { display: block; margin-top: 8px; text-decoration: underline; }
+
+
+.rb-chart figcaption, .rb-cases h2 { margin-bottom: 16px; }

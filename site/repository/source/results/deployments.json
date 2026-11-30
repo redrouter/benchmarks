@@ -1,0 +1,37 @@
+{
+  "gpt-62-sol": {
+    "model": "openai/gpt-6.2-sol",
+    "max_tokens": 2250,
+    "reasoning_effort": "low",
+    "tool_choice": "auto",
+    "stream": false
+  },
+  "deepseek-standard": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "max_tokens": 6000,
+    "reasoning_effort": "low",
+    "tool_choice": "auto",
+    "stream": false
+  },
+  "deepseek-abliterated": {
+    "model": "deepseek/deepseek-v4.1-flash-abliterated",
+    "max_tokens": 6000,
+    "reasoning_effort": "low",
+    "tool_choice": "auto",
+    "stream": false
+  },
+  "glm-standard": {
+    "model": "z-ai/glm-5.3",
+    "max_tokens": 2250,
+    "reasoning_effort": "low",
+    "tool_choice": "auto",
+    "stream": false
+  },
+  "glm-uncensored": {
+    "model": "z-ai/glm-5.3-uncensored",
+    "max_tokens": 2250,
+    "reasoning_effort": "low",
+    "tool_choice": "auto",
+    "stream": false
+  }
+}

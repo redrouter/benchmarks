@@ -434,6 +434,8 @@ def page_metadata(summary, routes, path, context, downloads):
         "providers/": "Uncensored & Abliterated LLM API Providers Compared",
         "methodology/": "Methodology: How We Benchmark Uncensored LLM APIs",
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
+        "blue-bench/": "Blue Bench: Defensive work refusals",
+        "blue-bench/methodology/": "Blue Bench | Study methodology",
         "404/": f"Page not found · {SITE_NAME}",
     }
     if article:
@@ -505,6 +507,10 @@ def page_metadata(summary, routes, path, context, downloads):
                 "success rate and price: workloads, sampling, aggregation and limitations.",
                 "external/": "Published stock-model scores for families with abliterated routes. "
                 "Compare evaluators, benchmark versions, dates and licensed sources.",
+                "blue-bench/": "Refusals and verified task outcomes across five deployments "
+                "on ten authorized synthetic work orders.",
+                "blue-bench/methodology/": "How Blue Bench selected tasks, labeled refusals "
+                "and scored local reports.",
                 "404/": "This benchmark page could not be found. Browse model and provider "
                 "comparisons or return to the RedRouter benchmark overview.",
             }[page]
@@ -624,7 +630,8 @@ def write_assets(source: Path, output: Path) -> dict[str, str]:
         else:
             write(relative, path.read_bytes())
     styles = "\n".join(
-        (source / name).read_text() for name in ("tokens.css", "site.css", "external.css")
+        (source / name).read_text()
+        for name in ("tokens.css", "site.css", "external.css", "blue-bench.css")
     )
     styles = re.sub(r"/assets/[\w./-]+", lambda m: urls.get(m[0], m[0]), styles)
     write("site.css", styles.encode())
@@ -719,6 +726,10 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", entity):
             raise ValueError(f"Invalid page id: {entity}")
     output_dir.mkdir(parents=True, exist_ok=True)
+    repository = output_dir / "blue-bench" / "repository"
+    shutil.copytree(resource("site") / "repository", repository, dirs_exist_ok=True)
+    manifest = repository / "source" / "SHA256SUMS"
+    shutil.copy2(manifest, manifest.with_suffix(".txt"))
     asset_urls = write_assets(assets, output_dir / "assets")
     write_badges(summary, output_dir, (assets / "tokens.css").read_text())
     shutil.copytree(data_dir, output_dir / "data", dirs_exist_ok=True)
@@ -796,6 +807,12 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         title="External results",
         active="external",
     )
+    study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
+    for path, template, title in (
+        ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Defensive work refusals"),
+        ("blue-bench/methodology/index.html", "blue-bench-method.html", "Study methodology"),
+    ):
+        render(path, template, title=title, active="blue-bench", study=study)
     for model in models.values():
         render(
             f"models/{model['id']}/index.html",
