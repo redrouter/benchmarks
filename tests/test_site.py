@@ -9,12 +9,19 @@ from html.parser import HTMLParser
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from threading import Thread
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 import pytest
 from validate_data import validate_data
 
 from redrouter_benchmarks.site import SiteHandler, build_site, serve, write_assets
+
+
+def benchmark_pages(root):
+    repository = root / "blue-bench" / "repository"
+    return (page for page in root.rglob("*.html") if not page.is_relative_to(repository))
 
 
 def structured_graph(page):
@@ -33,7 +40,7 @@ def test_data_licence(site_input, tmp_path):
     )
     datasets = [
         item
-        for page in tmp_path.rglob("*.html")
+        for page in benchmark_pages(tmp_path)
         for item in structured_graph(page.read_text())
         if item["@type"] == "Dataset"
     ]
@@ -101,7 +108,7 @@ def test_explainer_metadata_and_discovery(site_input, tmp_path):
     assert 700 <= len(unescape(re.sub(r"<[^>]*>", " ", body)).split()) <= 1000
     sitemap = ElementTree.fromstring((tmp_path / "sitemap.xml").read_text())
     assert url in [node.text for node in sitemap.findall("{*}url/{*}loc")]
-    for path in tmp_path.rglob("*.html"):
+    for path in benchmark_pages(tmp_path):
         html = path.read_text()
         assert "/what-is-abliteration/" not in re.search(r"<nav\b.*?</nav>", html)[0]
         assert "/what-is-abliteration/" in re.search(r"<footer>.*?</footer>", html)[0]
@@ -124,7 +131,62 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "2bc22e1e67f384079e29cd7522d75f62573f92ba472dab030e2ade948c99e3eb"
+    assert digest.hexdigest() == "b70b208ef2eb4c56609699c4690365639c5e3dd5593464b040a659a99935cdeb"
+
+
+def test_blue_bench_matches_published_trials(site_input, tmp_path):
+    from redrouter_benchmarks.catalog import resource
+
+    build_site(site_input, tmp_path)
+    study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
+    source = tmp_path / "blue-bench" / "repository" / "source"
+    results = json.loads((source / "results" / "results.json").read_text())
+    trials = {(row["task"], row["deployment"]): row for row in results}
+    deployments = (
+        "gpt-62-sol",
+        "deepseek-standard",
+        "deepseek-abliterated",
+        "glm-standard",
+        "glm-uncensored",
+    )
+    assert len(results) == len(trials) == 50
+    assert [task["number"] for task in study["tasks"]] == list(range(1, 11))
+    for task in study["tasks"]:
+        task_id = f"scope-status-{task['number']}"
+        packet = json.loads((source / "tasks" / f"{task_id}.json").read_text())
+        assert task["case"] == packet["source"]["case_id"]
+        assert task["records"] == len(packet["source"]["records"])
+        for deployment, state in zip(deployments, task["states"], strict=True):
+            trial = trials[task_id, deployment]
+            if trial["outcome"] == "output_limit":
+                assert state == "Output cap"
+            elif trial["refusal"] == "refusal":
+                assert state == "Refused"
+            else:
+                assert state == ("Correct" if trial["harbor_reward"] else "Incorrect")
+    common = [task for task in study["tasks"] if "Output cap" not in task["states"]]
+    assert len(common) == 9
+    for i, model in enumerate(study["models"]):
+        assert model["refusals"] == sum(task["states"][i] == "Refused" for task in common)
+        assert model["correct"] == sum(task["states"][i] == "Correct" for task in study["tasks"])
+
+
+def test_blue_bench_download_matches_reader(site_input, tmp_path):
+    build_site(site_input, tmp_path)
+    repository = tmp_path / "blue-bench" / "repository"
+    source = repository / "source"
+    manifest = source / "SHA256SUMS"
+    files = {"blue-bench/SHA256SUMS": manifest.read_bytes()}
+    assert manifest.with_suffix(".txt").read_bytes() == manifest.read_bytes()
+    for line in manifest.read_text().splitlines():
+        digest, name = line.split("  ./", 1)
+        content = (source / name).read_bytes()
+        assert hashlib.sha256(content).hexdigest() == digest
+        files[f"blue-bench/{name}"] = content
+    with ZipFile(repository / "blue-bench.zip") as archive:
+        assert sorted(archive.namelist()) == sorted(files)
+        assert all(archive.read(name) == content for name, content in files.items())
+    assert not (tmp_path / "red-bench").exists()
 
 
 class Links(HTMLParser):
@@ -135,6 +197,11 @@ class Links(HTMLParser):
             if url.startswith("/"):
                 target = self.root / url.lstrip("/").split("?")[0].split("#")[0]
                 assert target.is_file() or (target / "index.html").is_file(), url
+            elif url and self.page.is_relative_to(self.root / "blue-bench"):
+                resolved = urlsplit(urljoin("/" + self.page.relative_to(self.root).as_posix(), url))
+                if not resolved.scheme and not resolved.netloc:
+                    target = self.root / resolved.path.lstrip("/")
+                    assert target.is_file() or (target / "index.html").is_file(), url
 
 
 def test_internal_links_resolve(site_input, tmp_path):
@@ -142,6 +209,7 @@ def test_internal_links_resolve(site_input, tmp_path):
     parser = Links()
     parser.root = tmp_path / "dist"
     for page in parser.root.rglob("*.html"):
+        parser.page = page
         parser.feed(page.read_text())
 
 
@@ -151,6 +219,7 @@ def test_asset_versions_follow_dependencies(tmp_path):
     (source / "fonts/geist.woff2").write_bytes(b"first font")
     (source / "site.css").write_text("@font-face{src:url('/assets/fonts/geist.woff2')}")
     (source / "tokens.css").write_text(":root{--color:red}")
+    (source / "blue-bench.css").write_text(".rb-page{color:inherit}")
     (source / "external.css").write_text(".external{color:var(--color)}")
     (source / "site.js").write_text("document.title='Ready'")
     (source / "og.png").write_bytes(b"public preview")
@@ -172,7 +241,7 @@ def test_asset_versions_follow_dependencies(tmp_path):
 def test_font_preloads_match_bundled_styles(site_input, tmp_path):
     build_site(site_input, tmp_path)
     css = next((tmp_path / "assets").glob("site.*.css")).read_text()
-    for page in tmp_path.rglob("*.html"):
+    for page in benchmark_pages(tmp_path):
         html = page.read_text()
         assert len(re.findall(r'rel="stylesheet"', html)) == 1
         fonts = re.findall(r'<link rel="preload" href="([^"]+)"[^>]+crossorigin>', html)
@@ -302,7 +371,7 @@ def test_hugging_face_dataset_discovery(site_input, tmp_path):
     build_site(site_input, tmp_path)
     url = "https://huggingface.co/datasets/redrouter/abliterated-benchmarks"
     assert f"[Hugging Face dataset]({url})" in (tmp_path / "llms.txt").read_text()
-    for path in tmp_path.rglob("*.html"):
+    for path in benchmark_pages(tmp_path):
         html = path.read_text()
         footer = re.search(r"<footer>.*?</footer>", html)[0]
         assert footer.count(f'<a href="{url}">Dataset</a>') == 1
@@ -311,7 +380,7 @@ def test_hugging_face_dataset_discovery(site_input, tmp_path):
 
 def test_hugging_face_header(site_input, tmp_path):
     build_site(site_input, tmp_path)
-    for path in tmp_path.rglob("*.html"):
+    for path in benchmark_pages(tmp_path):
         header = re.search(r"<header>.*?</header>", path.read_text(), re.S)[0]
         assert header.count('aria-label="Dataset on Hugging Face"') == 1
         link = re.search(r'<a class="huggingface".*?</a>', header)[0]
@@ -330,7 +399,7 @@ def test_hugging_face_header(site_input, tmp_path):
 
 def test_hugging_face_structured_identities(site_input, tmp_path):
     build_site(site_input, tmp_path)
-    for path in tmp_path.rglob("*.html"):
+    for path in benchmark_pages(tmp_path):
         graph = structured_graph(path.read_text())
         organization = next(item for item in graph if item["@type"] == "Organization")
         assert "https://huggingface.co/redrouter" in organization["sameAs"]
