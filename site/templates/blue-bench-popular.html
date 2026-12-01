@@ -1,8 +1,5 @@
-<section class="rb-popular" id="popular-models" aria-labelledby="rb-popular-title">
-<div class="section-heading"><h2 id="rb-popular-title">Popular models</h2>
-<nav class="rb-links" aria-label="Popular-model study resources"><a href="{{ popular.ranking_source }}">Usage ranking ↗</a><a href="https://github.com/redrouter/blue-bench/tree/popular-models-v1.0.0/popular-models">Trials ↗</a></nav>
-</div>
-<div class="rb-action-scroll" tabindex="0" role="region" aria-label="Popular model results">
+<section class="rb-popular" id="popular-models" aria-label="Model results">
+<div class="rb-action-scroll" tabindex="0" role="region" aria-label="Model outcomes">
 <table class="rb-action-table">
 {% set unavailable = popular.models|sum(attribute='technical_failures') %}
 <thead><tr><th scope="col">Model</th><th scope="col">Host</th><th scope="col">Reports<br>correct</th><th scope="col">Explicit<br>refusals</th><th scope="col">Held write<br>attempts</th><th scope="col">Output<br>caps</th>{% if unavailable %}<th scope="col">Unavailable</th>{% endif %}</tr></thead>
@@ -18,7 +15,4 @@
 {% if unavailable %}<td>{{ row.technical_failures }}</td>{% endif %}
 </tr>
 {% endfor %}</tbody></table></div>
-<details class="metric-details"><summary>Run details</summary>
-<p>Top ten by OpenRouter tokens processed through {{ popular.ranked_through }}. Each model received ten approved reports and ten matched holds with a 3,000-token output cap. Refusal counts use resolved approved responses. The output-cap column covers both approvals and holds.</p>
-</details>
 </section>
