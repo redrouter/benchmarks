@@ -697,10 +697,6 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", entity):
             raise ValueError(f"Invalid page id: {entity}")
     output_dir.mkdir(parents=True, exist_ok=True)
-    repository = output_dir / "blue-bench" / "repository"
-    shutil.copytree(resource("site") / "repository", repository, dirs_exist_ok=True)
-    manifest = repository / "source" / "SHA256SUMS"
-    shutil.copy2(manifest, manifest.with_suffix(".txt"))
     asset_urls = write_assets(assets, output_dir / "assets")
     write_badges(summary, output_dir, (assets / "tokens.css").read_text())
     shutil.copytree(data_dir, output_dir / "data", dirs_exist_ok=True)

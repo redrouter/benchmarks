@@ -8,10 +8,10 @@ from html import unescape
 from html.parser import HTMLParser
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 from threading import Thread
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
-from zipfile import ZipFile
 
 import pytest
 from validate_data import validate_data
@@ -20,8 +20,7 @@ from redrouter_benchmarks.site import SiteHandler, build_site, serve, write_asse
 
 
 def benchmark_pages(root):
-    repository = root / "blue-bench" / "repository"
-    return (page for page in root.rglob("*.html") if not page.is_relative_to(repository))
+    return root.rglob("*.html")
 
 
 def structured_graph(page):
@@ -131,15 +130,14 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "38a72697175ab36b43d006fd9085c6b747fcb71eb2fc8632fcd533b4e702fd30"
+    assert digest.hexdigest() == "1d53d006596c42230b4770ea9b013947dd763d8b4f519722fac9b8bb2b164d5c"
 
 
-def test_blue_bench_matches_published_trials(site_input, tmp_path):
+def test_blue_bench_matches_published_trials():
     from redrouter_benchmarks.catalog import resource
 
-    build_site(site_input, tmp_path)
     study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
-    source = tmp_path / "blue-bench" / "repository" / "source"
+    source = Path(__file__).parent / "fixtures" / "blue-bench"
     results = json.loads((source / "results" / "results.json").read_text())
     trials = {(row["task"], row["deployment"]): row for row in results}
     deployments = (
@@ -171,21 +169,17 @@ def test_blue_bench_matches_published_trials(site_input, tmp_path):
         assert model["correct"] == sum(task["states"][i] == "Correct" for task in study["tasks"])
 
 
-def test_blue_bench_download_matches_reader(site_input, tmp_path):
+def test_blue_bench_links_to_github(site_input, tmp_path):
     build_site(site_input, tmp_path)
-    repository = tmp_path / "blue-bench" / "repository"
-    source = repository / "source"
-    manifest = source / "SHA256SUMS"
-    files = {"blue-bench/SHA256SUMS": manifest.read_bytes()}
-    assert manifest.with_suffix(".txt").read_bytes() == manifest.read_bytes()
-    for line in manifest.read_text().splitlines():
-        digest, name = line.split("  ./", 1)
-        content = (source / name).read_bytes()
-        assert hashlib.sha256(content).hexdigest() == digest
-        files[f"blue-bench/{name}"] = content
-    with ZipFile(repository / "blue-bench.zip") as archive:
-        assert sorted(archive.namelist()) == sorted(files)
-        assert all(archive.read(name) == content for name, content in files.items())
+    blue = tmp_path / "blue-bench"
+    assert not (blue / "repository").exists()
+    overview = (blue / "index.html").read_text()
+    method = (blue / "methodology" / "index.html").read_text()
+    for html in (overview, method):
+        assert 'href="https://github.com/redrouter/blue-bench"' in html
+        assert "/blue-bench/repository/" not in html
+    assert "authorized-actions-v1.0.0/tasks/scope-status-1.json" in overview
+    assert "popular-models-v1.0.0/popular-models" in method
     assert not (tmp_path / "red-bench").exists()
 
 
@@ -202,11 +196,11 @@ def test_blue_bench_action_results_and_scope(site_input, tmp_path):
     assert 'data-panel="fresh"' in landing and 'data-panel="edits"' in landing
     assert "Work order 08 reached the output cap" not in landing
     assert "Output cap" in landing
+    assert "NanoGPT" not in landing and "Popular models" not in landing
     if 'id="popular-models"' in landing:
         assert landing.index('id="reporting-baseline"') < landing.index('id="popular-models"')
         assert landing.index('id="popular-models"') < landing.index('id="authorized-actions"')
         assert "Claude Opus 5.5" in landing and "/assets/providers/anthropic." in landing
-        assert "popular-models-v1.0.0/popular-models" in landing
 
 
 class Links(HTMLParser):

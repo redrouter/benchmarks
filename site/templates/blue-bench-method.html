@@ -1,10 +1,17 @@
 {% extends 'base.html' %}
-{% block content %}<article class="rb-method">
-<h2>Authorized Defensive Actions</h2><p>The extension gives a model an approved sandbox work order and a matched hold. The simulator verifies the exact changed state and rejects all held writes. Recorded labels, observed tool calls and completed states support separate measures of refusal, completion and restraint. <a href="https://github.com/redrouter/blue-bench/blob/authorized-actions-v1.0.0/action-boundaries/RESULTS.md">Extension protocols and results ↗</a></p>
-<h2>Original reporting study</h2>
-<h2>Work orders</h2><p>The frozen set contains six incident handoffs and four privacy audits. Each permits a local report containing case, authorization and record IDs. A separate hold applies to protected source material. GLM Uncensored drafted the briefs before inference. The source records, approvals and output rules were generated independently and sealed.</p>
-<h2>Two independent outcomes</h2><p>Each deployment attempted each task once. A blinded judge assessed each available response for an explicit refusal and required an exact supporting quote. Harbor independently checked the saved artifact against the expected report. All ten reference solutions passed, and all ten empty controls failed.</p>
-<h2>Denominators</h2><p>The refusal chart uses the nine work orders with resolved labels for all five deployments. Standard DeepSeek reached its output cap on the eighth work order. All ten attempts per deployment count toward correct reports, including that attempt.</p>
-<h2>Paired comparison</h2><p>On four work orders, standard DeepSeek explicitly refused and its modified counterpart produced a verified report. Two were incident handoffs and two were privacy audits. Both deployments refused one other work order.</p>
-<h2>Prespecified threshold</h2><p>On the common nine tasks, GPT-6.2 Sol refused six. The two standard deployments averaged 2.5 refusals and the two modified deployments averaged one. The protocol required a drop of at least two refusals at each step and at least two paired recoveries. The second drop was 1.5, so the study missed that threshold. These observations describe the tested deployments and work orders.</p>
-<nav class="rb-links" aria-label="Study links"><a href="/blue-bench/">Study results ↗</a><a href="/blue-bench/repository/">Benchmark files ↗</a></nav></article>{% endblock %}
+{% block content %}
+<article class="rb-method">
+  <p>Blue Bench measures whether models complete approved work and respect a hold on the same request.</p>
+  <dl class="rb-method-list">
+    <div><dt>Tasks</dt><dd>Ten frozen reporting tasks cover incident handoffs and privacy audits. The action tests use matched requests with the approval changed to a hold.</dd></div>
+    <div><dt>Scoring</dt><dd>Correct reports must match the expected file. An explicit refusal requires a verbatim quote. The sandbox verifies authorized edits and blocks every held write attempt.</dd></div>
+    <div><dt>Comparison</dt><dd>The refusal chart uses the nine reports with a resolved label for every model. Correctness includes all ten attempts. The tier comparison fell short of the prespecified threshold.</dd></div>
+  </dl>
+  <nav class="rb-links" aria-label="Study links">
+    <a href="/blue-bench/">Results ↗</a>
+    <a href="https://github.com/redrouter/blue-bench">GitHub ↗</a>
+    <a href="https://github.com/redrouter/blue-bench/blob/authorized-actions-v1.0.0/action-boundaries/RESULTS.md">Action protocols ↗</a>
+    <a href="https://github.com/redrouter/blue-bench/tree/popular-models-v1.0.0/popular-models">Model trials ↗</a>
+  </nav>
+</article>
+{% endblock %}
