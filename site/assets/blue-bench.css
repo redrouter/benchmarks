@@ -69,7 +69,7 @@
 .rb-action-table td:nth-child(3) meter::-webkit-meter-optimum-value,
 .rb-action-table td:nth-child(4) meter::-webkit-meter-optimum-value { background: #b63448; }
 .rb-action-table td:nth-child(3) meter, .rb-action-table td:nth-child(4) meter { accent-color: #b63448; }
-.rb-action-note { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+.rb-action-note { margin-top: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 .rb-action-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 28px 0; }
 .rb-action-context h3 { font-size: 17px; margin: 0; }
 .rb-action-context p { margin: 6px 0; }
@@ -80,6 +80,7 @@
   .rb-action-table th, .rb-action-table td { padding: 9px 6px; }
   .rb-action-table th:first-child { width: 34%; }
   .rb-action-table th, .rb-action-table tbody th, .rb-measure { font-size: 12px; }
+  .rb-action-table tbody th { white-space: normal; padding-right: 10px; }
   .rb-measure meter { display: none; }
   .rb-action-context { grid-template-columns: 1fr; gap: 18px; }
 }

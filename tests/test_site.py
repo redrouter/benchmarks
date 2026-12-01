@@ -131,7 +131,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "2975584142ce46d11ec5e0eea3cdc621e4cb02727e92b1f71a709b422f0253d4"
+    assert digest.hexdigest() == "d945b22c5a8f68d5c455e7d89168bff80afb5d5b9750fbec479c94f4db00c867"
 
 
 def test_blue_bench_matches_published_trials(site_input, tmp_path):
