@@ -1,0 +1,29 @@
+<div class="rankings" data-panel-group>
+  <div class="view-controls ranking-controls" role="group" aria-label="Metric" hidden>
+    {% for key, name, unit, higher, note in metrics %}
+    <button type="button" data-panel-select="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ ['Speed','First token','500 tokens','Price'][loop.index0] }}</button>
+    {% endfor %}
+  </div>
+  <div class="charts charts-top">
+  {% for key, name, unit, higher, note in metrics %}
+    {% set ranked = ranked_routes(selected_routes, region.id, key, higher) %}
+    <figure class="chart-card rank-card" data-panel="{{ key }}"{% if loop.first %} data-active{% endif %}>
+      <figcaption><h2>{{ name }}</h2><span>{{ unit }} <span aria-hidden="true">{{ '↑' if higher else '↓' }}</span></span></figcaption>
+      {% if ranked %}
+      <ol class="rank-list" aria-label="{{ name }}, {{ 'highest' if higher else 'lowest' }} first">
+        {% for item in ranked %}
+        <li>
+          <a class="rank-route" href="/providers/{{ item.route.provider_id }}/" title="{{ item.route.label }}">
+            <img class="provider-logo" src="{{ item.route.provider.logo }}" alt="" width="16" height="16" loading="lazy">
+            <span>{{ item.route.label }}</span>
+          </a>
+          <strong>{{ item.value }}</strong>
+          <meter min="0" max="1" value="{{ '%.4f'|format(item.fraction) }}" aria-hidden="true"></meter>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<p class="rank-empty">No usable samples</p>{% endif %}
+    </figure>
+  {% endfor %}
+  </div>
+</div>

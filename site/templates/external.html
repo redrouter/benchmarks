@@ -1,6 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-{% if external %}<p class="footnote external-provenance">Accessed {{ external.accessed_at[:10] }} · <a href="/data/external.json" download>Download results JSON</a> · <a href="/data/schema/external.schema.json">Schema</a><br>Epoch ZIP SHA-256: <code>{{ external.zip_sha256 }}</code></p>{% endif %}
-{% set external_rows = external.results if external else [] %}{% include 'external-table.html' %}
+<div data-filter>
+  {% if external and external.results %}<div class="search-bar" hidden><label for="external-search" class="sr-only">Search external results</label><input id="external-search" type="search" placeholder="Search models or benchmarks" data-filter-input></div>{% endif %}
+  {% set external_rows = external.results if external else [] %}{% include 'external-table.html' %}
+  <p class="filter-empty" data-filter-empty role="status" hidden>No matching results.</p>
+</div>
 {% include 'external-notice.html' %}
 {% endblock %}

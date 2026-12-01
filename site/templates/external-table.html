@@ -2,7 +2,7 @@
 <div class="table-scroll" role="region" aria-label="Published stock-model results, scroll horizontally for all columns" tabindex="0">
 <table class="external-results"><caption class="sr-only">Published stock-model results from other evaluators</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Benchmark / version</th><th scope="col">Score</th><th scope="col">Evaluator / agent</th><th scope="col">Run date</th><th scope="col">Source and attribution</th></tr></thead>
-<tbody>{% for row in external_rows %}<tr>
+<tbody>{% for row in external_rows %}<tr data-filter-item="{{ row.model_id }} {{ row.benchmark }} {{ row.evaluator }}">
 <td>{% if row.model_id in models %}<a href="/models/{{ row.model_id }}/">{{ row.model_id }}</a>{% else %}{{ row.model_id }}{% endif %}<small>{{ row.model_version }}</small></td>
 <td>{{ row.benchmark }}<small>Version: {{ row.version or 'Not reported' }}</small></td>
 <td class="numeric">{{ row.score.value|number(4) }} {{ row.score.unit }}<small>{{ row.score.metric }}</small></td>

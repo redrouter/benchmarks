@@ -111,51 +111,23 @@ def truncate(text, length):
     return text if len(text) <= length else text[: length - 1].rstrip() + "…"
 
 
-def bar_chart(routes, region, key, title, unit, higher):
-    values = [(r, metric_value(r, region, key)) for r in routes]
-    values.sort(key=lambda pair: (pair[1] is None, -(pair[1] or 0) if higher else pair[1] or 0))
-    maximum = max([v for _, v in values if v is not None] or [1]) * 1.12 or 1
-    height = max(115, 44 + len(values) * 38)
-    left, plot = 0, 325
-    parts = [
-        svg_start(
-            f"{title}, {unit}; {'higher' if higher else 'lower'} is better",
-            height,
-            600,
-        )
+def ranked_routes(routes, region, key, higher):
+    values = [
+        (route, value)
+        for route in routes
+        if (value := metric_value(route, region, key)) is not None
     ]
-    parts.append('<g class="bar-plot">')
-    for tick in range(5):
-        x = left + tick * plot / 4
-        parts.append(
-            f'<line class="gridline" x1="{x}" y1="12" x2="{x}" y2="{height - 32}"/><text '
-            f'class="axis" '
-            f'x="{x}" y="{height - 10}" '
-            f'text-anchor="middle">{number(maximum * tick / 4, 2 if key == "price" else 1)}</text>'
-        )
-    labels = []
-    for i, (route, value) in enumerate(values):
-        y = 16 + i * 38
-        label = route["label"]
-        tip = f"{label}: {number(value, 3 if key == 'price' else 1)} {unit}"
-        labels.append(f'<use href="#label-{route["chart_label"]}" y="{y}"/>')
-        if value is not None:
-            width = max(0, value) / maximum * plot
-            parts.append(
-                f'<rect tabindex="0" aria-label="{escape(tip, quote=True)}" x="{left}" y="{y}" '
-                f'width="{width:.2f}" '
-                f'height="23" rx="3" fill="{route["color"]}"></rect>'
-            )
-            parts.append(
-                f'<text class="value" x="{left + 5 + width:.2f}" '
-                f'y="{y + 16}">{number(value, 3 if key == "price" else 1)}</text>'
-            )
-        else:
-            parts.append(f'<text class="axis" x="{left}" y="{y + 16}">Insufficient data</text>')
-    parts.append("</g>" + "".join(labels))
-    if not values:
-        parts.append('<text class="axis" x="200" y="45">No routes measured</text>')
-    return Markup("".join(parts) + "</svg>")
+    values.sort(key=lambda pair: pair[1], reverse=higher)
+    leaders = values[:5]
+    maximum = max((value for _, value in leaders), default=1) or 1
+    return [
+        {
+            "route": route,
+            "value": number(value, 3 if key == "price" else 1),
+            "fraction": max(0, value) / maximum,
+        }
+        for route, value in leaders
+    ]
 
 
 def scatter_chart(routes, region):
@@ -707,7 +679,6 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
             provider=provider,
             model=models[route["model_id"]],
             label=label,
-            chart_label=len(routes),
             upstream=upstream,
             color=COLORS[
                 [r["id"] for r in summary["routes"] if r["model_id"] == route["model_id"]].index(
@@ -754,8 +725,7 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         "routes": routes,
         "default_model": default_model,
         "metrics": METRICS,
-        "bar_chart": bar_chart,
-        "truncate": truncate,
+        "ranked_routes": ranked_routes,
         "scatter_chart": scatter_chart,
         "history_chart": history_chart,
         "histories": histories,

@@ -29,9 +29,3 @@
   margin:12px 0 0;
   padding-left:20px;
 }
-@media(max-width:800px) {
-  nav {
-    flex-wrap:wrap;
-    column-gap:16px;
-  }
-}
