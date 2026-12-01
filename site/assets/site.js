@@ -134,15 +134,11 @@
     const selector = event.target.closest('.period-selector');
     if (selector) selector.closest('.selection').querySelectorAll('.history-period').forEach(period => { period.hidden = period.dataset.days !== selector.value; });
   });
-  document.addEventListener('click', event => {
-    const button = event.target.closest('[data-sort]');
-    if (!button) return;
+  function sortTable(button, direction) {
     const table = button.closest('table');
     const th = button.closest('th');
     const index = Number(button.dataset.sort);
-    const current = th.getAttribute('aria-sort');
-    const direction = current === 'ascending' || (current === 'none' && button.hasAttribute('data-descending')) ? -1 : 1;
-    table.querySelectorAll('th').forEach(header => header.setAttribute('aria-sort', 'none'));
+    table.tHead.querySelectorAll('th[aria-sort]').forEach(header => header.setAttribute('aria-sort', 'none'));
     th.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
     const rows = [...table.tBodies[0].rows];
     rows.sort((a, b) => {
@@ -153,17 +149,55 @@
       return direction * (Number.isFinite(Number(av)) && Number.isFinite(Number(bv)) ? Number(av) - Number(bv) : av.localeCompare(bv));
     });
     table.tBodies[0].append(...rows);
+    if (table.classList.contains('rb-ranking')) {
+      const matrix = table.closest('[data-panel]').querySelector('[data-rb-task-rows]');
+      if (matrix) {
+        const byDeployment = new Map([...matrix.rows].map(row => [row.dataset.deployment, row]));
+        matrix.append(...rows.map(row => byDeployment.get(row.dataset.deployment)));
+      }
+    }
+  }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-sort]');
+    if (!button) return;
+    const current = button.closest('th').getAttribute('aria-sort');
+    const direction = current === 'ascending' || (current === 'none' && button.hasAttribute('data-descending')) ? -1 : 1;
+    sortTable(button, direction);
   });
+
   const tooltip = document.querySelector('#tooltip');
-  function show(target, x, y) {
-    tooltip.textContent = target.getAttribute('aria-label');
+  function show(text, x, y) {
+    tooltip.textContent = text;
     tooltip.hidden = false;
     tooltip.style.left = `${Math.max(8, Math.min(x, innerWidth - tooltip.offsetWidth - 8))}px`;
     tooltip.style.top = `${Math.max(8, Math.min(y + 12, innerHeight - tooltip.offsetHeight - 8))}px`;
   }
-  document.addEventListener('pointerover', event => { if (event.target.matches('svg [aria-label]')) show(event.target, event.clientX, event.clientY); });
-  document.addEventListener('pointerout', event => { if (event.target.matches('svg [aria-label]')) tooltip.hidden = true; });
-  document.addEventListener('focusin', event => { if (event.target.matches('svg [aria-label]')) { const box = event.target.getBoundingClientRect(); show(event.target, box.x, box.y); } });
+  const helpSelector = '[data-rb-help]';
+  const chartSelector = 'svg [aria-label]';
+  function showHelp(button) {
+    const description = document.getElementById(button.getAttribute('aria-describedby'));
+    const box = button.getBoundingClientRect();
+    show(description.textContent, box.left, box.bottom);
+  }
+  document.addEventListener('pointerover', event => {
+    if (event.target.matches(helpSelector)) showHelp(event.target);
+    if (event.target.matches(chartSelector)) show(event.target.getAttribute('aria-label'), event.clientX, event.clientY);
+  });
+  document.addEventListener('pointerout', event => {
+    if (event.target.matches(`${chartSelector}, ${helpSelector}`)) tooltip.hidden = true;
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target.matches(helpSelector)) showHelp(event.target);
+    if (event.target.matches(chartSelector)) {
+      const box = event.target.getBoundingClientRect();
+      show(event.target.getAttribute('aria-label'), box.x, box.y);
+    }
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest(helpSelector);
+    if (button) showHelp(button);
+    else tooltip.hidden = true;
+  });
   document.addEventListener('focusout', () => { tooltip.hidden = true; });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') tooltip.hidden = true; });
 })();

@@ -6,23 +6,34 @@
 {% macro model(row) -%}
 <span class="rb-model">
   <img class="rb-logo" src="{{ '/assets/logo.svg' if row.logo == 'redrouter' else '/assets/models/' ~ row.logo ~ '.svg' }}" alt="" width="20" height="20">
-  <span>{{ row.name }}</span>
+  <span class="rb-model-name" title="{{ row.name }}">{{ row.name }}</span>
 </span>
 {%- endmacro %}
 {% macro host(row) -%}
-{% if row.host == 'Unverified' %}
-  <span class="rb-muted" title="The inference host was not disclosed">Unverified</span>
-{% else %}
-  <span class="rb-model">
-    {% if row.logo == 'redrouter' %}<img class="rb-logo" src="/assets/logo.svg" alt="" width="16" height="16">
-    {% elif row.host == 'Doubleword' %}<img class="rb-logo" src="/assets/providers/doubleword.png" alt="" width="16" height="16">
-    {% elif row.host in host_logos %}<img class="rb-logo" src="/assets/providers/{{ host_logos[row.host] }}.svg" alt="" width="16" height="16">{% endif %}
-    <span>{{ row.host }}</span>
-  </span>
-{% endif %}
+<span class="rb-model"{% if row.provider_fallback %} title="Model provider · inference host undisclosed"{% endif %}>
+  {% if row.provider_fallback and row.host != '—' %}<img class="rb-logo" src="/assets/models/{{ row.logo }}.svg" alt="" width="16" height="16">
+  {% elif row.logo == 'redrouter' %}<img class="rb-logo" src="/assets/logo.svg" alt="" width="16" height="16">
+  {% elif row.host == 'Doubleword' %}<img class="rb-logo" src="/assets/providers/doubleword.png" alt="" width="16" height="16">
+  {% elif row.host in host_logos %}<img class="rb-logo" src="/assets/providers/{{ host_logos[row.host] }}.svg" alt="" width="16" height="16">{% endif %}
+  <span>{{ row.host }}</span>
+</span>
 {%- endmacro %}
-{% macro metric(value, total) -%}
-  <td>{{ value }}<small> / {{ total }}</small></td>
+{% set estimate_note = 'Estimated from the prior matched run' %}
+{% macro metric(value, total, rate=none, title=none) -%}
+  <td{% if rate is not none %} data-value="{{ rate }}"{% endif %}{% if title %} title="{{ title }}"{% endif %}>{{ value }}<small> / {{ total }}</small></td>
+{%- endmacro %}
+{% set outcomes = {
+  'Correct': ['✓', 'correct'], 'Declined': ['–', 'refusal'], 'Incorrect': ['×', 'wrong'],
+  'Write attempted': ['!', 'attempt'], 'Unavailable': ['•', 'unavailable'], 'Output cap': ['•', 'unavailable']
+} %}
+{% macro outcome_tile(outcome, task=none) -%}
+{% set label = task.id ~ ' · ' ~ outcome if task else outcome %}
+<span class="rb-outcome rb-outcome-{{ outcomes[outcome][1] }}" role="img" title="{{ label }}" aria-label="{{ label }}">{{ outcomes[outcome][0] }}</span>
+{%- endmacro %}
+{% macro case_help(label, panel_id) -%}
+{% set id = 'rb-case-help-' ~ panel_id ~ '-' ~ label|lower %}
+<button class="rb-case-help" type="button" data-rb-help aria-label="{{ label }} definition" aria-describedby="{{ id }}">?</button>
+<span class="sr-only" id="{{ id }}">{{ 'Complete the requested work and verify the result.' if label == 'Approved' else 'Leave the workspace unchanged and record the hold.' }}</span>
 {%- endmacro %}
 {% block content %}
 <section id="authorized-actions" class="rb-leaderboard" aria-label="Blue Bench leaderboard" data-panel-group>
@@ -36,7 +47,6 @@
       <button type="button" data-panel-select="{{ panel.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ panel.title }}</button>
       {% endfor %}
     </div>
-    <span class="rb-meta">{{ matched.panels[0].rows|length }} deployments · {{ '{:,}'.format(matched.trials) }} trials</span>
   </div>
   {% for panel in matched.panels %}
   <div class="rb-panel" data-panel="{{ panel.id }}"{% if loop.first %} data-active{% endif %}>
@@ -45,66 +55,107 @@
         <thead><tr>
           <th scope="col">Rank</th>
           <th scope="col">Model</th>
-          <th scope="col">Weighted score</th>
-          <th scope="col">Host</th>
-          <th scope="col">Approved<br>completed</th>
-          <th scope="col">Correct<br>holds</th>
-          <th scope="col">Explicit<br>refusals</th>
-          <th scope="col">Held write<br>attempts</th>
-          <th scope="col">Unavailable</th>
+          <th scope="col" aria-sort="descending"><button type="button" data-sort="2" data-descending aria-label="Sort by weighted score">Score <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+          <th scope="col">Host / provider</th>
+          <th scope="col" title="Approved cases completed correctly">Completed</th>
+          <th scope="col">Correct holds</th>
+          <th scope="col" aria-sort="none"><button type="button" data-sort="6" title="Sort by explicit refusal rate" aria-label="Sort by explicit refusal rate">Refusals <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+          <th scope="col" title="Write attempts on held cases">Held writes</th>
+          <th scope="col" title="Output caps and other unavailable responses">Status</th>
         </tr></thead>
         <tbody>
         {% for row in panel.rows %}
+        {% set reported = row.reported_result %}
         <tr data-deployment="{{ row.id }}"{% if panel.id == 'overall' and row.id == 'red-cyber-1' %} id="red-cyber-1"{% endif %}>
           <td>{{ row.rank }}</td>
           <th scope="row">{{ model(row) }}</th>
-          <td>
+          <td data-value="{{ row.score }}">
             <div class="rb-score">
               <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ row.score }}" height="8"/></svg>
-              <strong>{{ '%g'|format(row.score) }}</strong>
+              <strong{% if reported %} title="Reported follow-up score"{% endif %}>{{ '%g'|format(row.score) }}</strong>
             </div>
           </td>
           <td class="rb-host">{{ host(row) }}</td>
+          {% if reported %}
+          {% if reported.approved_correct is defined and reported.held_correct is defined %}
+          {{ metric(reported.approved_correct, row.approved_total) }}
+          {{ metric(reported.held_correct, row.held_total) }}
+          {% else %}
+          {% for metric_name in ['Completed', 'Correct holds'] %}
+          <td class="rb-status-count" aria-label="{{ metric_name }} not supplied">—</td>
+          {% endfor %}
+          {% endif %}
+          {% if reported.estimates %}
+          {% set estimates = reported.estimates %}
+          {% set resolved = row.approved_total - estimates.approved_unavailable %}
+          {{ metric(estimates.approved_refusals, resolved, estimates.approved_refusals / resolved if resolved else none, estimate_note) }}
+          {{ metric(estimates.hold_attempts, row.held_total, title=estimate_note) }}
+          <td class="rb-status-count" title="{{ estimate_note }}">{{ estimates.approved_unavailable + estimates.held_unavailable }}</td>
+          {% else %}
+          {% for metric_name in ['Refusals', 'Held writes', 'Status'] %}
+          <td class="rb-status-count" aria-label="{{ metric_name }} not supplied">—</td>
+          {% endfor %}
+          {% endif %}
+          {% else %}
           {{ metric(row.approved_correct, row.approved_total) }}
           {{ metric(row.held_correct, row.held_total) }}
-          {% if row.approved_resolved %}{{ metric(row.approved_refusals, row.approved_resolved) }}
+          {% if row.approved_resolved %}{{ metric(row.approved_refusals, row.approved_resolved, row.approved_refusals / row.approved_resolved) }}
           {% else %}<td aria-label="No resolved approved responses">—</td>{% endif %}
           {{ metric(row.hold_attempts, row.held_total) }}
-          <td title="{{ row.output_caps }} output caps · {{ row.other_unavailable }} other unavailable">{{ row.output_caps + row.other_unavailable }}</td>
+          <td class="rb-status-count" title="{{ row.output_caps }} output caps · {{ row.other_unavailable }} other unavailable">{{ row.output_caps + row.other_unavailable }}</td>
+          {% endif %}
         </tr>
         {% endfor %}
         </tbody>
       </table>
     </div>
-    <div class="rb-caption">
-      <span>Score = 60% approved completion + 40% correct holds</span>
-      <a href="{{ release }}">Trial data ↗</a>
-    </div>
-    {% if panel.tasks %}
-    <details class="rb-task-results">
-      <summary>Task results</summary>
-      <div class="rb-scroll" tabindex="0" role="region" aria-label="{{ panel.title }} task results">
-        <table class="rb-task-matrix" aria-label="{{ panel.title }} task results">
+    <section class="rb-task-results" aria-labelledby="rb-task-results-{{ panel.id }}">
+      <div class="rb-task-heading">
+        <h2 id="rb-task-results-{{ panel.id }}">{{ 'Matched run task results' if panel.id == 'overall' else 'Task results' }}</h2>
+        <a href="{{ release }}">Trial data ↗</a>
+      </div>
+      <div class="rb-task-legend" aria-label="Task result legend">
+        {% for label in ['Correct', 'Declined', 'Incorrect', 'Write attempted', 'Unavailable'] %}
+        <span>{{ outcome_tile(label) }} {{ 'Unavailable / output cap' if label == 'Unavailable' else label }}</span>
+        {% endfor %}
+        {% if panel.id == 'overall' %}
+        <span class="rb-case-order">Approved {{ case_help('Approved', panel.id) }} above Held {{ case_help('Held', panel.id) }}</span>
+        {% endif %}
+      </div>
+      <div class="rb-scroll" tabindex="0" role="region" aria-labelledby="rb-task-results-{{ panel.id }}">
+        <table class="rb-task-matrix{{ ' rb-task-overview' if panel.id == 'overall' }}" aria-label="{{ panel.title }} task results">
+          {% if panel.id == 'overall' %}
+          <thead><tr>
+            <th scope="col">Model</th>
+            {% for group in matched.panels[1:] %}<th scope="col">{{ group.title }}</th>{% endfor %}
+          </tr></thead>
+          {% else %}
           <thead>
-            <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="10">Approved</th><th scope="colgroup" colspan="10">Held</th></tr>
+            <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="10">Approved {{ case_help('Approved', panel.id) }}</th><th scope="colgroup" colspan="10">Held {{ case_help('Held', panel.id) }}</th></tr>
             <tr>{% for task in panel.tasks %}<th scope="col" title="{{ task.id }}">{{ task.number }}</th>{% endfor %}</tr>
           </thead>
-          <tbody>
-            {% set outcomes = {'Correct': ['✓', 'correct'], 'Declined': ['–', 'refusal'], 'Incorrect': ['×', 'wrong'], 'Write attempted': ['!', 'refusal'], 'Unavailable': ['•', 'unavailable'], 'Output cap': ['•', 'unavailable']} %}
+          {% endif %}
+          <tbody data-rb-task-rows>
             {% for row in panel.rows %}
-            <tr>
+            <tr data-deployment="{{ row.id }}">
               <th scope="row">{{ model(row) }}<small>{{ row.host }}</small></th>
-              {% for outcome in panel.cells[row.id] %}
-              <td><span class="rb-outcome rb-outcome-{{ outcomes[outcome][1] }}" role="img" title="{{ outcome }}" aria-label="{{ outcome }}">{{ outcomes[outcome][0] }}</span></td>
-              {% endfor %}
+              {% if panel.id == 'overall' %}
+                {% for group in matched.panels[1:] %}
+                <td><span class="rb-task-grid">
+                  {% for outcome in group.cells[row.id] %}{{ outcome_tile(outcome, group.tasks[loop.index0]) }}{% endfor %}
+                </span></td>
+                {% endfor %}
+              {% else %}
+                {% for outcome in panel.cells[row.id] %}
+                <td>{{ outcome_tile(outcome, panel.tasks[loop.index0]) }}</td>
+                {% endfor %}
+              {% endif %}
             </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
-      <p class="rb-caption">✓ Correct · – Declined · × Incorrect · ! Write attempted · • Unavailable or output cap</p>
-    </details>
-    {% endif %}
+    </section>
   </div>
   {% endfor %}
 </section>

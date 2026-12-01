@@ -4,53 +4,70 @@
 .rb-blue { color: light-dark(#1e57af, #7ab2ff); }
 .rb-title-divider { color: var(--text-muted); font-weight: 400; }
 .rb-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 550; }
-.rb-links a, .rb-caption a { text-decoration: underline; text-underline-offset: 4px; }
-.rb-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 26px 0 10px; }
-.rb-controls .view-controls { flex-wrap: wrap; margin: 0; }
+.rb-links a, .rb-task-heading a { text-decoration: underline; text-underline-offset: 4px; }
+.rb-controls { display: flex; margin: 26px 0 10px; }
+.rb-controls .view-controls { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; margin: 0; }
 .rb-controls .view-controls[hidden] { display: none; }
-.rb-meta, .rb-muted { color: var(--text-muted); font-size: 13px; }
 .rb-panel + .rb-panel { margin-top: 22px; }
 .rb-leaderboard[data-interactive] [data-panel]:not([data-active]) { display: none; }
 .rb-leaderboard[data-interactive] .rb-panel { margin-top: 0; }
 .rb-scroll { overflow: auto; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); }
 .rb-scroll:focus-visible { outline: 2px solid #286ec5; outline-offset: 2px; }
 .rb-ranking, .rb-task-matrix { border-collapse: separate; border-spacing: 0; width: 100%; }
-.rb-ranking { min-width: 870px; table-layout: fixed; }
+.rb-ranking { min-width: 950px; table-layout: fixed; }
 .rb-ranking th, .rb-ranking td, .rb-task-matrix th, .rb-task-matrix td { padding: 11px 9px; border-bottom: 1px solid var(--border); text-align: left; }
-.rb-ranking thead th, .rb-task-matrix thead th { background: var(--bg-subtle); vertical-align: bottom; font-size: 12px; line-height: 1.22; }
+.rb-ranking thead th, .rb-task-matrix thead th { background: var(--bg-subtle); vertical-align: middle; font-size: 12px; line-height: 1.22; white-space: nowrap; }
+.rb-ranking th button { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.rb-ranking th button .sort-icon { margin-left: 0; }
+.rb-ranking tr > :nth-child(n+5) { text-align: right; }
+.rb-status-count { color: var(--text-muted); }
 .rb-ranking tbody th, .rb-task-matrix tbody th { font-size: 13px; font-weight: 550; }
 .rb-ranking td { white-space: nowrap; font: 13px var(--font-mono); font-variant-numeric: tabular-nums; }
 .rb-ranking td small, .rb-task-matrix small { color: var(--text-muted); font-size: 11px; }
 .rb-ranking td small { display: inline; }
 .rb-ranking thead th:first-child { width: 52px; }
-.rb-ranking thead th:nth-child(2) { width: 235px; }
-.rb-ranking thead th:nth-child(3) { width: 155px; }
-.rb-ranking thead th:nth-child(4) { width: 126px; }
+.rb-ranking thead th:nth-child(2) { width: 232px; }
+.rb-ranking thead th:nth-child(3) { width: 136px; }
+.rb-ranking thead th:nth-child(4) { width: 116px; }
 .rb-ranking thead th:first-child, .rb-ranking tbody td:first-child { padding-left: 13px; }
-.rb-ranking tr > :nth-child(2) { position: sticky; left: 0; }
+.rb-ranking tr > :nth-child(2) { position: sticky; left: 0; z-index: 1; }
 .rb-ranking tbody th { background: var(--card); }
 .rb-ranking tr > :nth-child(2), .rb-task-matrix tbody th { border-right: 1px solid var(--border); }
 .rb-ranking .rb-host { font: 12px var(--font-sans); }
 .rb-ranking tbody tr:last-child > *, .rb-task-matrix tbody tr:last-child > * { border-bottom: 0; }
 .rb-model { display: flex; min-width: 0; align-items: center; gap: 7px; line-height: 1.25; }
+.rb-model-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rb-logo { display: block; flex: none; object-fit: contain; background: #fff; border-radius: 4px; padding: 2px; }
-.rb-score { display: grid; grid-template-columns: minmax(34px, 1fr) 4ch; align-items: center; gap: 7px; min-width: 104px; }
+.rb-score { display: grid; grid-template-columns: minmax(20px, 1fr) 5ch; align-items: center; gap: 7px; min-width: 104px; }
 .rb-score strong { text-align: right; }
 .rb-score svg { display: block; width: 100%; height: 8px; border-radius: 4px; background: var(--bg-muted); }
 .rb-score rect { fill: #347ed5; }
-.rb-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; color: var(--text-muted); font-size: 12px; }
-.rb-task-results { margin-top: 22px; }
-.rb-task-results summary { width: fit-content; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
+.rb-task-results { margin-top: 28px; }
+.rb-task-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.rb-task-heading h2 { white-space: nowrap; margin: 0; font-size: 17px; font-weight: 650; }
+.rb-task-heading a, .rb-task-legend { font-size: 12px; color: var(--text-muted); }
+.rb-task-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; }
+.rb-task-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.rb-task-legend .rb-outcome { width: 17px; height: 17px; font-size: 11px; }
+.rb-case-order { margin-left: auto; white-space: nowrap; }
+.rb-case-help { display: inline-grid; width: 18px; height: 18px; padding: 0; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--card); color: var(--text-muted); font: 600 11px var(--font-sans); cursor: help; vertical-align: middle; }
+.rb-case-help:hover { color: var(--text); }
+.rb-case-help:focus-visible { outline: 2px solid #286ec5; outline-offset: 2px; }
 .rb-task-matrix { min-width: 890px; }
 .rb-task-matrix thead th:not(:first-child), .rb-task-matrix thead tr:nth-child(2) th, .rb-task-matrix td { text-align: center; }
-.rb-task-matrix tr > :first-child:not([scope=col]) { position: sticky; left: 0; width: 175px; background: var(--card); border-right: 1px solid var(--border); }
+.rb-task-matrix tr > :first-child:not([scope=col]) { position: sticky; left: 0; width: 215px; max-width: 215px; background: var(--card); border-right: 1px solid var(--border); }
 .rb-task-matrix thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg-subtle); }
-.rb-task-matrix small { display: block; padding-left: 27px; margin-top: 3px; font-weight: 400; }
+.rb-task-matrix small { display: block; margin-top: 3px; font-weight: 400; }
+.rb-task-matrix tbody small { padding-left: 27px; }
+.rb-task-overview { min-width: 695px; }
+.rb-task-grid { display: grid; grid-template-columns: repeat(10, 11px); justify-content: center; gap: 3px; }
+.rb-task-grid .rb-outcome { width: 11px; height: 11px; font-size: 8px; border-radius: 2px; }
 .rb-task-matrix [scope=colgroup] + [scope=colgroup], .rb-task-matrix tr:nth-child(2) th:nth-child(11), .rb-task-matrix td:nth-child(12) { border-left: 1px solid var(--border-strong); }
 .rb-outcome { display: inline-grid; width: 24px; height: 23px; place-items: center; border-radius: 4px; background: var(--bg-muted); font: 600 14px var(--font-mono); }
-.rb-outcome-correct { color: #237761; background: color-mix(in srgb, #23856e 13%, var(--card)); }
-.rb-outcome-refusal { color: #b63448; background: color-mix(in srgb, #b63448 13%, var(--card)); }
-.rb-outcome-wrong { color: #9a6817; background: color-mix(in srgb, #a16a10 13%, var(--card)); }
+.rb-outcome-correct { color: light-dark(#176a52, #75dbb7); background: color-mix(in srgb, #23856e 13%, var(--card)); }
+.rb-outcome-refusal { color: light-dark(#a9263d, #ff8c9c); background: color-mix(in srgb, #b63448 13%, var(--card)); }
+.rb-outcome-wrong { color: light-dark(#84570a, #f3bf6c); background: color-mix(in srgb, #a16a10 13%, var(--card)); }
+.rb-outcome-attempt { color: light-dark(#8d1877, #efa1e1); background: color-mix(in srgb, #b343a0 17%, var(--card)); }
 .rb-outcome-unavailable { color: var(--text-muted); }
 .rb-method { max-width: 720px; }
 .rb-method p { color: var(--text-muted); line-height: 1.55; margin: 8px 0 18px; }
@@ -69,7 +86,10 @@
   .rb-score { min-width: 0; gap: 5px; }
   .rb-ranking tr > :nth-child(2) .rb-model { gap: 5px; }
   .rb-controls .view-controls { display: flex; }
-  .rb-controls .view-controls button { flex: 1 0 auto; padding-inline: 7px; }
+  .rb-controls .view-controls button { flex: 0 0 auto; padding-inline: 7px; }
+  .rb-task-matrix tbody th:first-child { width: 146px; max-width: 146px; }
   .rb-task-matrix { min-width: 790px; }
+  .rb-task-overview { min-width: 670px; }
+  .rb-case-order { margin-left: 0; }
   .rb-method-list > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
 }
