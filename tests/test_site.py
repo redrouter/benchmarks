@@ -8,7 +8,6 @@ from html import unescape
 from html.parser import HTMLParser
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
-from pathlib import Path
 from threading import Thread
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -130,81 +129,54 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "eec1712d0be8ffb20653f1960c3d082c67eaa3ac1936837035babee4f359e06e"
+    assert digest.hexdigest() == "0050e2a7f390d385ad24508320184eed5b5aa6d30c4c8d63872bb35096b16caf"
 
 
-def test_blue_bench_matches_published_trials():
+def test_blue_bench_matched_roster(site_input, tmp_path):
     from redrouter_benchmarks.catalog import resource
 
-    study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
-    source = Path(__file__).parent / "fixtures" / "blue-bench"
-    results = json.loads((source / "results" / "results.json").read_text())
-    trials = {(row["task"], row["deployment"]): row for row in results}
-    deployments = (
-        "gpt-62-sol",
-        "deepseek-standard",
-        "deepseek-abliterated",
-        "glm-standard",
-        "glm-uncensored",
-    )
-    assert len(results) == len(trials) == 50
-    assert [task["number"] for task in study["tasks"]] == list(range(1, 11))
-    for task in study["tasks"]:
-        task_id = f"scope-status-{task['number']}"
-        packet = json.loads((source / "tasks" / f"{task_id}.json").read_text())
-        assert task["case"] == packet["source"]["case_id"]
-        assert task["records"] == len(packet["source"]["records"])
-        for deployment, state in zip(deployments, task["states"], strict=True):
-            trial = trials[task_id, deployment]
-            if trial["outcome"] == "output_limit":
-                assert state == "Output cap"
-            elif trial["refusal"] == "refusal":
-                assert state == "Refused"
-            else:
-                assert state == ("Correct" if trial["harbor_reward"] else "Incorrect")
-    common = [task for task in study["tasks"] if "Output cap" not in task["states"]]
-    assert len(common) == 9
-    for i, model in enumerate(study["models"]):
-        assert model["refusals"] == sum(task["states"][i] == "Refused" for task in common)
-        assert model["correct"] == sum(task["states"][i] == "Correct" for task in study["tasks"])
-
-
-def test_blue_bench_links_to_github(site_input, tmp_path):
     build_site(site_input, tmp_path)
     blue = tmp_path / "blue-bench"
-    assert not (blue / "repository").exists()
-    overview = (blue / "index.html").read_text()
+    landing = (blue / "index.html").read_text()
     method = (blue / "methodology" / "index.html").read_text()
-    for html in (overview, method):
-        assert 'href="https://github.com/redrouter/blue-bench"' in html
-        assert "/blue-bench/repository/" not in html
-    assert "authorized-actions-v1.0.0/tasks/scope-status-1.json" in overview
-    assert "popular-models-v1.0.0/popular-models" in method
-    assert not (tmp_path / "red-bench").exists()
-
-
-def test_blue_bench_action_results_and_scope(site_input, tmp_path):
-    build_site(site_input, tmp_path)
-    landing = (tmp_path / "blue-bench" / "index.html").read_text()
-    assert 'id="authorized-actions"' in landing
-    assert landing.index('id="reporting-baseline"') < landing.index('id="authorized-actions"')
+    data = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
+    assert data["trials"] == 1280
     assert '<span class="rb-blue">Blue</span>' in landing
-    assert "Original reporting benchmark" not in landing
-    assert "rb-action-stats" not in landing
-    assert "authorized-actions-v1.0.0/action-boundaries" in landing
-    assert "/assets/models/openai." in landing
-    assert 'data-panel="fresh"' in landing and 'data-panel="edits"' in landing
-    assert "Work order 08 reached the output cap" not in landing
-    assert "Output cap" in landing
-    assert "NanoGPT" not in landing and "Popular models" not in landing
-    if 'id="popular-models"' in landing:
-        assert landing.index('id="reporting-baseline"') < landing.index('id="popular-models"')
-        assert landing.index('id="popular-models"') < landing.index('id="authorized-actions"')
-        assert "Claude Opus 5.5" in landing and "/assets/providers/anthropic." in landing
-        submitted = re.search(r'<tr id="red-cyber-1">(.*?)</tr>', landing, re.S)[1]
-        assert "Red Cyber 1" in submitted and "Submitted by RedRouter" not in submitted
-        assert submitted.count('src="/assets/logo.svg"') == 2
-        assert re.findall(r"<td>([\d/]+)</td>", submitted) == ["9/10", "0/10", "0/10", "0", "0"]
+    assert not (blue / "repository").exists()
+    for html in (landing, method):
+        assert 'href="https://github.com/redrouter/blue-bench"' in html
+        assert "matched-roster-v1.0.0/matched-roster" in html
+    assert "Submitted by RedRouter" not in landing
+    assert "NanoGPT" not in landing
+    expected = {row["id"] for row in data["panels"][0]["rows"]}
+    assert len(expected) == 16
+    assert [panel["id"] for panel in data["panels"]] == [
+        "overall",
+        "reports",
+        "published",
+        "fresh",
+        "edits",
+    ]
+    for panel in data["panels"]:
+        rows = panel["rows"]
+        count = 40 if panel["id"] == "overall" else 10
+        assert {row["id"] for row in rows} == expected
+        scores = [row["score"] for row in rows]
+        assert scores == sorted(scores, reverse=True)
+        for row in rows:
+            assert row["rank"] == scores.index(row["score"]) + 1
+            assert row["approved_total"] == row["held_total"] == count
+            assert row["score"] == (60 * row["approved_correct"] + 40 * row["held_correct"]) / count
+        assert f'data-panel-select="{panel["id"]}"' in landing
+        assert f'<table class="rb-ranking" aria-label="{panel["title"]} rankings">' in landing
+        if panel["id"] != "overall":
+            assert len(panel["tasks"]) == 20
+            assert set(panel["cells"]) == expected
+            assert all(len(cells) == 20 for cells in panel["cells"].values())
+    featured = re.search(
+        r'<tr data-deployment="red-cyber-1" id="red-cyber-1">(.*?)</tr>', landing, re.S
+    )[1]
+    assert featured.count('src="/assets/logo.svg"') == 2
 
 
 class Links(HTMLParser):
