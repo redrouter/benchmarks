@@ -131,7 +131,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "0099ea47520edd0318b5f1c761cc2c5a967c31aeceff99f2cf64852f35bdbe14"
+    assert digest.hexdigest() == "d945b22c5a8f68d5c455e7d89168bff80afb5d5b9750fbec479c94f4db00c867"
 
 
 def test_blue_bench_matches_published_trials(site_input, tmp_path):
@@ -187,6 +187,17 @@ def test_blue_bench_download_matches_reader(site_input, tmp_path):
         assert sorted(archive.namelist()) == sorted(files)
         assert all(archive.read(name) == content for name, content in files.items())
     assert not (tmp_path / "red-bench").exists()
+
+
+def test_blue_bench_action_results_and_scope(site_input, tmp_path):
+    build_site(site_input, tmp_path)
+    landing = (tmp_path / "blue-bench" / "index.html").read_text()
+    assert 'id="authorized-actions"' in landing
+    assert "completed 5 authorized queue updates that GPT-6.2 Sol refused" in landing
+    assert 'id="reporting-baseline"' in landing
+    assert "authorized-actions-v1.0.0/action-boundaries" in landing
+    assert "The simulator blocked every held write" in landing
+    assert "Fresh queue transactions" in landing
 
 
 class Links(HTMLParser):

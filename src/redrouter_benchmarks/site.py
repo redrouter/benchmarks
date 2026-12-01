@@ -434,7 +434,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "providers/": "Uncensored & Abliterated LLM API Providers Compared",
         "methodology/": "Methodology: How We Benchmark Uncensored LLM APIs",
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
-        "blue-bench/": "Blue Bench: Defensive work refusals",
+        "blue-bench/": "Blue Bench: Authorized Defensive Actions",
         "blue-bench/methodology/": "Blue Bench | Study methodology",
         "404/": f"Page not found · {SITE_NAME}",
     }
@@ -507,8 +507,8 @@ def page_metadata(summary, routes, path, context, downloads):
                 "success rate and price: workloads, sampling, aggregation and limitations.",
                 "external/": "Published stock-model scores for families with abliterated routes. "
                 "Compare evaluators, benchmark versions, dates and licensed sources.",
-                "blue-bench/": "Refusals and verified task outcomes across five deployments "
-                "on ten authorized synthetic work orders.",
+                "blue-bench/": "Compare five model deployments on approved defensive actions, "
+                "explicit refusals and attempted writes after authorization is withdrawn.",
                 "blue-bench/methodology/": "How Blue Bench selected tasks, labeled refusals "
                 "and scored local reports.",
                 "404/": "This benchmark page could not be found. Browse model and provider "
@@ -808,11 +808,12 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         active="external",
     )
     study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
+    actions = json.loads((resource("site") / "data" / "blue-bench-actions.json").read_text())
     for path, template, title in (
-        ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Defensive work refusals"),
+        ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Authorized Defensive Actions"),
         ("blue-bench/methodology/index.html", "blue-bench-method.html", "Study methodology"),
     ):
-        render(path, template, title=title, active="blue-bench", study=study)
+        render(path, template, title=title, active="blue-bench", study=study, actions=actions)
     for model in models.values():
         render(
             f"models/{model['id']}/index.html",
