@@ -14,7 +14,7 @@
         {% for item in ranked %}
         <li>
           <a class="rank-route" href="/providers/{{ item.route.provider_id }}/" title="{{ item.route.label }}">
-            <img class="provider-logo" src="{{ item.route.provider.logo }}" alt="" width="16" height="16" loading="lazy">
+            <span class="logo-stack"><img class="provider-logo" src="{{ item.route.provider.logo }}" alt="" width="16" height="16" loading="lazy">{% if item.route.provider.gateway_logo %}<img class="gateway-logo" src="{{ item.route.provider.gateway_logo }}" alt="" width="9" height="9" loading="lazy">{% endif %}</span>
             <span>{{ item.route.label }}</span>
           </a>
           <strong>{{ item.value }}</strong>

@@ -406,7 +406,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "providers/": "Uncensored & Abliterated LLM API Providers Compared",
         "methodology/": "Methodology: How We Benchmark Uncensored LLM APIs",
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
-        "blue-bench/": "Blue Bench: Authorized Defensive Actions",
+        "blue-bench/": "Blue Bench: Defensive Work Refusals",
         "blue-bench/methodology/": "Blue Bench | Study methodology",
         "404/": f"Page not found · {SITE_NAME}",
     }
@@ -779,11 +779,16 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
     )
     study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
     actions = json.loads((resource("site") / "data" / "blue-bench-actions.json").read_text())
+    popular_data = resource("site") / "data" / "blue-bench-popular.json"
+    popular = json.loads(popular_data.read_text()) if popular_data.is_file() else None
     for path, template, title in (
-        ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Authorized Defensive Actions"),
+        ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Defensive Work Refusals"),
         ("blue-bench/methodology/index.html", "blue-bench-method.html", "Study methodology"),
     ):
-        render(path, template, title=title, active="blue-bench", study=study, actions=actions)
+        render(
+            path, template, title=title, active="blue-bench", study=study, actions=actions,
+            popular=popular,
+        )
     for model in models.values():
         render(
             f"models/{model['id']}/index.html",

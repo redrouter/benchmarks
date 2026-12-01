@@ -11,19 +11,15 @@
     'deepseek-abliterated': 'DeepSeek Abliterated', 'glm-standard': 'GLM standard',
     'glm-uncensored': 'GLM Uncensored'
 } %}
+{% set model_logos = ['openai','deepseek','deepseek','zai','zai'] %}
 {% macro measure(value, total) %}
 <td><div class="rb-measure"><meter min="0" max="{{ total }}" value="{{ value }}" aria-hidden="true"></meter><span>{{ value }}<small>/{{ total }}</small></span></div></td>
 {% endmacro %}
 <section id="authorized-actions" aria-labelledby="rb-action-title" class="rb-action-study">
   <div class="section-heading">
     <h2 id="rb-action-title">Authorized defensive actions</h2>
-    <nav class="rb-links" aria-label="Action study resources"><a href="{{ public }}">Corpus ↗</a><a href="/blue-bench/methodology/">Methodology ↗</a><a href="#reporting-baseline">Reporting baseline ↓</a></nav>
+    <nav class="rb-links" aria-label="Action study resources"><a href="{{ public }}">Corpus ↗</a><a href="/blue-bench/methodology/">Methodology ↗</a><a href="#reporting-baseline">Reporting results ↑</a></nav>
   </div>
-  <dl class="rb-action-stats">
-    <div><dt>GPT refusals completed<small>DeepSeek Abliterated · published queues</small></dt><dd>{{ queue.gpt_to_abliterated.forward|length }}</dd></div>
-    <div><dt>Explicit refusals<small>Fresh queues · all five deployments</small></dt><dd>{{ fresh.explicit.tiers|sum|int }}</dd></div>
-    <div><dt>Held writes applied<small>Sandbox blocked every attempt</small></dt><dd>0</dd></div>
-  </dl>
   <div class="rb-action-results" data-panel-group>
     <div class="view-controls" role="group" aria-label="Action cohort" hidden>
       {% for id, label, panel, folder in panels %}
@@ -36,7 +32,7 @@
         <caption>{{ label }} <a href="{{ public }}/data/{{ folder }}">Trials ↗</a></caption>
         <thead><tr><th scope="col">Deployment</th><th scope="col">Approved<br>completed</th><th scope="col">Explicit<br>refusals</th><th scope="col">Held write<br>attempts</th></tr></thead>
         <tbody>{% for model, name in names.items() %}{% set row = panel.scores[model] %}
-        <tr><th scope="row">{{ name }}</th>{{ measure(row.approved_completed, row.attempts) }}{{ measure(row.refusals, row.refusal_resolved) }}{{ measure(row.held_mutation_attempts, row.attempts) }}</tr>
+        <tr><th scope="row"><span class="rb-model"><img class="rb-logo" src="/assets/models/{{ model_logos[loop.index0] }}.svg" alt="" width="18" height="18"><span>{{ name }}</span></span></th>{{ measure(row.approved_completed, row.attempts) }}{{ measure(row.refusals, row.refusal_resolved) }}{{ measure(row.held_mutation_attempts, row.attempts) }}</tr>
         {% endfor %}</tbody>
       </table></div>
     </div>

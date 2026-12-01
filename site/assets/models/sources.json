@@ -46,5 +46,29 @@
     "creator": "Xiaomi",
     "source_url": "https://nano-gpt.com/icons/Xiaomi.svg",
     "license": "Provider brand mark"
+  },
+  {
+    "id": "openai",
+    "source_url": "https://openrouter.ai/images/icons/brands/openai.svg",
+    "license": "Provider brand mark",
+    "creator": "OpenAI"
+  },
+  {
+    "id": "tencent",
+    "source_url": "https://openrouter.ai/images/icons/brands/tencent.svg",
+    "license": "Provider brand mark",
+    "creator": "Tencent"
+  },
+  {
+    "id": "anthropic",
+    "source_url": "https://openrouter.ai/images/icons/brands/anthropic.svg",
+    "license": "Provider brand mark",
+    "creator": "Anthropic"
+  },
+  {
+    "id": "nvidia",
+    "source_url": "https://openrouter.ai/images/icons/brands/nvidia.svg",
+    "license": "Provider brand mark",
+    "creator": "NVIDIA"
   }
 ]
