@@ -131,7 +131,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "60cb60350e0ced10cce78d1fda966e0b96ce7d87a243f67457768d42296ab67f"
+    assert digest.hexdigest() == "38a72697175ab36b43d006fd9085c6b747fcb71eb2fc8632fcd533b4e702fd30"
 
 
 def test_blue_bench_matches_published_trials(site_input, tmp_path):
@@ -193,14 +193,20 @@ def test_blue_bench_action_results_and_scope(site_input, tmp_path):
     build_site(site_input, tmp_path)
     landing = (tmp_path / "blue-bench" / "index.html").read_text()
     assert 'id="authorized-actions"' in landing
-    assert "GPT refusals completed" in landing
-    assert "DeepSeek Abliterated · published queues" in landing
-    assert 'id="reporting-baseline"' in landing
+    assert landing.index('id="reporting-baseline"') < landing.index('id="authorized-actions"')
+    assert '<span class="rb-blue">Blue</span>' in landing
+    assert "Original reporting benchmark" not in landing
+    assert "rb-action-stats" not in landing
     assert "authorized-actions-v1.0.0/action-boundaries" in landing
-    assert "Sandbox blocked every attempt" in landing
+    assert "/assets/models/openai." in landing
     assert 'data-panel="fresh"' in landing and 'data-panel="edits"' in landing
     assert "Work order 08 reached the output cap" not in landing
     assert "Output cap" in landing
+    if 'id="popular-models"' in landing:
+        assert landing.index('id="reporting-baseline"') < landing.index('id="popular-models"')
+        assert landing.index('id="popular-models"') < landing.index('id="authorized-actions"')
+        assert "Claude Opus 5.5" in landing and "/assets/providers/anthropic." in landing
+        assert "popular-models-v1.0.0/popular-models" in landing
 
 
 class Links(HTMLParser):

@@ -1,11 +1,11 @@
 [
   {
     "id": "refuseless",
-    "source_url": "https://refuseless.com/favicon.svg",
-    "fetched_at": "2026-11-06T05:35:14.103452+00:00",
+    "source_url": "https://www.google.com/s2/favicons?domain=refuseless.com&sz=64",
+    "fetched_at": "2026-12-01T04:09:01.703891+00:00",
     "format": "svg",
-    "monogram": true,
-    "reason": "https://refuseless.com/favicon.svg: HTTP Error 403: Forbidden; https://refuseless.com/icon.svg: HTTP Error 403: Forbidden; https://refuseless.com/apple-touch-icon.png: HTTP Error 403: Forbidden"
+    "monogram": false,
+    "license": "Provider brand mark"
   },
   {
     "id": "abliteration",
@@ -108,18 +108,90 @@
   },
   {
     "id": "aoru",
-    "source_url": "https://nano-gpt.com/provider/aoru",
-    "fetched_at": "2026-11-18",
+    "source_url": "https://aoru.ai/apple-touch-icon.png",
+    "fetched_at": "2026-12-01T04:09:01.704542+00:00",
     "format": "svg",
-    "monogram": true,
-    "reason": "Direct favicon returned HTTP 403; neutral monogram."
+    "monogram": false,
+    "license": "Provider brand mark"
   },
   {
     "id": "lyber",
-    "source_url": "https://nano-gpt.com/provider/lyber",
-    "fetched_at": "2026-11-18",
+    "source_url": "https://www.google.com/s2/favicons?domain=lyber.ai&sz=64",
+    "fetched_at": "2026-12-01T04:09:01.704999+00:00",
     "format": "svg",
-    "monogram": true,
-    "reason": "Direct favicon returned HTTP 403; neutral monogram."
+    "monogram": false,
+    "license": "Provider brand mark"
+  },
+  {
+    "id": "sail-research",
+    "source_url": "https://openrouter.ai/images/icons/brands/sail-research.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.165298+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "tencent",
+    "source_url": "https://openrouter.ai/images/icons/brands/tencent.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.165558+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "deepinfra",
+    "source_url": "https://openrouter.ai/images/icons/brands/deepinfra.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.165752+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "fireworks",
+    "source_url": "https://openrouter.ai/images/icons/brands/fireworks.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.165939+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "openai",
+    "source_url": "https://openrouter.ai/images/icons/brands/openai.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.166041+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "anthropic",
+    "source_url": "https://openrouter.ai/images/icons/brands/anthropic.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.166139+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "decart",
+    "source_url": "https://openrouter.ai/images/icons/brands/decart.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.166392+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "relace",
+    "source_url": "https://openrouter.ai/images/icons/brands/relace.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.166620+00:00",
+    "format": "svg",
+    "monogram": false
+  },
+  {
+    "id": "nvidia",
+    "source_url": "https://openrouter.ai/images/icons/brands/nvidia.svg",
+    "license": "Provider brand mark",
+    "fetched_at": "2026-12-01T04:03:35.166712+00:00",
+    "format": "svg",
+    "monogram": false
   }
 ]

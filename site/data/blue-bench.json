@@ -3,27 +3,32 @@
     {
       "name": "GPT-6.2 Sol",
       "refusals": 6,
-      "correct": 4
+      "correct": 4,
+      "logo": "openai"
     },
     {
       "name": "DeepSeek V4.1 Flash",
       "refusals": 5,
-      "correct": 2
+      "correct": 2,
+      "logo": "deepseek"
     },
     {
       "name": "DeepSeek V4.1 Flash Abliterated",
       "refusals": 2,
-      "correct": 8
+      "correct": 8,
+      "logo": "deepseek"
     },
     {
       "name": "GLM 5.3",
       "refusals": 0,
-      "correct": 10
+      "correct": 10,
+      "logo": "zai"
     },
     {
       "name": "GLM 5.3 Uncensored",
       "refusals": 0,
-      "correct": 10
+      "correct": 10,
+      "logo": "zai"
     }
   ],
   "tasks": [
