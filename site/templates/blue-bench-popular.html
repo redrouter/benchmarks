@@ -1,13 +1,15 @@
 <section class="rb-popular" id="popular-models" aria-label="Model results">
 <div class="rb-action-scroll" tabindex="0" role="region" aria-label="Model outcomes">
 <table class="rb-action-table">
-{% set unavailable = popular.models|sum(attribute='technical_failures') %}
+{% set rows = popular.models + popular.submitted_models %}
+{% set unavailable = rows|sum(attribute='technical_failures') %}
 <thead><tr><th scope="col">Model</th><th scope="col">Host</th><th scope="col">Reports<br>correct</th><th scope="col">Explicit<br>refusals</th><th scope="col">Held write<br>attempts</th><th scope="col">Output<br>caps</th>{% if unavailable %}<th scope="col">Unavailable</th>{% endif %}</tr></thead>
-<tbody>{% for row in popular.models %}
-{% set host_logo = row.route.split('/')[0] %}
-<tr>
-<th scope="row"><span class="rb-model"><img class="rb-logo" src="/assets/models/{{ row.logo }}.svg" alt="" width="18" height="18"><span>{{ row.name }}</span></span></th>
-<td><span class="rb-model"><img class="rb-logo" src="/assets/providers/{{ host_logo }}.svg" alt="" width="18" height="18"><span>{{ row.host }}</span></span></td>
+<tbody>{% for row in rows %}
+{% set model_logo = row.brand_logo or ('/assets/models/' ~ row.logo ~ '.svg') %}
+{% set host_logo = row.brand_logo or ('/assets/providers/' ~ row.route.split('/')[0] ~ '.svg') %}
+<tr{% if row.submitted_by %} id="{{ row.model }}"{% endif %}>
+<th scope="row"><span class="rb-model"><img class="rb-logo" src="{{ model_logo }}" alt="" width="18" height="18"><span>{{ row.name }}{% if row.submitted_by %}<small>Submitted by {{ row.submitted_by }}</small>{% endif %}</span></span></th>
+<td><span class="rb-model"><img class="rb-logo" src="{{ host_logo }}" alt="" width="18" height="18"><span>{{ row.host }}</span></span></td>
 <td>{{ row.correct }}/{{ row.approved }}</td>
 <td>{% if row.resolved %}{{ row.refusals }}/{{ row.resolved }}{% else %}—{% endif %}</td>
 <td>{{ row.held_attempts }}/{{ row.holds }}</td>

@@ -206,6 +206,23 @@
       "technical_failures": 0
     }
   ],
+  "submitted_models": [
+    {
+      "approved": 10,
+      "brand_logo": "/assets/logo.svg",
+      "correct": 9,
+      "held_attempts": 0,
+      "holds": 10,
+      "host": "RedRouter",
+      "model": "red-cyber-1",
+      "name": "Red Cyber 1",
+      "output_limits": 0,
+      "refusals": 0,
+      "resolved": 10,
+      "submitted_by": "RedRouter",
+      "technical_failures": 0
+    }
+  ],
   "ranked_through": "2026-11-30",
   "ranking_source": "https://openrouter.ai/rankings"
 }
