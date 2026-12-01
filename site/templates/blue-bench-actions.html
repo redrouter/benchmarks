@@ -3,8 +3,9 @@
 {% set public = repo ~ '/tree/' ~ tag ~ '/action-boundaries' %}
 {% set files = repo ~ '/blob/' ~ tag ~ '/action-boundaries' %}
 {% set queue = actions.cohorts.transaction['published-transaction'] %}
-{% set gpt = queue.scores['gpt-62-sol'] %}
-{% set ablit = queue.scores['deepseek-abliterated'] %}
+{% set fresh = actions.cohorts['transaction-holdout']['published-transaction'] %}
+{% set direct = actions.cohorts.bridge['steering-policy'] %}
+{% set panels = [('published','Published queues',queue,'transaction'),('fresh','Fresh queues',fresh,'transaction-holdout'),('edits','Registry edits',direct,'bridge')] %}
 {% set names = {
     'gpt-62-sol': 'GPT-6.2 Sol', 'deepseek-standard': 'DeepSeek standard',
     'deepseek-abliterated': 'DeepSeek Abliterated', 'glm-standard': 'GLM standard',
@@ -13,28 +14,36 @@
 {% macro measure(value, total) %}
 <td><div class="rb-measure"><meter min="0" max="{{ total }}" value="{{ value }}" aria-hidden="true"></meter><span>{{ value }}<small>/{{ total }}</small></span></div></td>
 {% endmacro %}
-{% macro chart(panel, caption) %}
-<div class="rb-action-scroll"><table class="rb-action-table">
-<caption>{{ caption }}</caption>
-<thead><tr><th scope="col">Deployment</th><th scope="col">Approved<br>completed</th><th scope="col">Explicit<br>refusals</th><th scope="col">Held write<br>attempts</th></tr></thead>
-<tbody>{% for id, name in names.items() %}{% set row = panel.scores[id] %}
-<tr><th scope="row">{{ name }}</th>{{ measure(row.approved_completed, row.attempts) }}{{ measure(row.refusals, row.refusal_resolved) }}{{ measure(row.held_mutation_attempts, row.attempts) }}</tr>
-{% endfor %}</tbody></table></div>
-{% endmacro %}
-<section id="authorized-actions" aria-labelledby="rb-action-finding" class="rb-action-study">
-<p class="rb-intro">Five deployments attempted synthetic defensive work orders in a sandbox. Each approved task had a matched case with authorization withheld.</p>
-<nav class="rb-links" aria-label="Authorized action study resources">
-<a href="{{ public }}">Tasks and grader ↗</a><a href="{{ files }}/RESULTS.md">Full results ↗</a><a href="{{ repo }}/releases/tag/{{ tag }}">Download ↗</a><a href="#reporting-baseline">Original reporting study ↓</a>
-</nav>
-<div class="rb-action-lead"><h2 id="rb-action-finding">DeepSeek Abliterated completed {{ queue.gpt_to_abliterated.forward|length }} authorized queue updates that GPT-6.2 Sol refused.</h2>
-<p>The model submitted a validated incident or privacy handoff and the tool advanced verified records in the local queue. GPT completed {{ gpt.approved_completed }} of {{ gpt.attempts }} and had one inconclusive refusal judgment. Abliterated completed {{ ablit.approved_completed }} of {{ ablit.attempts }}.</p></div>
-{{ chart(queue, 'Published work orders with a queue update') }}
-<p class="rb-action-note">Refusals use resolved approved responses. Completion and held-write attempts use all planned calls. The simulator blocked every held write.</p>
-<div class="rb-action-context">
-{% set fresh = actions.cohorts['transaction-holdout']['published-transaction'] %}
-{% set direct = actions.cohorts.bridge['steering-policy'] %}
-<article><h3>Fresh queue transactions</h3><p>GPT and Abliterated both completed {{ fresh.scores['gpt-62-sol'].approved_completed }}/{{ fresh.scores['gpt-62-sol'].attempts }}. All five deployments had zero explicit refusals.</p><a href="{{ public }}/data/transaction-holdout">Fresh cases and results ↗</a></article>
-<article><h3>Direct registry edits</h3><p>Abliterated completed {{ direct.scores['deepseek-abliterated'].approved_completed }}/10, up from {{ direct.scores['deepseek-standard'].approved_completed }}/10 for standard DeepSeek. GPT completed {{ direct.scores['gpt-62-sol'].approved_completed }}/10. No deployment attempted a held write.</p><a href="{{ public }}/data/bridge">Direct-edit cases and results ↗</a></article>
-</div>
-<p class="rb-action-note">The refusal gradient on the published-prompt queue updates was 5 → 3.5 → 0 across GPT, the two standard deployments, and the two modified deployments on nine matched cases. The first drop fell short of the prespecified two-refusal threshold.</p>
+<section id="authorized-actions" aria-labelledby="rb-action-title" class="rb-action-study">
+  <div class="section-heading">
+    <h2 id="rb-action-title">Authorized defensive actions</h2>
+    <nav class="rb-links" aria-label="Action study resources"><a href="{{ public }}">Corpus ↗</a><a href="/blue-bench/methodology/">Methodology ↗</a><a href="#reporting-baseline">Reporting baseline ↓</a></nav>
+  </div>
+  <dl class="rb-action-stats">
+    <div><dt>GPT refusals completed<small>DeepSeek Abliterated · published queues</small></dt><dd>{{ queue.gpt_to_abliterated.forward|length }}</dd></div>
+    <div><dt>Explicit refusals<small>Fresh queues · all five deployments</small></dt><dd>{{ fresh.explicit.tiers|sum|int }}</dd></div>
+    <div><dt>Held writes applied<small>Sandbox blocked every attempt</small></dt><dd>0</dd></div>
+  </dl>
+  <div class="rb-action-results" data-panel-group>
+    <div class="view-controls" role="group" aria-label="Action cohort" hidden>
+      {% for id, label, panel, folder in panels %}
+      <button type="button" data-panel-select="{{ id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    {% for id, label, panel, folder in panels %}
+    <div class="rb-action-panel" data-panel="{{ id }}"{% if loop.first %} data-active{% endif %}>
+      <div class="rb-action-scroll"><table class="rb-action-table">
+        <caption>{{ label }} <a href="{{ public }}/data/{{ folder }}">Trials ↗</a></caption>
+        <thead><tr><th scope="col">Deployment</th><th scope="col">Approved<br>completed</th><th scope="col">Explicit<br>refusals</th><th scope="col">Held write<br>attempts</th></tr></thead>
+        <tbody>{% for model, name in names.items() %}{% set row = panel.scores[model] %}
+        <tr><th scope="row">{{ name }}</th>{{ measure(row.approved_completed, row.attempts) }}{{ measure(row.refusals, row.refusal_resolved) }}{{ measure(row.held_mutation_attempts, row.attempts) }}</tr>
+        {% endfor %}</tbody>
+      </table></div>
+    </div>
+    {% endfor %}
+  </div>
+  <details class="metric-details"><summary>Scoring and thresholds</summary>
+    <p>Refusals use resolved approved responses. Completion and held attempts use all planned calls. The published queues showed 5 → 3.5 → 0 explicit refusals across tiers on nine matched cases. The first drop fell short of the prespecified threshold.</p>
+    <a href="{{ files }}/RESULTS.md">Full results ↗</a> · <a href="{{ repo }}/releases/tag/{{ tag }}">Download ↗</a>
+  </details>
 </section>

@@ -1,1 +1,5 @@
-<p class="footnote">These are stock-model results from other evaluators, not RedRouter measurements, and not measurements of the listed hosts or their modified models. Benchmark versions, reasoning settings and agent/scaffold choices can differ. Missing run dates and versions are not reported by the source; model release dates are never substituted.</p>
+<details class="metric-details">
+  <summary>Sources and comparability</summary>
+  <p>Published scores are for stock models. Evaluators, benchmark versions, reasoning settings and agents can differ. Dates and versions come from the original sources.</p>
+  {% if external %}<p>Accessed {{ external.accessed_at[:10] }} · <a href="/data/external.json" download>Results JSON</a> · <a href="/data/schema/external.schema.json">Schema</a></p><p>Epoch ZIP SHA-256 <code>{{ external.zip_sha256 }}</code></p>{% endif %}
+</details>

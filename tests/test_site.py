@@ -131,7 +131,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "d945b22c5a8f68d5c455e7d89168bff80afb5d5b9750fbec479c94f4db00c867"
+    assert digest.hexdigest() == "60cb60350e0ced10cce78d1fda966e0b96ce7d87a243f67457768d42296ab67f"
 
 
 def test_blue_bench_matches_published_trials(site_input, tmp_path):
@@ -193,11 +193,14 @@ def test_blue_bench_action_results_and_scope(site_input, tmp_path):
     build_site(site_input, tmp_path)
     landing = (tmp_path / "blue-bench" / "index.html").read_text()
     assert 'id="authorized-actions"' in landing
-    assert "completed 5 authorized queue updates that GPT-6.2 Sol refused" in landing
+    assert "GPT refusals completed" in landing
+    assert "DeepSeek Abliterated · published queues" in landing
     assert 'id="reporting-baseline"' in landing
     assert "authorized-actions-v1.0.0/action-boundaries" in landing
-    assert "The simulator blocked every held write" in landing
-    assert "Fresh queue transactions" in landing
+    assert "Sandbox blocked every attempt" in landing
+    assert 'data-panel="fresh"' in landing and 'data-panel="edits"' in landing
+    assert "Work order 08 reached the output cap" not in landing
+    assert "Output cap" in landing
 
 
 class Links(HTMLParser):

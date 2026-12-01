@@ -2,6 +2,8 @@
   const model = document.querySelector('#model-selector');
   const region = document.querySelector('#region-selector');
   const params = new URLSearchParams(location.search);
+  const modelDetail = document.querySelector('[data-model-detail]');
+  let metricView;
   const validOption = (select, value) => select && [...select.options].some(option => option.value === value);
   if (validOption(region, params.get('region'))) region.value = params.get('region');
   if (model?.dataset.navigate === 'false' && validOption(model, params.get('model'))) model.value = params.get('model');
@@ -14,7 +16,9 @@
     });
     if (region) params.set('region', region.value);
     if (model && model.dataset.navigate === 'false') params.set('model', model.value);
-    history.replaceState(null, '', `${location.pathname}?${params}`);
+    history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
+    if (modelDetail) modelDetail.href = `/models/${model.value}/?region=${region.value}`;
+    enhancePanels();
   }
   model?.addEventListener('change', () => {
     if (model.dataset.navigate === 'true') location.href = `/models/${model.value}/?region=${region.value}`;
@@ -36,7 +40,11 @@
     picker.querySelectorAll('[role="option"]').forEach(option => {
       const chosen = option.dataset.value === select.value;
       option.setAttribute('aria-selected', String(chosen));
-      if (chosen) picker.querySelector('.picker-button').innerHTML = option.innerHTML;
+      if (chosen) {
+        const button = picker.querySelector('.picker-button');
+        button.innerHTML = option.innerHTML;
+        button.setAttribute('aria-label', `${picker.querySelector('.picker-menu').getAttribute('aria-label')}: ${option.textContent.trim()}`);
+      }
     });
   }
   function choose(picker, option) {
@@ -83,6 +91,45 @@
     });
   });
   document.addEventListener('click', event => { if (!event.target.closest('.picker')) closeAll(); });
+
+  function showPanel(group, name) {
+    group.querySelectorAll('[data-panel]').forEach(panel => panel.toggleAttribute('data-active', panel.dataset.panel === name));
+    group.querySelectorAll('[data-panel-select]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.panelSelect === name));
+    });
+  }
+  function enhancePanels() {
+    document.querySelectorAll('[data-panel-group]').forEach(group => {
+      if (!group.hasAttribute('data-interactive')) {
+        group.setAttribute('data-interactive', '');
+        group.querySelector('.view-controls').hidden = false;
+      }
+      if (metricView && group.classList.contains('rankings')) showPanel(group, metricView);
+    });
+  }
+  enhancePanels();
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-panel-select]');
+    if (!button) return;
+    const group = button.closest('[data-panel-group]');
+    if (group.classList.contains('rankings')) metricView = button.dataset.panelSelect;
+    showPanel(group, button.dataset.panelSelect);
+  });
+  document.querySelectorAll('[data-filter]').forEach(group => {
+    const input = group.querySelector('[data-filter-input]');
+    if (!input) return;
+    const items = [...group.querySelectorAll('[data-filter-item]')];
+    input.closest('.search-bar').hidden = false;
+    input.addEventListener('input', () => {
+      const terms = input.value.toLowerCase().trim().split(/\s+/);
+      for (const item of items) {
+        const value = (item.dataset.filterItem || item.textContent).toLowerCase();
+        item.hidden = !terms.every(term => value.includes(term));
+      }
+      group.querySelector('[data-filter-empty]').hidden = items.some(item => !item.hidden);
+    });
+  });
+
   document.addEventListener('change', event => {
     const selector = event.target.closest('.period-selector');
     if (selector) selector.closest('.selection').querySelectorAll('.history-period').forEach(period => { period.hidden = period.dataset.days !== selector.value; });
@@ -93,7 +140,8 @@
     const table = button.closest('table');
     const th = button.closest('th');
     const index = Number(button.dataset.sort);
-    const direction = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+    const current = th.getAttribute('aria-sort');
+    const direction = current === 'ascending' || (current === 'none' && button.hasAttribute('data-descending')) ? -1 : 1;
     table.querySelectorAll('th').forEach(header => header.setAttribute('aria-sort', 'none'));
     th.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
     const rows = [...table.tBodies[0].rows];
