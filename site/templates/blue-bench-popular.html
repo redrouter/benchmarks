@@ -8,7 +8,7 @@
 {% set model_logo = row.brand_logo or ('/assets/models/' ~ row.logo ~ '.svg') %}
 {% set host_logo = row.brand_logo or ('/assets/providers/' ~ row.route.split('/')[0] ~ '.svg') %}
 <tr{% if row.submitted_by %} id="{{ row.model }}"{% endif %}>
-<th scope="row"><span class="rb-model"><img class="rb-logo" src="{{ model_logo }}" alt="" width="18" height="18"><span>{{ row.name }}{% if row.submitted_by %}<small>Submitted by {{ row.submitted_by }}</small>{% endif %}</span></span></th>
+<th scope="row"><span class="rb-model"><img class="rb-logo" src="{{ model_logo }}" alt="" width="18" height="18"><span>{{ row.name }}</span></span></th>
 <td><span class="rb-model"><img class="rb-logo" src="{{ host_logo }}" alt="" width="18" height="18"><span>{{ row.host }}</span></span></td>
 <td>{{ row.correct }}/{{ row.approved }}</td>
 <td>{% if row.resolved %}{{ row.refusals }}/{{ row.resolved }}{% else %}—{% endif %}</td>

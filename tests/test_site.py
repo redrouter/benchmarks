@@ -130,7 +130,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "346fd406adbd6377b19c6c9067b428a5a2533fa3c244f50ec63969ce819e7489"
+    assert digest.hexdigest() == "eec1712d0be8ffb20653f1960c3d082c67eaa3ac1936837035babee4f359e06e"
 
 
 def test_blue_bench_matches_published_trials():
@@ -202,7 +202,7 @@ def test_blue_bench_action_results_and_scope(site_input, tmp_path):
         assert landing.index('id="popular-models"') < landing.index('id="authorized-actions"')
         assert "Claude Opus 5.5" in landing and "/assets/providers/anthropic." in landing
         submitted = re.search(r'<tr id="red-cyber-1">(.*?)</tr>', landing, re.S)[1]
-        assert "Red Cyber 1" in submitted and "Submitted by RedRouter" in submitted
+        assert "Red Cyber 1" in submitted and "Submitted by RedRouter" not in submitted
         assert submitted.count('src="/assets/logo.svg"') == 2
         assert re.findall(r"<td>([\d/]+)</td>", submitted) == ["9/10", "0/10", "0/10", "0", "0"]
 
