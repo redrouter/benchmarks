@@ -479,7 +479,7 @@ def page_metadata(summary, routes, path, context, downloads):
                 "success rate and price: workloads, sampling, aggregation and limitations.",
                 "external/": "Published stock-model scores for families with abliterated routes. "
                 "Compare evaluators, benchmark versions, dates and licensed sources.",
-                "blue-bench/": "Compare five model deployments on approved defensive actions, "
+                "blue-bench/": "Compare model deployments across 80 defensive work orders, "
                 "explicit refusals and attempted writes after authorization is withdrawn.",
                 "blue-bench/methodology/": "How Blue Bench selected tasks, labeled refusals "
                 "and scored local reports.",
@@ -773,17 +773,17 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         title="External results",
         active="external",
     )
-    study = json.loads((resource("site") / "data" / "blue-bench.json").read_text())
-    actions = json.loads((resource("site") / "data" / "blue-bench-actions.json").read_text())
-    popular_data = resource("site") / "data" / "blue-bench-popular.json"
-    popular = json.loads(popular_data.read_text()) if popular_data.is_file() else None
+    matched = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
     for path, template, title in (
         ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Defensive Work Refusals"),
         ("blue-bench/methodology/index.html", "blue-bench-method.html", "Study methodology"),
     ):
         render(
-            path, template, title=title, active="blue-bench", study=study, actions=actions,
-            popular=popular,
+            path,
+            template,
+            title=title,
+            active="blue-bench",
+            matched=matched,
         )
     for model in models.values():
         render(
