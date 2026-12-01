@@ -50,3 +50,36 @@
 
 
 .rb-chart figcaption, .rb-cases h2 { margin-bottom: 16px; }
+
+.rb-action-study p, .rb-baseline .rb-intro { max-width: 74ch; }
+.rb-action-lead { margin: 36px 0 24px; }
+.rb-action-lead h2 { max-width: 34ch; }
+.rb-action-lead p, .rb-action-context p { color: var(--text-muted); line-height: 1.6; }
+.rb-action-scroll { border: 1px solid var(--border-strong); border-radius: 9px; overflow: hidden; }
+.rb-action-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.rb-action-table caption { text-align: left; font-weight: 650; padding: 16px; background: var(--bg-subtle); }
+.rb-action-table th, .rb-action-table td { text-align: left; padding: 11px 16px; border-top: 1px solid var(--border); }
+.rb-action-table th:first-child { width: 30%; }
+.rb-action-table thead th { font-size: 13px; vertical-align: bottom; }
+.rb-action-table tbody th { font-size: 14px; font-weight: 550; }
+.rb-measure { display: flex; align-items: center; gap: 8px; font: 13px var(--font-mono); white-space: nowrap; }
+.rb-measure small { display: inline; color: var(--text-muted); }
+.rb-measure meter { width: 100%; min-width: 14px; height: 12px; accent-color: #23856e; }
+.rb-measure meter::-webkit-meter-optimum-value { background: #23856e; }
+.rb-action-table td:nth-child(3) meter::-webkit-meter-optimum-value,
+.rb-action-table td:nth-child(4) meter::-webkit-meter-optimum-value { background: #b63448; }
+.rb-action-table td:nth-child(3) meter, .rb-action-table td:nth-child(4) meter { accent-color: #b63448; }
+.rb-action-note { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+.rb-action-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 28px 0; }
+.rb-action-context h3 { font-size: 17px; margin: 0; }
+.rb-action-context p { margin: 6px 0; }
+.rb-action-context a { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.rb-baseline { padding-top: 32px; margin-top: 42px; border-top: 1px solid var(--border-strong); }
+.rb-baseline .rb-intro { margin-top: 8px; }
+@media (max-width: 620px) {
+  .rb-action-table th, .rb-action-table td { padding: 9px 6px; }
+  .rb-action-table th:first-child { width: 34%; }
+  .rb-action-table th, .rb-action-table tbody th, .rb-measure { font-size: 12px; }
+  .rb-measure meter { display: none; }
+  .rb-action-context { grid-template-columns: 1fr; gap: 18px; }
+}
