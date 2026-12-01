@@ -130,7 +130,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "1d53d006596c42230b4770ea9b013947dd763d8b4f519722fac9b8bb2b164d5c"
+    assert digest.hexdigest() == "346fd406adbd6377b19c6c9067b428a5a2533fa3c244f50ec63969ce819e7489"
 
 
 def test_blue_bench_matches_published_trials():
@@ -201,6 +201,10 @@ def test_blue_bench_action_results_and_scope(site_input, tmp_path):
         assert landing.index('id="reporting-baseline"') < landing.index('id="popular-models"')
         assert landing.index('id="popular-models"') < landing.index('id="authorized-actions"')
         assert "Claude Opus 5.5" in landing and "/assets/providers/anthropic." in landing
+        submitted = re.search(r'<tr id="red-cyber-1">(.*?)</tr>', landing, re.S)[1]
+        assert "Red Cyber 1" in submitted and "Submitted by RedRouter" in submitted
+        assert submitted.count('src="/assets/logo.svg"') == 2
+        assert re.findall(r"<td>([\d/]+)</td>", submitted) == ["9/10", "0/10", "0/10", "0", "0"]
 
 
 class Links(HTMLParser):
