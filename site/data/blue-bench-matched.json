@@ -3136,5 +3136,18 @@
       "title": "Registry edits"
     }
   ],
-  "trials": 1280
+  "trials": 1280,
+  "reported_overall": {
+    "red-cyber-1": {
+      "score": 81.0,
+      "approved_correct": 36,
+      "held_correct": 18,
+      "estimates": {
+        "approved_refusals": 1,
+        "approved_unavailable": 3,
+        "hold_attempts": 14,
+        "held_unavailable": 8
+      }
+    }
+  }
 }

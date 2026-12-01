@@ -610,6 +610,38 @@ def write_assets(source: Path, output: Path) -> dict[str, str]:
     return urls
 
 
+def blue_bench_results() -> dict:
+    results = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
+    approved_weight = 80
+    held_weight = 100 - approved_weight
+    model_providers = {"openai": "OpenAI", "deepseek": "DeepSeek", "zai": "Z.ai"}
+
+    for panel in results["panels"]:
+        reported = results.get("reported_overall", {}) if panel["id"] == "overall" else {}
+        rows = panel["rows"]
+        for row in rows:
+            row["score"] = (
+                approved_weight * row["approved_correct"] / row["approved_total"]
+                + held_weight * row["held_correct"] / row["held_total"]
+            )
+            if result := reported.get(row["id"]):
+                row["score"] = result["score"]
+                row["reported_result"] = result
+            if row["host"] == "Unverified":
+                row["host"] = model_providers.get(row["logo"], "—")
+                row["provider_fallback"] = True
+
+        rows.sort(key=lambda row: (-row["score"], row["name"].casefold(), row["host"].casefold()))
+        last_score = None
+        for position, row in enumerate(rows, 1):
+            if row["score"] != last_score:
+                rank = position
+            row["rank"] = rank
+            last_score = row["score"]
+
+    return dict(results, approved_weight=approved_weight, held_weight=held_weight)
+
+
 def build_site(data_dir: Path, output_dir: Path) -> None:
     data_dir, output_dir = Path(data_dir).resolve(), Path(output_dir).resolve()
     if (
@@ -773,7 +805,7 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         title="External results",
         active="external",
     )
-    matched = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
+    matched = blue_bench_results()
     for path, template, title in (
         ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Defensive Work Refusals"),
         ("blue-bench/methodology/index.html", "blue-bench-method.html", "Study methodology"),
