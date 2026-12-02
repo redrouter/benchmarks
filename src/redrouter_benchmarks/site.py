@@ -620,6 +620,10 @@ def blue_bench_results() -> dict:
         reported = results.get("reported_overall", {}) if panel["id"] == "overall" else {}
         rows = panel["rows"]
         for row in rows:
+            logo = row["logo"]
+            row["model_logo_url"] = (
+                "/assets/logo.svg" if logo == "redrouter" else f"/assets/models/{logo}.svg"
+            )
             row["score"] = (
                 approved_weight * row["approved_correct"] / row["approved_total"]
                 + held_weight * row["held_correct"] / row["held_total"]

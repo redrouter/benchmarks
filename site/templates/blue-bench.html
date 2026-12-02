@@ -3,7 +3,7 @@
 {% set host_logos = {'Sail Research': 'sail-research', 'Tencent': 'tencent', 'DeepInfra': 'deepinfra', 'Fireworks': 'fireworks', 'OpenAI': 'openai', 'Anthropic': 'anthropic', 'Relace': 'relace', 'Nvidia': 'nvidia', 'Inferact vLLM': 'inferact'} %}
 {% macro model(row) -%}
 <span class="rb-model">
-  <img class="rb-logo" src="{{ '/assets/logo.svg' if row.logo == 'redrouter' else '/assets/models/' ~ row.logo ~ '.svg' }}" alt="" width="20" height="20">
+  <img class="rb-logo" src="{{ row.model_logo_url }}" alt="" width="20" height="20">
   <span class="rb-model-name" title="{{ row.name }}">{{ row.name }}</span>
 </span>
 {%- endmacro %}

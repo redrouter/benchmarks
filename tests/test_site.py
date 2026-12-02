@@ -129,7 +129,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "89ffc79b392caff2ab8929117d540b7f6df3feb7e5d06c3b1c52af937c066e77"
+    assert digest.hexdigest() == "8d786b2a186280fd47be26768bf44c460f526ba165d36f62ed169787fbcd8008"
 
 
 def test_blue_bench_matched_roster(site_input, tmp_path):
@@ -146,7 +146,7 @@ def test_blue_bench_matched_roster(site_input, tmp_path):
     assert re.findall(r'<a href="([^"]+)"', nav)[:2] == ["/", "/blue-bench/"]
     preview = re.search(r'<section class="bench-preview".*?</section>', home, re.S)[0]
     assert '<a class="bench-preview-link" href="/blue-bench/">' in preview
-    assert "80 cases" in preview
+    assert "<p>Defensive work and holds · 80 cases</p>" in preview
     assert "Reported follow-up" in preview
     assert '<span class="rb-blue">Blue</span>' in landing
     assert '<em class="rb-page-subtitle">Defensive Work Refusals</em>' in landing
@@ -207,16 +207,26 @@ def test_blue_bench_matched_roster(site_input, tmp_path):
         assert [float(score) for _, _, score in rendered] == scores
         if panel["id"] == "overall":
             names = {row["id"]: row["name"] for row in rows}
+            logos = {row["name"]: row["logo"] for row in rows}
             preview_rows = re.findall(
-                r'<tr><td>(\d+)</td><th scope="row">([^<]+)(?:<small>[^<]+</small>)?</th>'
-                r"<td>([\d.]+)</td></tr>",
+                r'<tr>\s*<td>(\d+)</td>\s*<th scope="row"><span class="rb-model">\s*'
+                r'<img class="rb-logo" src="([^"]+)"[^>]*>\s*'
+                r"<span>([^<]+)(?:<small>[^<]+</small>)?</span>\s*</span></th>\s*"
+                r"<td>([\d.]+)</td>\s*</tr>",
                 preview,
             )
-            assert preview_rows == [
+            assert [(rank, name, score) for rank, _, name, score in preview_rows] == [
                 (rank, names[deployment], score)
                 for deployment, rank, score in rendered
                 if int(rank) <= 3
             ]
+            for _, logo, name, _ in preview_rows:
+                expected_logo = (
+                    "/assets/logo"
+                    if logos[name] == "redrouter"
+                    else (f"/assets/models/{logos[name]}")
+                )
+                assert logo.split(".", 1)[0] == expected_logo
         for deployment, rank, score in rendered:
             assert score == f"{expected_scores[deployment]:g}"
             assert int(rank) == scores.index(float(score)) + 1
