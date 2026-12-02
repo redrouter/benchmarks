@@ -4,7 +4,7 @@
 .rb-blue { color: light-dark(#1e57af, #7ab2ff); }
 .rb-title-divider { color: var(--text-muted); font-weight: 400; }
 .rb-page-subtitle { font-family: Georgia, serif; font-weight: 400; }
-.bench-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 24px 40px; align-items: center; padding: 22px 24px; margin-bottom: 24px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); }
+.bench-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 24px 40px; align-items: center; padding: 22px 24px; margin-bottom: 24px; border: 1px solid var(--border-strong); border-radius: 9px; }
 .bench-preview-intro h2 { font-size: var(--text-xl); }
 .bench-preview-intro p { max-width: 43ch; margin: 6px 0 14px; color: var(--text-muted); }
 .bench-preview-link { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid currentColor; border-radius: 6px; color: light-dark(#1e57af, #7ab2ff); font-weight: 600; font-size: var(--text-sm); }
@@ -23,7 +23,7 @@
 .rb-panel + .rb-panel { margin-top: 22px; }
 .rb-leaderboard[data-interactive] [data-panel]:not([data-active]) { display: none; }
 .rb-leaderboard[data-interactive] .rb-panel { margin-top: 0; }
-.rb-scroll { overflow: auto; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--card); }
+.rb-scroll { overflow: auto; border: 1px solid var(--border-strong); border-radius: 9px; }
 .rb-scroll:focus-visible { outline: 2px solid #286ec5; outline-offset: 2px; }
 .rb-ranking, .rb-task-matrix { border-collapse: separate; border-spacing: 0; width: 100%; }
 .rb-ranking { min-width: 950px; table-layout: fixed; }

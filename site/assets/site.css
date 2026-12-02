@@ -238,9 +238,6 @@ select {
   overflow:auto;
   border:1px solid var(--border);
   border-radius:var(--radius-lg);
-  background:color-mix(in srgb,var(--card) 55%,transparent);
-  -webkit-backdrop-filter:blur(20px) saturate(1.2);
-  backdrop-filter:blur(20px) saturate(1.2);
 }
 table {
   border-collapse:separate;
@@ -349,10 +346,10 @@ td.numeric small {
   gap:20px;
   margin-top:30px;
 }
-.chart-card, .directory-item, .rb-chart {
+.chart-card, .directory-item, .table-scroll, .bench-preview, .rb-scroll {
   background:var(--card-surface);
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
 }
 .chart-card {
   border:1px solid var(--border);
@@ -967,7 +964,6 @@ main { padding-top: 32px; }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .aurora { opacity: .22; }
 }
-.chart-card, .directory-item, .table-scroll { background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .table-bar { padding: 9px 12px; gap: 16px; }
 .filter-group, .filter-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .filter-actions { margin-left: auto; gap: 12px; }

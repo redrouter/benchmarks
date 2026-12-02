@@ -2,10 +2,10 @@
 {% macro provider_window() -%}
 <p class="live-status"><span class="live-dot" aria-hidden="true"></span><span>{{ summary.window_hours }}h window <span aria-hidden="true">·</span> <time datetime="{{ summary.generated_at }}">{{ summary.generated_at|timestamp }}</time></span></p>
 {%- endmacro %}
-{% block heading %}<h1>{{ model.name if model else 'Benchmarks overview' }}</h1>{% endblock %}
 {% block status %}{% if model %}{{ provider_window() }}{% endif %}{% endblock %}
 {% block content %}
 {% if active == 'overview' %}
+<h1 class="sr-only">Abliterated Benchmarks</h1>
 {% include 'blue-bench-preview.html' %}
 <div class="section-heading"><h2>Provider benchmarks</h2>{{ provider_window() }}</div>
 {% endif %}
