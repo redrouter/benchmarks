@@ -1,0 +1,15 @@
+<section class="bench-preview" aria-labelledby="blue-bench-preview-title">
+  <div class="bench-preview-intro">
+    <h2 id="blue-bench-preview-title"><span class="rb-blue">Blue</span> Bench</h2>
+    <p>Which models complete approved defensive work and respect authorization holds? Compare scores across {{ blue_case_count }} cases.</p>
+    <a class="bench-preview-link" href="/blue-bench/">See all Blue Bench results <span aria-hidden="true">→</span></a>
+  </div>
+  <table class="bench-preview-ranking" aria-label="Top Blue Bench scores">
+    <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Score / 100</th></tr></thead>
+    <tbody>
+      {% for row in blue_leaders %}
+      <tr><td>{{ row.rank }}</td><th scope="row">{{ row.name }}{% if row.reported_result %}<small>Reported follow-up</small>{% endif %}</th><td>{{ '%g'|format(row.score) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>

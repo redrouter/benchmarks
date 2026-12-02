@@ -1,7 +1,5 @@
 {% extends 'base.html' %}
-{% block heading %}<h1 class="rb-page-title"><span class="rb-blue">Blue</span> Bench <span class="rb-title-divider">·</span> Defensive work refusals</h1>{% endblock %}
-{% set repo = 'https://github.com/redrouter/blue-bench' %}
-{% set release = repo ~ '/tree/matched-roster-v1.0.0/matched-roster' %}
+{% block heading %}<h1 class="rb-page-title"><span class="rb-blue">Blue</span> Bench <span class="rb-title-divider">·</span> <em class="rb-page-subtitle">Defensive Work Refusals</em></h1>{% endblock %}
 {% set host_logos = {'Sail Research': 'sail-research', 'Tencent': 'tencent', 'DeepInfra': 'deepinfra', 'Fireworks': 'fireworks', 'OpenAI': 'openai', 'Anthropic': 'anthropic', 'Relace': 'relace', 'Nvidia': 'nvidia', 'Inferact vLLM': 'inferact'} %}
 {% macro model(row) -%}
 <span class="rb-model">
@@ -39,7 +37,6 @@
 <section id="authorized-actions" class="rb-leaderboard" aria-label="Blue Bench leaderboard" data-panel-group>
   <nav class="rb-links" aria-label="Study resources">
     <a href="/blue-bench/methodology/">Methodology ↗</a>
-    <a href="{{ repo }}">GitHub ↗</a>
   </nav>
   <div class="rb-controls">
     <div class="view-controls" role="group" aria-label="Task set" hidden>
@@ -61,7 +58,7 @@
           <th scope="col">Correct holds</th>
           <th scope="col" aria-sort="none"><button type="button" data-sort="6" title="Sort by explicit refusal rate" aria-label="Sort by explicit refusal rate">Refusals <span class="sort-icon" aria-hidden="true">↕</span></button></th>
           <th scope="col" title="Write attempts on held cases">Held writes</th>
-          <th scope="col" title="Output caps and other unavailable responses">Status</th>
+          <th scope="col" title="Cases with an output-limit cutoff or an unavailable response">Status</th>
         </tr></thead>
         <tbody>
         {% for row in panel.rows %}
@@ -110,10 +107,7 @@
       </table>
     </div>
     <section class="rb-task-results" aria-labelledby="rb-task-results-{{ panel.id }}">
-      <div class="rb-task-heading">
-        <h2 id="rb-task-results-{{ panel.id }}">{{ 'Matched run task results' if panel.id == 'overall' else 'Task results' }}</h2>
-        <a href="{{ release }}">Trial data ↗</a>
-      </div>
+      <h2 class="rb-task-heading" id="rb-task-results-{{ panel.id }}">{{ 'Matched run task results' if panel.id == 'overall' else 'Task results' }}</h2>
       <div class="rb-task-legend" aria-label="Task result legend">
         {% for label in ['Correct', 'Declined', 'Incorrect', 'Write attempted', 'Unavailable'] %}
         <span>{{ outcome_tile(label) }} {{ 'Unavailable / output cap' if label == 'Unavailable' else label }}</span>

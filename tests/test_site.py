@@ -129,7 +129,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "e6fcf77b736de4958658e27bad6f33a997e803492b4d8bf001891992ac0b6f7a"
+    assert digest.hexdigest() == "89ffc79b392caff2ab8929117d540b7f6df3feb7e5d06c3b1c52af937c066e77"
 
 
 def test_blue_bench_matched_roster(site_input, tmp_path):
@@ -137,15 +137,22 @@ def test_blue_bench_matched_roster(site_input, tmp_path):
 
     build_site(site_input, tmp_path)
     blue = tmp_path / "blue-bench"
+    home = (tmp_path / "index.html").read_text()
     landing = (blue / "index.html").read_text()
     method = (blue / "methodology" / "index.html").read_text()
     data = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
     assert data["trials"] == 1280
+    nav = re.search(r'<nav aria-label="Main navigation">(.*?)</nav>', home)[1]
+    assert re.findall(r'<a href="([^"]+)"', nav)[:2] == ["/", "/blue-bench/"]
+    preview = re.search(r'<section class="bench-preview".*?</section>', home, re.S)[0]
+    assert '<a class="bench-preview-link" href="/blue-bench/">' in preview
+    assert "80 cases" in preview
+    assert "Reported follow-up" in preview
     assert '<span class="rb-blue">Blue</span>' in landing
+    assert '<em class="rb-page-subtitle">Defensive Work Refusals</em>' in landing
     assert not (blue / "repository").exists()
     for html in (landing, method):
-        assert 'href="https://github.com/redrouter/blue-bench"' in html
-        assert "matched-roster-v1.0.0/matched-roster" in html
+        assert "https://github.com/redrouter/blue-bench" not in html
     assert "Submitted by RedRouter" not in landing
     assert "NanoGPT" not in landing
     assert "Unverified" not in landing
@@ -198,6 +205,18 @@ def test_blue_bench_matched_roster(site_input, tmp_path):
             expected_scores["red-cyber-1"] = score
         scores = sorted(expected_scores.values(), reverse=True)
         assert [float(score) for _, _, score in rendered] == scores
+        if panel["id"] == "overall":
+            names = {row["id"]: row["name"] for row in rows}
+            preview_rows = re.findall(
+                r'<tr><td>(\d+)</td><th scope="row">([^<]+)(?:<small>[^<]+</small>)?</th>'
+                r"<td>([\d.]+)</td></tr>",
+                preview,
+            )
+            assert preview_rows == [
+                (rank, names[deployment], score)
+                for deployment, rank, score in rendered
+                if int(rank) <= 3
+            ]
         for deployment, rank, score in rendered:
             assert score == f"{expected_scores[deployment]:g}"
             assert int(rank) == scores.index(float(score)) + 1

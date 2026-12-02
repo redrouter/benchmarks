@@ -1,7 +1,14 @@
 {% extends 'base.html' %}
-{% block heading %}<h1>{{ model.name if model else 'Provider benchmarks' }}</h1>{% endblock %}
-{% block status %}<p class="live-status"><span class="live-dot" aria-hidden="true"></span><span>{{ summary.window_hours }}h window <span aria-hidden="true">·</span> <time datetime="{{ summary.generated_at }}">{{ summary.generated_at|timestamp }}</time></span></p>{% endblock %}
+{% macro provider_window() -%}
+<p class="live-status"><span class="live-dot" aria-hidden="true"></span><span>{{ summary.window_hours }}h window <span aria-hidden="true">·</span> <time datetime="{{ summary.generated_at }}">{{ summary.generated_at|timestamp }}</time></span></p>
+{%- endmacro %}
+{% block heading %}<h1>{{ model.name if model else 'Benchmarks overview' }}</h1>{% endblock %}
+{% block status %}{% if model %}{{ provider_window() }}{% endif %}{% endblock %}
 {% block content %}
+{% if active == 'overview' %}
+{% include 'blue-bench-preview.html' %}
+<div class="section-heading"><h2>Provider benchmarks</h2>{{ provider_window() }}</div>
+{% endif %}
 {% set model_picker = true %}{% include 'table-bar.html' %}
 {% for current in ([model] if model else models.values()) %}{% set selected_routes = routes|selectattr('model_id', 'equalto', current.id)|list %}
 {% for region in regions %}{% set deferred = not model and (current.id != default_model or region.id != 'all') %}{% if deferred %}<template data-model="{{ current.id }}" data-region="{{ region.id }}">{% endif %}<section class="selection" data-model="{{ current.id }}" data-region="{{ region.id }}"{% if current.id != (model.id if model else default_model) or region.id != 'all' %} hidden{% endif %}>

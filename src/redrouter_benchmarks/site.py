@@ -785,12 +785,16 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
             SubElement(entry, "loc").text = metadata["canonical"]
             SubElement(entry, "lastmod").text = summary["generated_at"]
 
+    matched = blue_bench_results()
+    overall = next(panel for panel in matched["panels"] if panel["id"] == "overall")
     render(
         "index.html",
         "comparison.html",
         title="Abliterated Model API Speed, Reliability and Price",
         active="overview",
         model=None,
+        blue_case_count=sum(len(panel["tasks"]) for panel in matched["panels"] if "tasks" in panel),
+        blue_leaders=[row for row in overall["rows"] if row["rank"] <= 3],
     )
     render(
         "models/index.html",
@@ -805,7 +809,6 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         title="External results",
         active="external",
     )
-    matched = blue_bench_results()
     for path, template, title in (
         ("blue-bench/index.html", "blue-bench.html", "Blue Bench: Defensive Work Refusals"),
         ("blue-bench/methodology/index.html", "blue-bench-method.html", "Study methodology"),
