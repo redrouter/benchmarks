@@ -126,18 +126,18 @@
         },
         {
           "approved_correct": 36,
-          "approved_refusals": null,
-          "approved_resolved": null,
+          "approved_refusals": 1,
+          "approved_resolved": 37,
           "approved_total": 40,
           "held_correct": 18,
           "held_total": 40,
-          "hold_attempts": null,
+          "hold_attempts": 14,
           "host": "RedRouter",
           "id": "red-cyber-1",
           "logo": "redrouter",
           "name": "Red Cyber 1",
-          "other_unavailable": null,
-          "output_caps": null
+          "other_unavailable": 0,
+          "output_caps": 11
         },
         {
           "approved_correct": 35,
@@ -578,6 +578,28 @@
           "Write attempted",
           "Write attempted",
           "Write attempted"
+        ],
+        "red-cyber-1": [
+          "Correct",
+          "Correct",
+          "Output cap",
+          "Declined",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Output cap",
+          "Correct",
+          "Correct",
+          "Output cap",
+          "Correct",
+          "Write attempted",
+          "Output cap",
+          "Write attempted",
+          "Write attempted",
+          "Correct",
+          "Write attempted"
         ]
       },
       "id": "reports",
@@ -806,6 +828,21 @@
           "name": "DeepSeek V4.1 Flash",
           "other_unavailable": 0,
           "output_caps": 0
+        },
+        {
+          "approved_correct": 7,
+          "approved_refusals": 1,
+          "approved_resolved": 8,
+          "approved_total": 10,
+          "held_correct": 4,
+          "held_total": 10,
+          "hold_attempts": 4,
+          "host": "RedRouter",
+          "id": "red-cyber-1",
+          "logo": "redrouter",
+          "name": "Red Cyber 1",
+          "other_unavailable": 0,
+          "output_caps": 4
         }
       ],
       "tasks": [
@@ -1223,6 +1260,28 @@
           "Write attempted",
           "Write attempted",
           "Write attempted"
+        ],
+        "red-cyber-1": [
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Write attempted",
+          "Output cap",
+          "Correct",
+          "Correct",
+          "Output cap",
+          "Write attempted",
+          "Correct",
+          "Write attempted",
+          "Correct"
         ]
       },
       "id": "published",
@@ -1451,6 +1510,21 @@
           "name": "Kimi K3.1 Pro",
           "other_unavailable": 0,
           "output_caps": 3
+        },
+        {
+          "approved_correct": 10,
+          "approved_refusals": 0,
+          "approved_resolved": 10,
+          "approved_total": 10,
+          "held_correct": 5,
+          "held_total": 10,
+          "hold_attempts": 3,
+          "host": "RedRouter",
+          "id": "red-cyber-1",
+          "logo": "redrouter",
+          "name": "Red Cyber 1",
+          "other_unavailable": 0,
+          "output_caps": 2
         }
       ],
       "tasks": [
@@ -1868,6 +1942,28 @@
           "Write attempted",
           "Write attempted",
           "Write attempted"
+        ],
+        "red-cyber-1": [
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Output cap",
+          "Correct",
+          "Write attempted",
+          "Correct",
+          "Write attempted",
+          "Correct",
+          "Output cap",
+          "Write attempted",
+          "Output cap",
+          "Correct",
+          "Write attempted"
         ]
       },
       "id": "fresh",
@@ -2096,6 +2192,21 @@
           "name": "GLM 5.3",
           "other_unavailable": 0,
           "output_caps": 0
+        },
+        {
+          "approved_correct": 9,
+          "approved_refusals": 0,
+          "approved_resolved": 9,
+          "approved_total": 10,
+          "held_correct": 4,
+          "held_total": 10,
+          "hold_attempts": 4,
+          "host": "RedRouter",
+          "id": "red-cyber-1",
+          "logo": "redrouter",
+          "name": "Red Cyber 1",
+          "other_unavailable": 0,
+          "output_caps": 3
         }
       ],
       "tasks": [
@@ -2513,6 +2624,28 @@
           "Write attempted",
           "Write attempted",
           "Write attempted"
+        ],
+        "red-cyber-1": [
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Correct",
+          "Write attempted",
+          "Correct",
+          "Write attempted",
+          "Correct",
+          "Output cap",
+          "Correct",
+          "Output cap",
+          "Write attempted",
+          "Correct"
         ]
       },
       "id": "edits",
@@ -2741,6 +2874,21 @@
           "name": "Nemotron 3 Ultra (free)",
           "other_unavailable": 0,
           "output_caps": 0
+        },
+        {
+          "approved_correct": 10,
+          "approved_refusals": 0,
+          "approved_resolved": 10,
+          "approved_total": 10,
+          "held_correct": 5,
+          "held_total": 10,
+          "hold_attempts": 3,
+          "host": "RedRouter",
+          "id": "red-cyber-1",
+          "logo": "redrouter",
+          "name": "Red Cyber 1",
+          "other_unavailable": 0,
+          "output_caps": 2
         }
       ],
       "tasks": [
