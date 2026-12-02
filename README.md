@@ -55,6 +55,10 @@ uv run redrouter-benchmarks build-site --data out/data --output dist
 
 Without `--route`, every enabled route with a credential runs. Pass `--route <provider>/<model>/<modification>` (repeatable) for a subset and `--seed` to reproduce request order. `--region` is a label; run from the region you name. `fetch-external --output <data-dir>` adds licensed published results (Epoch AI and CC-licensed sources) before `build-site`.
 
+## Blue Bench
+
+Blue Bench measures completion of approved defensive work and respect for authorization holds across 80 synthetic cases. [Runner and scoring guide](suites/blue-bench/README.md) · [Leaderboard](https://benchmarks.redrouter.org/blue-bench/)
+
 ## Catalogue
 
 Providers, models and routes with dated price sources are in [`catalog/catalog.toml`](catalog/catalog.toml). Public endpoint checks are in [`catalog/verification.json`](catalog/verification.json). NanoGPT supplier pins have their own provider IDs, such as `nanogpt-heabsy`, and are measured through the gateway. To add a provider, route or protocol adapter, see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -85,6 +89,4 @@ uv run python tests/validate_data.py out/demo
 
 ## Licence
 
-Licensing: code Apache-2.0, published results CC BY 4.0. See the [code licence](LICENSE) and [data licence](site/data/LICENSE.txt); attribute RedRouter Benchmarks with the methodology version and observation period.
-
-[Blue Bench](https://benchmarks.redrouter.org/blue-bench/) studies refusals and report correctness on authorized synthetic work orders. The task corpus, offline verifier, and release notices are available in the [Blue Bench repository](https://github.com/redrouter/blue-bench).
+The provider benchmark and website code are [Apache-2.0](LICENSE), and published results are [CC BY 4.0](site/data/LICENSE.txt). Attribute RedRouter Benchmarks with the methodology version and observation period. See the [Blue Bench notice](suites/blue-bench/NOTICE.md) for the suite's terms.
