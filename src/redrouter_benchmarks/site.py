@@ -617,7 +617,6 @@ def blue_bench_results() -> dict:
     model_providers = {"openai": "OpenAI", "deepseek": "DeepSeek", "zai": "Z.ai"}
 
     for panel in results["panels"]:
-        reported = results.get("reported_overall", {}) if panel["id"] == "overall" else {}
         rows = panel["rows"]
         for row in rows:
             logo = row["logo"]
@@ -628,9 +627,6 @@ def blue_bench_results() -> dict:
                 approved_weight * row["approved_correct"] / row["approved_total"]
                 + held_weight * row["held_correct"] / row["held_total"]
             )
-            if result := reported.get(row["id"]):
-                row["score"] = result["score"]
-                row["reported_result"] = result
             if row["host"] == "Unverified":
                 row["host"] = model_providers.get(row["logo"], "—")
                 row["provider_fallback"] = True
@@ -797,7 +793,6 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         title="Abliterated Model API Speed, Reliability and Price",
         active="overview",
         model=None,
-        blue_case_count=sum(len(panel["tasks"]) for panel in matched["panels"] if "tasks" in panel),
         blue_leaders=[row for row in overall["rows"] if row["rank"] <= 3],
     )
     render(

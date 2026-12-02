@@ -1,7 +1,7 @@
 <section class="bench-preview" aria-labelledby="blue-bench-preview-title">
   <div class="bench-preview-intro">
     <h2 id="blue-bench-preview-title"><span class="rb-blue">Blue</span> Bench</h2>
-    <p>Defensive work and holds · {{ blue_case_count }} cases</p>
+    <p>Compares models on defensive cyber tasks.</p>
     <a class="bench-preview-link" href="/blue-bench/">See all Blue Bench results <span aria-hidden="true">→</span></a>
   </div>
   <table class="bench-preview-ranking" aria-label="Top Blue Bench scores">
@@ -12,7 +12,7 @@
         <td>{{ row.rank }}</td>
         <th scope="row"><span class="rb-model">
           <img class="rb-logo" src="{{ row.model_logo_url }}" alt="" width="20" height="20">
-          <span>{{ row.name }}{% if row.reported_result %}<small>Reported follow-up</small>{% endif %}</span>
+          <span>{{ row.name }}</span>
         </span></th>
         <td>{{ '%g'|format(row.score) }}</td>
       </tr>
