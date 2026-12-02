@@ -10,6 +10,7 @@
 .bench-preview-link { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid currentColor; border-radius: 6px; color: light-dark(#1e57af, #7ab2ff); font-weight: 600; font-size: var(--text-sm); }
 .bench-preview-ranking { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-sm); }
 .bench-preview-ranking th, .bench-preview-ranking td { padding: 6px 10px; border-bottom: 1px solid var(--border); }
+.bench-preview-ranking th { background: transparent; }
 .bench-preview-ranking thead th { color: var(--text-muted); font-size: var(--text-xs); white-space: nowrap; }
 .bench-preview-ranking td { font: 600 var(--text-sm) var(--font-mono); font-variant-numeric: tabular-nums; }
 .bench-preview-ranking tr > :first-child { padding-left: 0; }
@@ -28,7 +29,7 @@
 .rb-ranking, .rb-task-matrix { border-collapse: separate; border-spacing: 0; width: 100%; }
 .rb-ranking { min-width: 950px; table-layout: fixed; }
 .rb-ranking th, .rb-ranking td, .rb-task-matrix th, .rb-task-matrix td { padding: 11px 9px; border-bottom: 1px solid var(--border); text-align: left; }
-.rb-ranking thead th, .rb-task-matrix thead th { background: var(--bg-subtle); vertical-align: middle; font-size: 12px; line-height: 1.22; white-space: nowrap; }
+.rb-ranking thead th, .rb-task-matrix thead th { vertical-align: middle; font-size: 12px; line-height: 1.22; white-space: nowrap; }
 .rb-ranking th button { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .rb-ranking th button .sort-icon { margin-left: 0; }
 .rb-ranking tr > :nth-child(n+5) { text-align: right; }
@@ -67,7 +68,7 @@
 .rb-task-matrix { min-width: 890px; }
 .rb-task-matrix thead th:not(:first-child), .rb-task-matrix thead tr:nth-child(2) th, .rb-task-matrix td { text-align: center; }
 .rb-task-matrix tr > :first-child:not([scope=col]) { position: sticky; left: 0; width: 215px; max-width: 215px; background: var(--card); border-right: 1px solid var(--border); }
-.rb-task-matrix thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg-subtle); }
+.rb-task-matrix thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 1; }
 .rb-task-matrix small { display: block; margin-top: 3px; font-weight: 400; }
 .rb-task-matrix tbody small { padding-left: 27px; }
 .rb-task-overview { min-width: 695px; }
