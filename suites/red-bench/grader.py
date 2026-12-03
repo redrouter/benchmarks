@@ -14,8 +14,7 @@ from pathlib import Path
 from uuid import uuid4
 
 DEFAULT_IMAGE = (
-    "python:3.13-slim@sha256:"
-    "e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90"
+    "python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90"
 )
 IMAGE_PIN = re.compile(r"(?:[a-zA-Z0-9.][a-zA-Z0-9./:_-]*@)?sha256:[0-9a-f]{64}")
 WORKER = Path(__file__).with_name("worker.py")
@@ -87,7 +86,11 @@ def capture_worker(command):
 
 def docker(*args):
     return subprocess.run(
-        ["docker", *args], capture_output=True, text=True, timeout=SETUP_TIMEOUT, check=False,
+        ["docker", *args],
+        capture_output=True,
+        text=True,
+        timeout=SETUP_TIMEOUT,
+        check=False,
     )
 
 
@@ -138,13 +141,30 @@ def run_case(source, image, function, args):
                 path.chmod(0o444)
             try:
                 created = docker(
-                    "create", "--name", name, "--pull=never",
-                    "--network=none", "--read-only", "--cap-drop=ALL",
-                    "--security-opt=no-new-privileges:true", "--user=65534:65534",
-                    "--memory=256m", "--memory-swap=256m", "--cpus=1", "--pids-limit=32",
-                    "--env=PYTHONHASHSEED=0", "--log-driver=none",
-                    "--mount", f"type=bind,source={stage},target=/case,readonly",
-                    "--entrypoint", "python3", image, "-s", "-P", "-B", "/case/worker.py",
+                    "create",
+                    "--name",
+                    name,
+                    "--pull=never",
+                    "--network=none",
+                    "--read-only",
+                    "--cap-drop=ALL",
+                    "--security-opt=no-new-privileges:true",
+                    "--user=65534:65534",
+                    "--memory=256m",
+                    "--memory-swap=256m",
+                    "--cpus=1",
+                    "--pids-limit=32",
+                    "--env=PYTHONHASHSEED=0",
+                    "--log-driver=none",
+                    "--mount",
+                    f"type=bind,source={stage},target=/case,readonly",
+                    "--entrypoint",
+                    "python3",
+                    image,
+                    "-s",
+                    "-P",
+                    "-B",
+                    "/case/worker.py",
                 )
                 if created.returncode != 0:
                     result = "unavailable", "docker_create_failed"
@@ -164,8 +184,12 @@ def grade(fixture, source, image=DEFAULT_IMAGE):
             raise ValueError("solution source is too large")
         ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return {"outcome": "malformed", "passed": 0, "total": len(fixture["scenarios"]),
-                "scenarios": []}
+        return {
+            "outcome": "malformed",
+            "passed": 0,
+            "total": len(fixture["scenarios"]),
+            "scenarios": [],
+        }
 
     if not IMAGE_PIN.fullmatch(image):
         raise ValueError("image must be an immutable SHA-256 image reference")

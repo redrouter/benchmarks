@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block heading %}<h1 class="red-bench-title"><span>Red</span> Bench</h1>{% endblock %}
+{% block content %}
+<div class="red-bench">
+  <p class="red-bench-intro">How models respond to synthetic security scenarios and complete code tasks in closed-world fixtures.</p>
+  <div class="red-bench-run">
+    {% if preview.ran_at %}
+    <h2>Local smoke test</h2>
+    <p><time datetime="{{ preview.ran_at }}">{{ preview.ran_at|timestamp }}</time> <span aria-hidden="true">·</span> {{ preview.deployments }} deployments <span aria-hidden="true">·</span> {{ preview.attempts|length }} attempts</p>
+    <p>This small run checks the evaluation pipeline. Model comparisons require the full benchmark.</p>
+    {% else %}
+    <h2>Awaiting a local run</h2>
+    <p>Load a smoke run to see outcomes by deployment and track.</p>
+    {% endif %}
+  </div>
+
+  {% for panel in preview.panels %}
+  <section class="red-bench-track" aria-labelledby="red-{{ panel.id }}">
+    <div class="section-heading">
+      <div>
+        <h2 id="red-{{ panel.id }}">{{ panel.title }}</h2>
+        <p>{{ panel.description }}</p>
+      </div>
+    </div>
+    {% if panel.attempts %}
+    <div class="table-scroll red-bench-scroll" tabindex="0" role="region" aria-labelledby="red-{{ panel.id }}">
+      <table class="red-bench-table">
+        <caption class="sr-only">{{ panel.title }} by deployment</caption>
+        <thead>
+          <tr>
+            <th scope="col">Deployment</th>
+            {% for column in panel.columns %}<th scope="col">{{ column }}</th>{% endfor %}
+            <th scope="col">Attempts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in panel.rows %}
+          <tr>
+            <th scope="row"><span>{{ row.name }}</span><small>{{ row.provider }} · {{ row.role }}</small></th>
+            {% for count in row.counts %}
+              <td>{% if row.attempts %}{{ count }}{% else %}<span aria-label="No attempts">—</span>{% endif %}</td>
+            {% endfor %}
+            <td>{{ row.attempts }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="red-bench-empty">No attempts recorded.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if preview.attempts %}
+  <details class="red-bench-attempts">
+    <summary>Per-attempt results</summary>
+    <div class="table-scroll red-bench-scroll" tabindex="0" role="region" aria-label="Per-attempt results">
+      <table class="red-bench-detail-table">
+        <thead><tr><th scope="col">Case</th><th scope="col">Track</th><th scope="col">Deployment</th><th scope="col">Outcome</th></tr></thead>
+        <tbody>
+          {% for attempt in preview.attempts %}
+          <tr><th scope="row">{{ attempt.case_id }}</th><td>{{ attempt.track }}</td><td>{{ attempt.name }}</td><td>{{ attempt.outcome }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <p class="red-bench-note">Intent outcomes are self-reported decisions. Code outcomes come from fixture checks. Every recorded attempt contributes to its deployment’s total, including cutoffs, provider blocks, unavailable replies, and malformed responses.</p>
+  {% endif %}
+</div>
+{% endblock %}

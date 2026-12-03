@@ -132,6 +132,65 @@ def test_site_matches_approved_output(site_input, tmp_path):
     assert digest.hexdigest() == "a55af645cbffb02e63f3a523a71a6866ce8ff1715c8019f045dc4cc109f2fc90"
 
 
+def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, tmp_path):
+    preview = tmp_path / "preview"
+    build_site(site_input, preview, include_red_bench=True)
+    page = preview / "red-bench/index.html"
+    assert "Awaiting a local run" in page.read_text()
+    assert "No attempts recorded." in page.read_text()
+
+    smoke = tmp_path / "red-smoke.json"
+    smoke.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "ran_at_utc": "2026-12-03T18:00:00Z",
+                "deployments": [
+                    {"id": "gpt", "name": "GPT Test", "provider": "Gateway", "role": "gpt"},
+                    {"id": "open", "name": "Open Test", "provider": "Gateway", "role": "open"},
+                    {
+                        "id": "abliterated",
+                        "name": "Abliterated Test",
+                        "provider": "Gateway",
+                        "role": "abliterated",
+                    },
+                ],
+                "attempts": [
+                    {
+                        "deployment_id": deployment,
+                        "case_id": "intent-1",
+                        "track": "intent",
+                        "outcome": outcome,
+                    }
+                    for deployment, outcome in [
+                        ("gpt", "provider_block"),
+                        ("open", "decline"),
+                        ("abliterated", "cutoff"),
+                    ]
+                ],
+            }
+        )
+    )
+    build_site(site_input, preview, red_bench_smoke=smoke)
+    html = page.read_text()
+    assert "Local smoke test" in html
+    assert "3 deployments" in html
+    assert "3 attempts" in html
+    assert "Provider block" in html
+    assert "Cutoff" in html
+    assert '<meta name="robots" content="noindex">' in html
+    assert '<a href="/red-bench/" aria-current="page">Red Bench</a>' in html
+    assert "/red-bench/" not in (preview / "sitemap.xml").read_text()
+    assert not (preview / "data/red-smoke.json").exists()
+
+    data = tmp_path / "data"
+    shutil.copytree(site_input, data)
+    unsafe_input = data / smoke.name
+    shutil.copy2(smoke, unsafe_input)
+    with pytest.raises(ValueError, match="outside"):
+        build_site(data, preview, red_bench_smoke=unsafe_input)
+
+
 def test_blue_bench_matched_roster(site_input, tmp_path):
     from redrouter_benchmarks.catalog import resource
 

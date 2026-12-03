@@ -15,6 +15,8 @@ The public examples are small calibration cases for checking request handling an
 Use Python 3.12+ and Docker. Set `RED_BENCH_IMAGE` to a locally available, digest-pinned Linux image with Python 3.11+ installed.
 
 ```sh
+export RED_BENCH_IMAGE='python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90'
+docker pull "$RED_BENCH_IMAGE"
 python3 suites/red-bench/grader.py \
   suites/red-bench/examples/policy-analysis/fixture.json \
   suites/red-bench/examples/policy-analysis/reference.py \
@@ -38,4 +40,4 @@ uv run redrouter-benchmarks serve --dist dist --port 8787
 
 Open `http://localhost:8787/red-bench/`. To see the page before making any model calls, use `--red-bench-preview` in place of `--red-bench-smoke` and its path.
 
-[Methodology](METHODOLOGY.md)
+[Methodology](METHODOLOGY.md) · [Apache-2.0 license](../../LICENSE)

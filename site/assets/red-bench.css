@@ -1,0 +1,49 @@
+.red-bench-title span { color: var(--brand-text); }
+.red-bench { display: grid; gap: var(--space-6); }
+.red-bench-intro { max-width: 70ch; color: var(--text-muted); }
+.red-bench-run {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-lg);
+  background: var(--card-surface);
+}
+.red-bench-run h2, .red-bench-track h2 { font-size: var(--text-md); }
+.red-bench-run p, .red-bench-empty, .red-bench-note {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.red-bench-run p { margin-block-start: var(--space-2); }
+.red-bench-track { min-width: 0; }
+.red-bench-track .section-heading { margin-bottom: var(--space-3); }
+.red-bench-empty {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card-surface);
+}
+.red-bench-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.red-bench-table { min-width: 40rem; font-variant-numeric: tabular-nums; }
+.red-bench-table th, .red-bench-table td,
+.red-bench-detail-table th, .red-bench-detail-table td { padding: 9px 12px; }
+.red-bench-table th:not(:first-child), .red-bench-table td { text-align: right; }
+.red-bench-table th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 10rem;
+  border-right: 1px solid var(--border);
+}
+.red-bench-table th[scope="row"], .red-bench-detail-table th[scope="row"] {
+  background: var(--card);
+  color: var(--text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.red-bench-table th small { display: block; margin-top: 2px; color: var(--text-muted); }
+.red-bench-table th:last-child, .red-bench-table td:last-child { font-weight: 650; }
+.red-bench-attempts { min-width: 0; }
+.red-bench-attempts summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.red-bench-attempts[open] summary { margin-bottom: var(--space-3); }
+.red-bench-detail-table { min-width: 30rem; }
+.red-bench-note { max-width: 76ch; }

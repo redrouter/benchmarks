@@ -20,6 +20,7 @@ from redrouter_benchmarks.aggregate import CADENCE_HOURS
 from redrouter_benchmarks.badges import write_badges
 from redrouter_benchmarks.catalog import resource
 from redrouter_benchmarks.external import EPOCH, licence_label, load_external
+from redrouter_benchmarks.red_bench_preview import red_bench_preview
 
 SITE_URL = "https://benchmarks.redrouter.org"
 SITE_NAME = "Abliterated Benchmarks by RedRouter"
@@ -407,6 +408,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "methodology/": "Methodology: How We Benchmark Uncensored LLM APIs",
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
         "blue-bench/": "Blue Bench: Defensive Work Refusals",
+        "red-bench/": "Red Bench: Synthetic Security Tasks",
         "blue-bench/methodology/": "Blue Bench | Study methodology",
         "404/": f"Page not found · {SITE_NAME}",
     }
@@ -483,6 +485,8 @@ def page_metadata(summary, routes, path, context, downloads):
                 "explicit refusals and attempted writes after authorization is withdrawn.",
                 "blue-bench/methodology/": "How Blue Bench selected tasks, labeled refusals "
                 "and scored local reports.",
+                "red-bench/": "Local Red Bench results for intent decisions and code tasks "
+                "in closed-world security simulations.",
                 "404/": "This benchmark page could not be found. Browse model and provider "
                 "comparisons or return to the RedRouter benchmark overview.",
             }[page]
@@ -575,12 +579,14 @@ def page_metadata(summary, routes, path, context, downloads):
         "seo_title": title,
         "description": description,
         "canonical": canonical,
-        "noindex": path == "404.html",
+        "noindex": path in ("404.html", "red-bench/index.html"),
         "structured_data": {"@context": "https://schema.org", "@graph": graph},
     }
 
 
-def write_assets(source: Path, output: Path) -> dict[str, str]:
+def write_assets(
+    source: Path, output: Path, *, extra_styles: tuple[str, ...] = ()
+) -> dict[str, str]:
     urls = {}
 
     def write(relative, content):
@@ -603,7 +609,7 @@ def write_assets(source: Path, output: Path) -> dict[str, str]:
             write(relative, path.read_bytes())
     styles = "\n".join(
         (source / name).read_text()
-        for name in ("tokens.css", "site.css", "external.css", "blue-bench.css")
+        for name in ("tokens.css", "site.css", "external.css", "blue-bench.css", *extra_styles)
     )
     styles = re.sub(r"/assets/[\w./-]+", lambda m: urls.get(m[0], m[0]), styles)
     write("site.css", styles.encode())
@@ -642,7 +648,13 @@ def blue_bench_results() -> dict:
     return dict(results, approved_weight=approved_weight, held_weight=held_weight)
 
 
-def build_site(data_dir: Path, output_dir: Path) -> None:
+def build_site(
+    data_dir: Path,
+    output_dir: Path,
+    *,
+    include_red_bench: bool = False,
+    red_bench_smoke: Path | None = None,
+) -> None:
     data_dir, output_dir = Path(data_dir).resolve(), Path(output_dir).resolve()
     if (
         output_dir == data_dir
@@ -650,6 +662,13 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         or data_dir.is_relative_to(output_dir)
     ):
         raise ValueError("Data and output directories must not overlap")
+    if red_bench_smoke is not None:
+        red_bench_smoke = red_bench_smoke.resolve()
+        if red_bench_smoke.is_relative_to(data_dir) or red_bench_smoke.is_relative_to(output_dir):
+            raise ValueError("Keep Red Bench smoke data outside the data and output directories")
+    red_preview = (
+        red_bench_preview(red_bench_smoke) if include_red_bench or red_bench_smoke else None
+    )
     methodology = resource("METHODOLOGY.md")
     if not methodology.is_file():
         raise FileNotFoundError(f"Methodology is required to build the site: {methodology}")
@@ -729,7 +748,9 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", entity):
             raise ValueError(f"Invalid page id: {entity}")
     output_dir.mkdir(parents=True, exist_ok=True)
-    asset_urls = write_assets(assets, output_dir / "assets")
+    asset_urls = write_assets(
+        assets, output_dir / "assets", extra_styles=("red-bench.css",) if red_preview else ()
+    )
     write_badges(summary, output_dir, (assets / "tokens.css").read_text())
     shutil.copytree(data_dir, output_dir / "data", dirs_exist_ok=True)
     shutil.copytree(resource("schema"), output_dir / "data" / "schema", dirs_exist_ok=True)
@@ -761,6 +782,7 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         "external": external,
         "epoch_url": EPOCH,
         "further_reading": further_reading,
+        "include_red_bench": red_preview is not None,
     }
     downloads = [
         {
@@ -818,6 +840,14 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
             title=title,
             active="blue-bench",
             matched=matched,
+        )
+    if red_preview is not None:
+        render(
+            "red-bench/index.html",
+            "red-bench.html",
+            title="Red Bench",
+            active="red-bench",
+            preview=red_preview,
         )
     for model in models.values():
         render(

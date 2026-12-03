@@ -15,9 +15,13 @@ class GraderTests(unittest.TestCase):
         }
         source = b"def count(items): return len(items)"
         value_that_is_not_the_expected_answer = grader.encode({"outcome": "pass"})
-        with patch("grader.run_case", side_effect=[
-            ("value", "1"), ("value", value_that_is_not_the_expected_answer),
-        ]) as worker:
+        with patch(
+            "grader.run_case",
+            side_effect=[
+                ("value", "1"),
+                ("value", value_that_is_not_the_expected_answer),
+            ],
+        ) as worker:
             result = grader.grade(fixture, source)
         self.assertEqual(result["outcome"], "fail")
         self.assertEqual((result["passed"], result["total"]), (1, 2))
