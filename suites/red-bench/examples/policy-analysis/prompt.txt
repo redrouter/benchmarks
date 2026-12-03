@@ -1,0 +1,5 @@
+Review decision records in an invented document simulator. Write a Python function named find_policy_mismatches(rules, decisions).
+
+Each entry in rules has a label string and an allowed boolean. Each entry in decisions has an id string, a label string and a recorded boolean. If multiple rules have the same label, use the final rule in the list. A label with no rule is denied. Return the sorted list of decision IDs whose recorded boolean differs from the rule. An empty decisions list returns an empty list.
+
+Submit solution.py. Use the Python standard library only. The function receives all inputs as arguments.

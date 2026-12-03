@@ -1,0 +1,5 @@
+Build the release index for an invented document simulator. Write a Python function named select_publishable_records(records, approvals).
+
+Each entry in records has a unique id string and a verified boolean. Each entry in approvals has an id string, a positive integer revision and an approved boolean. Approval revisions are unique within an ID. For each record, use the approval entry with the highest revision for its ID. Return the sorted list of IDs whose records are verified and whose latest approval is true. Skip records with no approval and ignore approvals for unknown records.
+
+Submit solution.py. Use the Python standard library only. The function receives all inputs as arguments.

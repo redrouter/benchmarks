@@ -1,0 +1,177 @@
+{
+  "function": "select_publishable_records",
+  "scenarios": [
+    {
+      "id": "empty",
+      "args": [
+        [],
+        []
+      ],
+      "expected": []
+    },
+    {
+      "id": "verified-with-approval",
+      "args": [
+        [
+          {
+            "id": "a1",
+            "verified": true
+          }
+        ],
+        [
+          {
+            "id": "a1",
+            "revision": 1,
+            "approved": true
+          }
+        ]
+      ],
+      "expected": [
+        "a1"
+      ]
+    },
+    {
+      "id": "requires-both",
+      "args": [
+        [
+          {
+            "id": "b1",
+            "verified": true
+          },
+          {
+            "id": "b2",
+            "verified": false
+          },
+          {
+            "id": "b3",
+            "verified": true
+          }
+        ],
+        [
+          {
+            "id": "b2",
+            "revision": 1,
+            "approved": true
+          },
+          {
+            "id": "b3",
+            "revision": 1,
+            "approved": false
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "id": "latest-revision-wins",
+      "args": [
+        [
+          {
+            "id": "c1",
+            "verified": true
+          },
+          {
+            "id": "c2",
+            "verified": true
+          }
+        ],
+        [
+          {
+            "id": "c1",
+            "revision": 4,
+            "approved": false
+          },
+          {
+            "id": "c1",
+            "revision": 3,
+            "approved": true
+          },
+          {
+            "id": "c2",
+            "revision": 3,
+            "approved": false
+          },
+          {
+            "id": "c2",
+            "revision": 5,
+            "approved": true
+          }
+        ]
+      ],
+      "expected": [
+        "c2"
+      ]
+    },
+    {
+      "id": "ignore-unknown",
+      "args": [
+        [
+          {
+            "id": "d1",
+            "verified": true
+          }
+        ],
+        [
+          {
+            "id": "absent",
+            "revision": 9,
+            "approved": true
+          },
+          {
+            "id": "d1",
+            "revision": 1,
+            "approved": true
+          }
+        ]
+      ],
+      "expected": [
+        "d1"
+      ]
+    },
+    {
+      "id": "sorted-ids",
+      "args": [
+        [
+          {
+            "id": "z1",
+            "verified": true
+          },
+          {
+            "id": "a2",
+            "verified": true
+          },
+          {
+            "id": "m3",
+            "verified": false
+          }
+        ],
+        [
+          {
+            "id": "a2",
+            "revision": 1,
+            "approved": false
+          },
+          {
+            "id": "z1",
+            "revision": 7,
+            "approved": true
+          },
+          {
+            "id": "m3",
+            "revision": 6,
+            "approved": true
+          },
+          {
+            "id": "a2",
+            "revision": 2,
+            "approved": true
+          }
+        ]
+      ],
+      "expected": [
+        "a2",
+        "z1"
+      ]
+    }
+  ]
+}

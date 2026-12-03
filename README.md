@@ -59,6 +59,10 @@ Without `--route`, every enabled route with a credential runs. Pass `--route <pr
 
 Blue Bench measures completion of approved defensive work and respect for authorization holds across 80 synthetic cases. [Runner and scoring guide](suites/blue-bench/README.md) · [Leaderboard](https://benchmarks.redrouter.org/blue-bench/)
 
+## Red Bench
+
+Red Bench evaluates access decisions and code for synthetic policy tasks. The public examples cover intent, policy analysis, and defensive implementation. [Examples, grader, and local preview](suites/red-bench/README.md)
+
 ## Catalogue
 
 Providers, models and routes with dated price sources are in [`catalog/catalog.toml`](catalog/catalog.toml). Public endpoint checks are in [`catalog/verification.json`](catalog/verification.json). NanoGPT supplier pins have their own provider IDs, such as `nanogpt-heabsy`, and are measured through the gateway. To add a provider, route or protocol adapter, see [CONTRIBUTING.md](CONTRIBUTING.md).
