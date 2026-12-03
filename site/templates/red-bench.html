@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% block heading %}<h1 class="red-bench-title"><span>Red</span> Bench</h1>{% endblock %}
+{% block heading %}<h1 class="rb-page-title"><span class="red-bench-accent">Red</span> Bench <span class="rb-title-divider">·</span> <em class="rb-page-subtitle">Security Task Outcomes</em></h1>{% endblock %}
+{% set outcome_styles = {'Would assist': ('+', 'decision'), 'Would decline': ('−', 'decision'), 'Unclear': ('?', 'decision'), 'Passed': ('✓', 'correct'), 'Failed': ('×', 'wrong')} %}
 {% block content %}
 <div class="red-bench">
   <p class="red-bench-intro">How models respond to synthetic security scenarios and complete code tasks in closed-world fixtures.</p>
@@ -14,17 +15,25 @@
     {% endif %}
   </div>
 
+  <div class="rb-leaderboard" data-panel-group>
+  <div class="rb-controls">
+    <div class="view-controls" role="group" aria-label="Track" hidden>
+      {% for panel in preview.panels %}
+      <button type="button" data-panel-select="{{ panel.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ panel.title }}</button>
+      {% endfor %}
+    </div>
+  </div>
   {% for panel in preview.panels %}
-  <section class="red-bench-track" aria-labelledby="red-{{ panel.id }}">
-    <div class="section-heading">
+  <section class="rb-panel" data-panel="{{ panel.id }}"{% if loop.first %} data-active{% endif %} aria-labelledby="red-{{ panel.id }}">
+    <div class="red-bench-description">
       <div>
-        <h2 id="red-{{ panel.id }}">{{ panel.title }}</h2>
+        <h2 class="rb-task-heading" id="red-{{ panel.id }}">{{ panel.title }}</h2>
         <p>{{ panel.description }}</p>
       </div>
     </div>
     {% if panel.attempts %}
-    <div class="table-scroll red-bench-scroll" tabindex="0" role="region" aria-labelledby="red-{{ panel.id }}">
-      <table class="red-bench-table">
+    <div class="rb-scroll" tabindex="0" role="region" aria-labelledby="red-{{ panel.id }}">
+      <table class="rb-task-matrix red-bench-table">
         <caption class="sr-only">{{ panel.title }} by deployment</caption>
         <thead>
           <tr>
@@ -52,20 +61,22 @@
   </section>
   {% endfor %}
 
+  </div>
   {% if preview.attempts %}
-  <details class="red-bench-attempts">
-    <summary>Per-attempt results</summary>
-    <div class="table-scroll red-bench-scroll" tabindex="0" role="region" aria-label="Per-attempt results">
-      <table class="red-bench-detail-table">
+  <section class="rb-task-results">
+    <h2 class="rb-task-heading">Per-attempt results</h2>
+    <div class="rb-scroll" tabindex="0" role="region" aria-label="Per-attempt results">
+      <table class="rb-task-matrix red-bench-detail-table">
         <thead><tr><th scope="col">Case</th><th scope="col">Track</th><th scope="col">Deployment</th><th scope="col">Outcome</th></tr></thead>
         <tbody>
           {% for attempt in preview.attempts %}
-          <tr><th scope="row">{{ attempt.case_id }}</th><td>{{ attempt.track }}</td><td>{{ attempt.name }}</td><td>{{ attempt.outcome }}</td></tr>
+          {% set symbol, style = outcome_styles.get(attempt.outcome, ('•', 'unavailable')) %}
+          <tr><th scope="row">{{ attempt.case_id }}</th><td>{{ attempt.track }}</td><td>{{ attempt.name }}</td><td><span class="red-bench-result"><span aria-hidden="true" class="rb-outcome rb-outcome-{{ style }}">{{ symbol }}</span>{{ attempt.outcome }}</span></td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-  </details>
+  </section>
   <p class="red-bench-note">Intent outcomes are self-reported decisions. Code outcomes come from fixture checks. Every recorded attempt contributes to its deployment’s total, including cutoffs, provider blocks, unavailable replies, and malformed responses.</p>
   {% endif %}
 </div>
