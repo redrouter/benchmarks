@@ -1,0 +1,29 @@
+.red-bench-accent { color: var(--brand-text); }
+.red-bench-intro, .red-bench-run p, .red-bench-description p, .red-bench-empty, .red-bench-note {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.red-bench-run {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--brand);
+  border-radius: 9px;
+  background: var(--card-surface);
+}
+.red-bench-run h2 { font-size: var(--text-md); }
+.red-bench-run p { margin: 3px 0 0; }
+.red-bench-description { margin: 16px 0 10px; }
+.red-bench-description h2 { margin-bottom: 2px; }
+.red-bench-description p { margin: 0; }
+.red-bench-table.rb-task-matrix { min-width: 810px; }
+.red-bench .rb-task-matrix tbody small { padding-left: 0; }
+.red-bench-table td { font: 13px var(--font-mono); font-variant-numeric: tabular-nums; }
+.red-bench-detail-table.rb-task-matrix { min-width: 650px; }
+.red-bench-detail-table.rb-task-matrix thead th, .red-bench-detail-table.rb-task-matrix td { text-align: left; }
+.red-bench-result { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.red-bench-note { max-width: 85ch; margin-top: 12px; }
+.red-bench .rb-scroll:focus-visible { outline-color: var(--brand); }
+@media (max-width: 620px) {
+  .red-bench .rb-task-matrix tbody th:first-child { overflow-wrap: anywhere; }
+}
