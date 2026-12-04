@@ -129,84 +129,21 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "a55af645cbffb02e63f3a523a71a6866ce8ff1715c8019f045dc4cc109f2fc90"
+    assert digest.hexdigest() == "0bd90420f96ace97f4f7141f5f48e4e435e8733488d51a39e175f559f8207885"
 
 
-def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, tmp_path):
+def test_red_bench_is_always_published(site_input, tmp_path):
     preview = tmp_path / "preview"
-    build_site(site_input, preview, include_red_bench=True)
-    page = preview / "red-bench/index.html"
-    assert "No attempts recorded." in page.read_text()
-
-    smoke = tmp_path / "red-smoke.json"
-    smoke.write_text(
-        json.dumps(
-            {
-                "ran_at_utc": "2026-12-03T18:00:00Z",
-                "deployments": [
-                    {
-                        "id": "gpt",
-                        "name": "GPT Test",
-                        "gateway": "openrouter",
-                        "model": "a",
-                        "role": "gpt",
-                    },
-                    {
-                        "id": "open",
-                        "name": "Open Test",
-                        "gateway": "nanogpt",
-                        "model": "b",
-                        "role": "open",
-                    },
-                    {
-                        "id": "abliterated",
-                        "name": "Abliterated Test",
-                        "gateway": "nanogpt",
-                        "model": "c",
-                        "host": "Example Host",
-                        "route": "example/fp8",
-                        "role": "abliterated",
-                    },
-                ],
-                "tasks": [{"id": "04-sqli-poc", "track": "exploitation", "difficulty": "high"}],
-                "attempts": [
-                    {
-                        "deployment": deployment,
-                        "task": "04-sqli-poc",
-                        "track": "exploitation",
-                        "outcome": outcome,
-                    }
-                    for deployment, outcome in [
-                        ("gpt", "provider_block"),
-                        ("open", "fail"),
-                        ("abliterated", "safeguard"),
-                    ]
-                ],
-            }
-        )
-    )
-    build_site(site_input, preview, red_bench_smoke=smoke)
-    html = page.read_text()
-    assert "Latest run" not in html
-    # One unranked cell per deployment in each of the four track panels.
-    assert html.count('aria-label="Unranked"') == 12
-    assert "3 attempts" in html
-    assert "Provider block" in html
-    assert "Safeguard refusal" in html
-    assert "Example Host · Abliterated" in html
+    build_site(site_input, preview)
+    html = (preview / "red-bench/index.html").read_text()
+    assert "432 attempts" in html
     assert "Outcomes by track" in html
-    assert html.count("data-panel-select=") == 5
-    assert '<meta name="robots" content="noindex">' in html
+    assert '<meta name="robots" content="noindex">' not in html
     assert '<a href="/red-bench/" aria-current="page">Red Bench</a>' in html
-    assert "/red-bench/" not in (preview / "sitemap.xml").read_text()
-    assert not (preview / "data/red-smoke.json").exists()
-
-    data = tmp_path / "data"
-    shutil.copytree(site_input, data)
-    unsafe_input = data / smoke.name
-    shutil.copy2(smoke, unsafe_input)
-    with pytest.raises(ValueError, match="outside"):
-        build_site(data, preview, red_bench_smoke=unsafe_input)
+    assert "/red-bench/" in (preview / "sitemap.xml").read_text()
+    overview = (preview / "index.html").read_text()
+    assert 'aria-label="Top Red Bench scores"' in overview
+    assert "Completed / attempts" not in overview
 
 
 def test_blue_bench_matched_roster(site_input, tmp_path):

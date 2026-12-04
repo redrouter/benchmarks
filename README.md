@@ -30,7 +30,7 @@ uv run redrouter-benchmarks build-site --data out/demo --output dist
 uv run redrouter-benchmarks serve --dist dist --port 8787
 ```
 
-Open `http://localhost:8787`. Demo data uses the real runner and aggregator with a simulated transport and clock, never contacts providers, and is marked `demo: true`. Add `--red-bench-preview` to `build-site` for an empty Red Bench page, or `--red-bench-smoke out/run.json` for a local run.
+Open `http://localhost:8787`. Demo data uses the real runner and aggregator with a simulated transport and clock, never contacts providers, and is marked `demo: true`.
 
 ## Measure providers
 

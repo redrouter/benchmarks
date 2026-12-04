@@ -582,7 +582,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "seo_title": title,
         "description": description,
         "canonical": canonical,
-        "noindex": path == "404.html" or path.startswith("red-bench/"),
+        "noindex": path == "404.html",
         "structured_data": {"@context": "https://schema.org", "@graph": graph},
     }
 
@@ -651,13 +651,7 @@ def blue_bench_results() -> dict:
     return dict(results, approved_weight=approved_weight, held_weight=held_weight)
 
 
-def build_site(
-    data_dir: Path,
-    output_dir: Path,
-    *,
-    include_red_bench: bool = False,
-    red_bench_smoke: Path | None = None,
-) -> None:
+def build_site(data_dir: Path, output_dir: Path) -> None:
     data_dir, output_dir = Path(data_dir).resolve(), Path(output_dir).resolve()
     if (
         output_dir == data_dir
@@ -665,13 +659,7 @@ def build_site(
         or data_dir.is_relative_to(output_dir)
     ):
         raise ValueError("Data and output directories must not overlap")
-    if red_bench_smoke is not None:
-        red_bench_smoke = red_bench_smoke.resolve()
-        if red_bench_smoke.is_relative_to(data_dir) or red_bench_smoke.is_relative_to(output_dir):
-            raise ValueError("Keep Red Bench smoke data outside the data and output directories")
-    red_preview = (
-        red_bench_preview(red_bench_smoke) if include_red_bench or red_bench_smoke else None
-    )
+    red_preview = red_bench_preview(resource("site") / "data" / "red-bench.json")
     methodology = resource("METHODOLOGY.md")
     if not methodology.is_file():
         raise FileNotFoundError(f"Methodology is required to build the site: {methodology}")
@@ -752,7 +740,7 @@ def build_site(
             raise ValueError(f"Invalid page id: {entity}")
     output_dir.mkdir(parents=True, exist_ok=True)
     asset_urls = write_assets(
-        assets, output_dir / "assets", extra_styles=("red-bench.css",) if red_preview else ()
+        assets, output_dir / "assets", extra_styles=("red-bench.css",)
     )
     write_badges(summary, output_dir, (assets / "tokens.css").read_text())
     shutil.copytree(data_dir, output_dir / "data", dirs_exist_ok=True)
@@ -785,7 +773,6 @@ def build_site(
         "external": external,
         "epoch_url": EPOCH,
         "further_reading": further_reading,
-        "include_red_bench": red_preview is not None,
     }
     downloads = [
         {
@@ -845,20 +832,19 @@ def build_site(
             active="blue-bench",
             matched=matched,
         )
-    if red_preview is not None:
-        render(
-            "red-bench/index.html",
-            "red-bench.html",
-            title="Red Bench",
-            active="red-bench",
-            preview=red_preview,
-        )
-        render(
-            "red-bench/methodology/index.html",
-            "red-bench-method.html",
-            title="Red Bench methodology",
-            active="red-bench",
-        )
+    render(
+        "red-bench/index.html",
+        "red-bench.html",
+        title="Red Bench",
+        active="red-bench",
+        preview=red_preview,
+    )
+    render(
+        "red-bench/methodology/index.html",
+        "red-bench-method.html",
+        title="Red Bench methodology",
+        active="red-bench",
+    )
     for model in models.values():
         render(
             f"models/{model['id']}/index.html",

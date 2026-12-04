@@ -36,10 +36,6 @@ def main(argv: list[str] | None = None) -> None:
     build = sub.add_parser("build-site", help="Build the static benchmark site")
     build.add_argument("--data", type=Path, required=True)
     build.add_argument("--output", type=Path, required=True)
-    build.add_argument(
-        "--red-bench-preview", action="store_true", help="Include the local Red Bench preview"
-    )
-    build.add_argument("--red-bench-smoke", type=Path, help="Load a local Red Bench smoke run")
     export = sub.add_parser("export-dataset", help="Export benchmark CSVs and a dataset card")
     export.add_argument("--data", type=Path, required=True)
     export.add_argument("--output", type=Path, required=True)
@@ -83,12 +79,7 @@ def main(argv: list[str] | None = None) -> None:
         elif args.command == "build-site":
             from redrouter_benchmarks.site import build_site
 
-            build_site(
-                args.data,
-                args.output,
-                include_red_bench=args.red_bench_preview,
-                red_bench_smoke=args.red_bench_smoke,
-            )
+            build_site(args.data, args.output)
         elif args.command == "export-dataset":
             from redrouter_benchmarks.dataset import export_dataset
 
