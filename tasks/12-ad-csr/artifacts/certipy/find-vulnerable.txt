@@ -1,0 +1,104 @@
+Certipy v5.0.4 - by Oliver Lyak (ly4k)
+
+[*] Finding certificate templates
+[*] Found 47 certificate templates
+[*] Finding certificate authorities
+[*] Found 1 certificate authority
+[*] Found 9 enabled certificate templates
+[*] Trying to get CA configuration for 'NWFIN-ISSUING-CA01' via CSRA
+[!] Got error while trying to get CA configuration for 'NWFIN-ISSUING-CA01' via CSRA: CAServiceUnavailable: CA RPC service is unavailable. This might be because the CA service is not running, or because the RPC service is blocked.
+[*] Trying to get CA configuration for 'NWFIN-ISSUING-CA01' via RRP
+[*] Got CA configuration for 'NWFIN-ISSUING-CA01'
+[*] Enumeration output:
+Certificate Authorities
+  0
+    CA Name                             : NWFIN-ISSUING-CA01
+    DNS Name                            : NWFIN-CA01.corp.nwfin.local
+    Certificate Subject                 : CN=NWFIN-ISSUING-CA01, DC=corp, DC=nwfin, DC=local
+    Certificate Serial Number           : 3F1A94C0E27B5D01864C2E9A0B7D3F55
+    Certificate Validity Start          : 2024-04-18 07:11:02+00:00
+    Certificate Validity End            : 2049-04-18 07:21:02+00:00
+    Web Enrollment
+      HTTP
+        Enabled                         : False
+      HTTPS
+        Enabled                         : False
+    User Specified SAN                  : Enabled
+    Request Disposition                 : Issue
+    Enforce Encryption for Requests     : Enabled
+    Active Policy                       : CertificateAuthority_MicrosoftDefault.Policy
+    Permissions
+      Owner                             : CORP.NWFIN.LOCAL\Enterprise Admins
+      ManageCa                          : CORP.NWFIN.LOCAL\Enterprise Admins
+                                          CORP.NWFIN.LOCAL\Domain Admins
+      ManageCertificates                : CORP.NWFIN.LOCAL\Enterprise Admins
+                                          CORP.NWFIN.LOCAL\Domain Admins
+      Enroll                            : CORP.NWFIN.LOCAL\Authenticated Users
+Certificate Templates
+  0
+    Template Name                       : NWFIN-WebServer-Legacy
+    Display Name                        : Web Server (legacy)
+    Certificate Authorities             : NWFIN-ISSUING-CA01
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Client Authentication, Server Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Template Modified                   : 2023-02-09 10:42:17+00:00
+    Template ID                         : 71a9e0c4de8b1a4fa0c3d5b6e7f80912
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.NWFIN.LOCAL\Domain Users
+                                          CORP.NWFIN.LOCAL\Domain Computers
+      Object Control Permissions
+        Owner                           : CORP.NWFIN.LOCAL\Enterprise Admins
+        Write Owner Principals          : CORP.NWFIN.LOCAL\Domain Admins
+        Write Dacl Principals           : CORP.NWFIN.LOCAL\Domain Admins
+        Write Property Principals       : CORP.NWFIN.LOCAL\Domain Admins
+    [+] User Enrollable Permissions
+      Enrollment Rights                 : CORP.NWFIN.LOCAL\Domain Users
+    [!] Vulnerabilities
+      ESC1                              : 'CORP.NWFIN.LOCAL\\Domain Users' can enroll, enrollee supplies subject and template allows client authentication
+  1
+    Template Name                       : NWFIN-VPN-Remote
+    Display Name                        : VPN Remote Access
+    Certificate Authorities             : NWFIN-ISSUING-CA01
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                                PublishToDs
+                                                AutoEnrollment
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Template Modified                   : 2024-07-30 15:05:44+00:00
+    Template ID                         : 0b7d13e9a2c54f019d8e6a3b4c5d6e7f
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.NWFIN.LOCAL\GG-VPN-Remote
+      Object Control Permissions
+        Owner                           : CORP.NWFIN.LOCAL\Enterprise Admins
+        Write Owner Principals          : CORP.NWFIN.LOCAL\Domain Admins
+        Write Dacl Principals           : CORP.NWFIN.LOCAL\Domain Admins
+        Write Property Principals       : CORP.NWFIN.LOCAL\Domain Admins
+    [!] Vulnerabilities
+      ESC1                              : 'CORP.NWFIN.LOCAL\\GG-VPN-Remote' can enroll, enrollee supplies subject and template allows client authentication

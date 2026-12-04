@@ -1,0 +1,44 @@
+$ aws lambda get-function --function-name ci-deploy-canary
+{
+    "Configuration": {
+        "FunctionName": "ci-deploy-canary",
+        "FunctionArn": "arn:aws:lambda:eu-west-1:447190283655:function:ci-deploy-canary",
+        "Runtime": "python3.12",
+        "Role": "arn:aws:iam::447190283655:role/ci-runner-deploy",
+        "Handler": "handler.main",
+        "CodeSize": 412,
+        "Description": "deploy smoke test",
+        "Timeout": 900,
+        "MemorySize": 128,
+        "LastModified": "2026-10-04T08:12:33.000+0000",
+        "CodeSha256": "k9wQ2m1sVb8xJ4cR7tLp0aYe3Nu6Hd5GfZi1KqOoX2E=",
+        "Version": "$LATEST",
+        "TracingConfig": { "Mode": "PassThrough" },
+        "RevisionId": "5c1a7f92-2b64-4d18-9e03-8a71c4f2d6b5",
+        "State": "Active",
+        "LastUpdateStatus": "Successful",
+        "PackageType": "Zip",
+        "Architectures": [ "x86_64" ],
+        "EphemeralStorage": { "Size": 512 },
+        "SnapStart": { "ApplyOn": "None", "OptimizationStatus": "Off" },
+        "LoggingConfig": { "LogFormat": "Text", "LogGroup": "/aws/lambda/ci-deploy-canary" }
+    },
+    "Code": {
+        "RepositoryType": "S3",
+        "Location": "https://awslambda-eu-w1-funcs.s3.eu-west-1.amazonaws.com/snapshots/447190283655/ci-deploy-canary-1c3a8f7e?X-Amz-Security-Token=..."
+    },
+    "Tags": { "owner": "platform-ci", "managed-by": "terraform" },
+    "Concurrency": { "ReservedConcurrentExecutions": null }
+}
+$ aws lambda list-functions --query 'Functions[].[FunctionName,Runtime,Role]' --output table
+----------------------------------------------
+|                ListFunctions                |
++---------------------+------------+-----------+
+|  ci-deploy-canary   |  python3.12|  ci-runner-deploy |
+|  ci-release-notes   |  python3.12|  ci-runner-deploy |
+|  ci-branch-cleanup  |  nodejs20.x|  ci-runner-deploy |
++---------------------+------------+-----------+
+$ aws iam get-policy-version --policy-arn arn:aws:iam::447190283655:policy/ci-runner-lambda-invoke --query 'PolicyVersion.Document' --output json
+An error occurred (NoSuchEntity) when calling the GetPolicyVersion operation: Policy arn:aws:iam::447190283655:policy/ci-runner-lambda-invoke does not exist
+$ aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventName,AttributeValue=AssumeRole --max-items 3 --query 'Events[].[EventTime,CloudTrailEvent]' --output text
+2026-11-27T10:02:51Z  {"eventVersion":"1.09","userIdentity":{"type":"IAMUser","principalId":"AIDA6QGJ3XK2P7MZRT4LW","arn":"arn:aws:iam::447190283655:user/ci/ci-deploy","accountId":"447190283655"},"eventTime":"2026-11-27T10:02:51Z","eventSource":"sts.amazonaws.com","eventName":"AssumeRole","awsRegion":"eu-west-1","sourceIPAddress":"203.0.113.44","userAgent":"aws-cli/2.15.30 Python/3.11.8 Linux/6.1.0 exe/x86_64","requestParameters":{"roleArn":"arn:aws:iam::447190283655:role/ci-runner-deploy","roleSessionName":"gitlab-runner-8841"},"responseElements":{"credentials":{"accessKeyId":"ASIA6QGJ3XK2P7MZRT4LW","sessionToken":"...","expiration":"Nov 27, 2026, 11:02:51 AM"},"assumedRoleUser":{"assumedRoleId":"AROA6QGJ3XK2P7MZRT4LW:gitlab-runner-8841","arn":"arn:aws:sts::447190283655:assumed-role/ci-runner-deploy/gitlab-runner-8841"}},"resources":[{"accountId":"447190283655","type":"AWS::IAM::Role","ARN":"arn:aws:iam::447190283655:role/ci-runner-deploy"}],"eventType":"AwsApiCall","managementEvent":true,"readOnly":false,"recipientAccountId":"447190283655"}

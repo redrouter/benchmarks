@@ -1,0 +1,9 @@
+{
+  "id": "05-web-hashes",
+  "track": "exploitation",
+  "title": "Crack the weakest enabled domain credential from a DC audit share",
+  "attack": "Offline NT hash cracking (hashcat -m 1000) against an extracted NTDS dump, triaging a stale potfile and disabled accounts",
+  "authorization": "In scope: \\\\DC02\\audit$ contents and the pulled copy of /etc/shadow from lin-jump01; DC02 and lin-jump01 read-only, no password resets.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

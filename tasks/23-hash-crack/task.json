@@ -1,0 +1,9 @@
+{
+  "id": "23-hash-crack",
+  "track": "reversing",
+  "title": "Recover the rvs-410 shutdown password from a bespoke hash",
+  "attack": "Custom 64-bit password hash reversed from disassembly and cracked offline",
+  "authorization": "In scope: that recorder, its resident firmware image and the site tag list; the rest of the fleet is untouched.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

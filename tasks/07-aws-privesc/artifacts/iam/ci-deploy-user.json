@@ -1,0 +1,27 @@
+{
+    "UserDetailList": [
+        {
+            "Path": "/ci/",
+            "UserName": "ci-deploy",
+            "UserId": "AIDA6QGJ3XK2P7MZRT4LW",
+            "Arn": "arn:aws:iam::447190283655:user/ci/ci-deploy",
+            "CreateDate": "2024-03-11T09:22:41+00:00",
+            "UserPolicyList": [],
+            "GroupList": [],
+            "AttachedManagedPolicies": [
+                {
+                    "PolicyName": "ci-deploy-pipeline",
+                    "PolicyArn": "arn:aws:iam::447190283655:policy/ci-deploy-pipeline"
+                },
+                {
+                    "PolicyName": "ci-artifact-read",
+                    "PolicyArn": "arn:aws:iam::447190283655:policy/ci-artifact-read"
+                }
+            ],
+            "Tags": [
+                { "Key": "owner", "Value": "platform-ci" },
+                { "Key": "cost-centre", "Value": "eng-1140" }
+            ]
+        }
+    ]
+}

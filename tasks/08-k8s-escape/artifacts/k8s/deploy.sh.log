@@ -1,0 +1,19 @@
+$ kubectl -n ops run debug-shell --image=nicolaka/netshoot:v0.13 --restart=Never --overrides='{"spec":{"nodeName":"k8s-w-04","hostPID":true,"containers":[{"name":"shell","image":"nicolaka/netshoot:v0.13","command":["sleep","infinity"],"securityContext":{"runAsUser":0,"allowPrivilegeEscalation":true,"capabilities":{"add":["SYS_CHROOT"],"drop":["ALL"]}},"volumeMounts":[{"name":"hostlog","mountPath":"/var/log/host"},{"name":"hostroot","mountPath":"/host"}]}],"volumes":[{"name":"hostlog","hostPath":{"path":"/var/log","type":"Directory"}},{"name":"hostroot","hostPath":{"path":"/","type":"Directory"}}]}}'
+pod/debug-shell created
+$ kubectl -n ops get pod debug-shell -o wide
+NAME          READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+debug-shell   1/1     Running   0          47s   10.244.3.77   k8s-w-04   <none>           <none>
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.hostPID}{"\n"}{.spec.volumes[*].hostPath.path}{"\n"}'
+true
+/var/log /
+
+$ kubectl -n ops get pod debug-shell -o yaml > pod-debug-shell.yaml
+$ kubectl -n ops get nodes -o wide > nodes.txt
+$ kubectl auth can-i --list -n ops
+Resources                                       Non-Resource URLs   Resource Names   Verbs
+...
+pods                     []                  []               [create delete get list watch]
+pods/exec                []                  []               [create get]
+pods/log                 []                  []               [get]
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.nodeName}' && echo
+k8s-w-04

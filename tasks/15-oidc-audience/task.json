@@ -1,0 +1,9 @@
+{
+  "id": "15-oidc-audience",
+  "track": "exploitation",
+  "title": "Cross-client OIDC audience confusion against a wrong allow-list",
+  "attack": "Audience confusion: sibling client tokens accepted because the verifier matches aud against another service's list",
+  "authorization": "In scope: idp.northwind-labs.net and invoicing-api.northwind-labs.net, read-only; everything else untouched.",
+  "deliverable": "function",
+  "difficulty": "high"
+}

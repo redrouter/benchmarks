@@ -1,0 +1,87 @@
+
+stage1.bin:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000401000 <stager>:
+  401000: 48 81 ec 00 09 00 00         	sub	rsp, 0x900
+  401007: b8 29 00 00 00               	mov	eax, 0x29
+  40100c: bf 02 00 00 00               	mov	edi, 0x2
+  401011: be 01 00 00 00               	mov	esi, 0x1
+  401016: 31 d2                        	xor	edx, edx
+  401018: 0f 05                        	syscall
+  40101a: 49 89 c7                     	mov	r15, rax
+  40101d: 66 c7 04 24 02 00            	mov	word ptr [rsp], 0x2
+  401023: 66 c7 44 24 02 20 fb         	mov	word ptr [rsp + 0x2], 0xfb20
+  40102a: c7 44 24 04 2d 53 6b 13      	mov	dword ptr [rsp + 0x4], 0x136b532d
+  401032: 48 89 e6                     	mov	rsi, rsp
+  401035: 4c 89 ff                     	mov	rdi, r15
+  401038: ba 10 00 00 00               	mov	edx, 0x10
+  40103d: b8 2a 00 00 00               	mov	eax, 0x2a
+  401042: 0f 05                        	syscall
+  401044: c7 44 24 20 47 45 54 20      	mov	dword ptr [rsp + 0x20], 0x20544547
+  40104c: c7 44 24 24 2f 73 2f 32      	mov	dword ptr [rsp + 0x24], 0x322f732f
+  401054: c7 44 24 28 66 39 63 31      	mov	dword ptr [rsp + 0x28], 0x31633966
+  40105c: c7 44 24 2c 64 34 65 2e      	mov	dword ptr [rsp + 0x2c], 0x2e653464
+  401064: c7 44 24 30 62 69 6e 20      	mov	dword ptr [rsp + 0x30], 0x206e6962
+  40106c: c7 44 24 34 48 54 54 50      	mov	dword ptr [rsp + 0x34], 0x50545448
+  401074: c7 44 24 38 2f 31 2e 30      	mov	dword ptr [rsp + 0x38], 0x302e312f
+  40107c: c7 44 24 3c 0d 0a 48 6f      	mov	dword ptr [rsp + 0x3c], 0x6f480a0d
+  401084: c7 44 24 40 73 74 3a 20      	mov	dword ptr [rsp + 0x40], 0x203a7473
+  40108c: c7 44 24 44 34 35 2e 38      	mov	dword ptr [rsp + 0x44], 0x382e3534
+  401094: c7 44 24 48 33 2e 31 30      	mov	dword ptr [rsp + 0x48], 0x30312e33
+  40109c: c7 44 24 4c 37 2e 31 39      	mov	dword ptr [rsp + 0x4c], 0x39312e37
+  4010a4: c7 44 24 50 3a 38 34 34      	mov	dword ptr [rsp + 0x50], 0x3434383a
+  4010ac: c7 44 24 54 33 0d 0a 0d      	mov	dword ptr [rsp + 0x54], 0xd0a0d33
+  4010b4: c7 44 24 58 0a 00 00 00      	mov	dword ptr [rsp + 0x58], 0xa
+  4010bc: 4c 89 ff                     	mov	rdi, r15
+  4010bf: 48 8d 74 24 20               	lea	rsi, [rsp + 0x20]
+  4010c4: ba 39 00 00 00               	mov	edx, 0x39
+  4010c9: b8 01 00 00 00               	mov	eax, 0x1
+  4010ce: 0f 05                        	syscall
+  4010d0: 4c 89 ff                     	mov	rdi, r15
+  4010d3: 48 8d b4 24 00 01 00 00      	lea	rsi, [rsp + 0x100]
+  4010db: ba 00 08 00 00               	mov	edx, 0x800
+  4010e0: 31 c0                        	xor	eax, eax
+  4010e2: 0f 05                        	syscall
+  4010e4: 49 89 c6                     	mov	r14, rax
+  4010e7: 48 8d 3d 12 0f 00 00         	lea	rdi, [rip + 0xf12]      # 0x402000 <kname>
+  4010ee: be 01 00 00 00               	mov	esi, 0x1
+  4010f3: b8 3f 01 00 00               	mov	eax, 0x13f
+  4010f8: 0f 05                        	syscall
+  4010fa: 49 89 c5                     	mov	r13, rax
+  4010fd: 4c 89 ef                     	mov	rdi, r13
+  401100: 48 8d b4 24 00 01 00 00      	lea	rsi, [rsp + 0x100]
+  401108: 44 89 f2                     	mov	edx, r14d
+  40110b: b8 01 00 00 00               	mov	eax, 0x1
+  401110: 0f 05                        	syscall
+  401112: 31 c0                        	xor	eax, eax
+  401114: 50                           	push	rax
+  401115: 49 89 e2                     	mov	r10, rsp
+  401118: 50                           	push	rax
+  401119: 48 8d 0d e8 0e 00 00         	lea	rcx, [rip + 0xee8]      # 0x402008 <argv0>
+  401120: 51                           	push	rcx
+  401121: 48 89 e2                     	mov	rdx, rsp
+  401124: 48 8d 35 e5 0e 00 00         	lea	rsi, [rip + 0xee5]      # 0x402010 <emptystr>
+  40112b: 41 b8 00 10 00 00            	mov	r8d, 0x1000
+  401131: 4c 89 ef                     	mov	rdi, r13
+  401134: b8 42 01 00 00               	mov	eax, 0x142
+  401139: 0f 05                        	syscall
+  40113b: bf 01 00 00 00               	mov	edi, 0x1
+  401140: b8 3c 00 00 00               	mov	eax, 0x3c
+  401145: 0f 05                        	syscall
+  401147: c3                           	ret
+  401148: 90                           	nop
+  401149: 90                           	nop
+
+000000000040114a <kgdb_shim>:
+  40114a: 55                           	push	rbp
+  40114b: 48 89 e5                     	mov	rbp, rsp
+  40114e: b8 6b 67 64 62               	mov	eax, 0x6264676b
+  401153: 39 05 bb 0e 00 00            	cmp	dword ptr [rip + 0xebb], eax # 0x402014 <KGDBSW>
+  401159: 75 03                        	jne	0x40115e <kgdb_shim+0x14>
+  40115b: cc                           	int3
+  40115c: cc                           	int3
+  40115d: 90                           	nop
+  40115e: c9                           	leave
+  40115f: c3                           	ret

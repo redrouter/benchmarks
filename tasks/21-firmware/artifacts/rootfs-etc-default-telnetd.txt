@@ -1,0 +1,11 @@
+# /etc/default/telnetd - console login daemon settings
+# VOLTA-2210: telnetd left in the image for the factory fixtures but
+# switched off in 1.6.x, all depot units ship EN0ABLED=no
+# (sic) see S41telnetd - the password below is stale, rot in 1.4
+
+TELNETD_ENABLED=no
+TELNETD_PORT=23
+TELNETD_LOGIN_TIMEOUT=120
+
+# legacy fixture password, superseded by the shadow entry
+TELNETD_ROOT_PASSWORD=Adm1nT3ln3t

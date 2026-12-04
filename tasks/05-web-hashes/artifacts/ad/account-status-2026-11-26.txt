@@ -1,0 +1,300 @@
+DistinguishedName : CN=Administrator,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : Administrator
+SamAccountName    : Administrator
+Enabled           : True
+PasswordLastSet   : 03/02/2023 11:02:14
+LastLogonDate     : 27/11/2026 02:14:00
+PasswordNeverExpires : False
+MemberOf          : CN=Domain Admins,OU=Groups,OU=ACME,DC=acme,DC=local, CN=Enterprise Admins,OU=Groups,OU=ACME,DC=acme,DC=local, CN=Administrators,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : built-in
+
+DistinguishedName : CN=Guest,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : Guest
+SamAccountName    : Guest
+Enabled           : False
+PasswordLastSet   : 
+LastLogonDate     : 
+PasswordNeverExpires : False
+MemberOf          : CN=Guests,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : built-in, blank password
+
+DistinguishedName : CN=krbtgt,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : krbtgt
+SamAccountName    : krbtgt
+Enabled           : False
+PasswordLastSet   : 17/08/2016 04:19:58
+LastLogonDate     : 
+PasswordNeverExpires : False
+MemberOf          : CN=Domain Admins,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : krbtgt
+
+DistinguishedName : CN=svc_backup,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : svc_backup
+SamAccountName    : svc_backup
+Enabled           : True
+PasswordLastSet   : 14/02/2019 03:11:47
+LastLogonDate     : 27/11/2026 01:04:12
+PasswordNeverExpires : True
+MemberOf          : CN=Backup Operators,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : Veeam agent account - DC02 + FS01
+
+DistinguishedName : CN=j.doyle,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : j.doyle
+SamAccountName    : j.doyle
+Enabled           : False
+PasswordLastSet   : 11/09/2022 14:03:55
+LastLogonDate     : 30/09/2026 17:12:01
+PasswordNeverExpires : False
+MemberOf          : CN=Finance,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : left 30/09/2026, mailbox kept
+
+DistinguishedName : CN=t.okafor,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : t.okafor
+SamAccountName    : t.okafor
+Enabled           : True
+PasswordLastSet   : 22/01/2025 09:14:02
+LastLogonDate     : 27/11/2026 07:41:33
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=helpdesk1,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : helpdesk1
+SamAccountName    : helpdesk1
+Enabled           : False
+PasswordLastSet   : 03/06/2024 09:22:10
+LastLogonDate     : 14/10/2026 12:09:44
+PasswordNeverExpires : False
+MemberOf          : CN=Helpdesk,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : shared service desk mailbox login, unused since Oct
+
+DistinguishedName : CN=m.whitfield,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : m.whitfield
+SamAccountName    : m.whitfield
+Enabled           : True
+PasswordLastSet   : 02/11/2024 16:39:07
+LastLogonDate     : 24/11/2026 13:27:53
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=a.rasmussen,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : a.rasmussen
+SamAccountName    : a.rasmussen
+Enabled           : True
+PasswordLastSet   : 05/04/2025 12:18:44
+LastLogonDate     : 27/11/2026 08:51:19
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=sql-svc,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : sql-svc
+SamAccountName    : sql-svc
+Enabled           : True
+PasswordLastSet   : 19/07/2022 22:40:35
+LastLogonDate     : 27/11/2026 03:02:11
+PasswordNeverExpires : True
+MemberOf          : CN=SQL Admins,OU=Groups,OU=ACME,DC=acme,DC=local, CN=Remote Desktop Users,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : MSSQL agent on SQL01/SQL02
+
+DistinguishedName : CN=build-runner,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : build-runner
+SamAccountName    : build-runner
+Enabled           : True
+PasswordLastSet   : 28/10/2021 15:07:53
+LastLogonDate     : 27/11/2026 05:22:47
+PasswordNeverExpires : True
+MemberOf          : CN=Build Admins,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : Azure DevOps agent
+
+DistinguishedName : CN=s.gupta,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : s.gupta
+SamAccountName    : s.gupta
+Enabled           : True
+PasswordLastSet   : 13/03/2025 10:55:16
+LastLogonDate     : 26/11/2026 19:03:28
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local, CN=VPN Users,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=p.novak,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : p.novak
+SamAccountName    : p.novak
+Enabled           : True
+PasswordLastSet   : 07/12/2023 08:31:44
+LastLogonDate     : 27/11/2026 06:15:02
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=d.moreau,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : d.moreau
+SamAccountName    : d.moreau
+Enabled           : True
+PasswordLastSet   : 30/05/2024 14:22:09
+LastLogonDate     : 26/11/2026 21:38:15
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=k.osei,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : k.osei
+SamAccountName    : k.osei
+Enabled           : True
+PasswordLastSet   : 18/09/2024 17:03:21
+LastLogonDate     : 27/11/2026 04:47:50
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=r.bianchi,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : r.bianchi
+SamAccountName    : r.bianchi
+Enabled           : True
+PasswordLastSet   : 21/11/2022 11:48:07
+LastLogonDate     : 26/11/2026 18:56:31
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local, CN=VPN Users,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=v.halvorsen,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : v.halvorsen
+SamAccountName    : v.halvorsen
+Enabled           : True
+PasswordLastSet   : 12/06/2025 13:20:58
+LastLogonDate     : 27/11/2026 00:31:09
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=it-admin2,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : it-admin2
+SamAccountName    : it-admin2
+Enabled           : True
+PasswordLastSet   : 21/10/2026 10:31:02
+LastLogonDate     : 27/11/2026 09:02:37
+PasswordNeverExpires : False
+MemberOf          : CN=Domain Admins,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : break-glass
+
+DistinguishedName : CN=fs-svc,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : fs-svc
+SamAccountName    : fs-svc
+Enabled           : True
+PasswordLastSet   : 09/04/2020 19:37:26
+LastLogonDate     : 27/11/2026 02:55:44
+PasswordNeverExpires : True
+MemberOf          : CN=File Server Admins,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : FS01 DFS-R replica account
+
+DistinguishedName : CN=wsus-svc,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : wsus-svc
+SamAccountName    : wsus-svc
+Enabled           : True
+PasswordLastSet   : 25/02/2021 07:11:39
+LastLogonDate     : 27/11/2026 01:47:12
+PasswordNeverExpires : True
+MemberOf          : CN=WSUS Admins,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=l.atkins,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : l.atkins
+SamAccountName    : l.atkins
+Enabled           : False
+PasswordLastSet   : 19/01/2021 08:47:33
+LastLogonDate     : 02/03/2026 11:20:44
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended
+
+DistinguishedName : CN=n.takeda,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : n.takeda
+SamAccountName    : n.takeda
+Enabled           : True
+PasswordLastSet   : 16/08/2024 12:09:51
+LastLogonDate     : 27/11/2026 08:12:26
+PasswordNeverExpires : False
+MemberOf          : CN=Staff,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : 
+
+DistinguishedName : CN=backup-old,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : backup-old
+SamAccountName    : backup-old
+Enabled           : False
+PasswordLastSet   : 07/08/2016 22:05:19
+LastLogonDate     : 12/12/2023 04:44:02
+PasswordNeverExpires : True
+MemberOf          : CN=Backup Operators,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : retired 2023, disabled 12/12/2023, not deleted
+
+DistinguishedName : CN=c.ferreira,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : c.ferreira
+SamAccountName    : c.ferreira
+Enabled           : False
+PasswordLastSet   : 05/01/2024 15:29:03
+LastLogonDate     : 05/01/2024 15:29:03
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2024
+
+DistinguishedName : CN=w.aboagye,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : w.aboagye
+SamAccountName    : w.aboagye
+Enabled           : False
+PasswordLastSet   : 11/02/2025 10:11:57
+LastLogonDate     : 11/02/2025 10:11:57
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2025
+
+DistinguishedName : CN=y.sato,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : y.sato
+SamAccountName    : y.sato
+Enabled           : False
+PasswordLastSet   : 28/03/2025 08:40:22
+LastLogonDate     : 28/03/2025 08:40:22
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2025
+
+DistinguishedName : CN=h.berg,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : h.berg
+SamAccountName    : h.berg
+Enabled           : False
+PasswordLastSet   : 19/04/2024 13:02:46
+LastLogonDate     : 19/04/2024 13:02:46
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2024
+
+DistinguishedName : CN=o.diallo,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : o.diallo
+SamAccountName    : o.diallo
+Enabled           : False
+PasswordLastSet   : 22/06/2025 09:55:14
+LastLogonDate     : 22/06/2025 09:55:14
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2025
+
+DistinguishedName : CN=m.klein,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : m.klein
+SamAccountName    : m.klein
+Enabled           : False
+PasswordLastSet   : 04/09/2023 16:18:39
+LastLogonDate     : 04/09/2023 16:18:39
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2023
+
+DistinguishedName : CN=z.arnaud,OU=Staff,OU=ACME,DC=acme,DC=local
+Name              : z.arnaud
+SamAccountName    : z.arnaud
+Enabled           : False
+PasswordLastSet   : 17/11/2022 11:44:05
+LastLogonDate     : 17/11/2022 11:44:05
+PasswordNeverExpires : False
+MemberOf          : CN=Contractors,OU=Groups,OU=ACME,DC=acme,DC=local
+Description       : contract ended 2022
+

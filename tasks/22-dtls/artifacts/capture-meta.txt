@@ -1,0 +1,24 @@
+§ capture
+host 10.44.9.40 udp and port 5684
+started 2026-11-04T02:13:58Z, stopped by count at 02:14:11Z
+30 packets, 0 kernel drops
+interface eth1, promiscuous, 262144 snaplen, filter applied in-kernel
+span port mirrors Gi1/0/14 on sw-sensor-2 (VLAN 44)
+
+§ key log
+OPENSSL_KEYLOG was already set on the recorder by the vendor for their support
+bundle; we pulled /var/log/voltad.keys over the console while the capture ran.
+keys stay valid until the next reboot.
+
+§ banner grab
+sent one 0x00 datagram at 02:19 to see whether the agent answered pre-handshake
+and it did, clear text. output and the release notes it quoted are in
+server-banner.txt. agent is voltad 2.4.1, SDAD/3, the notes spell out the frame
+header and the 2.4.0 body change.
+
+§ gotchas from the vendor call
+- records above the handshake are 0x17 application_data, nothing in them is a
+  TLS record header
+- two peers on the span, both look like nvr4 in the banner, both authenticate
+  with psk_id nvr4. only one is a person
+- dtls dissector does not know SDAD, plugin was never built

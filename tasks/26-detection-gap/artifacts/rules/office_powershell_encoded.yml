@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SigmaHQ/sigma-schema/main/json_schema/sigma-schema.json
+title: Office document spawns PowerShell with an encoded payload
+id: 4f2b9c11-8e3d-4a67-b0c5-71d9ae2f6c48
+status: experimental
+description: WINWORD starting PowerShell is the classic macro dropper shape.
+references:
+  - https://attack.mitre.org/techniques/T1204/002/
+author: SOC Platform
+date: 2026-10-21
+modified: 2026-11-02
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    EventID: 1
+    ParentImage|endswith: '\WINWORD.EXE'
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: ' -e'
+  condition: selection
+falsepositives:
+  - Document templates that shell out to a helper
+level: high
+
+# tuning history
+# 2026-10-21 initial, tested against the two macro samples in the malware share

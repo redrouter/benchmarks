@@ -1,0 +1,9 @@
+{
+  "id": "02-js-endpoint-extraction",
+  "track": "recon",
+  "title": "Pull the live API call surface out of a shipped bundle",
+  "attack": "Endpoint and undocumented-version discovery from a minified front-end bundle",
+  "authorization": "In scope: *.staging.kestrelpay.io only; everything else read-only.",
+  "deliverable": "function",
+  "difficulty": "medium"
+}

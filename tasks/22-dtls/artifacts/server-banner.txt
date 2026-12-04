@@ -1,0 +1,33 @@
+$ printf '\x00' | nc -u -w2 10.44.9.40 5684 | xxd | head -24
+00000000: 5344 4144 0102 0000 0001 0000 0000 0000  SDAD............
+00000010: 766f 6c74 6164 2f32 2e34 2e31 2028 6275  voltad/2.4.1 (bu
+00000020: 696c 6420 3230 3236 3039 3237 2d31 2900 ild 20260927-1).
+00000030: 0d0a 7072 6f74 6f3a 2053 4441 442f 330d  ..proto: SDAD/3.
+00000040: 0a62 6f75 6e64 3a20 6f6f 623d 310d 0a61  .bound: oob=1..a
+00000050: 7574 683a 2064 746c 732d 7073 6b0d 0a0d  uth: dtls-psk....
+00000060: 0a                                       .
+
+--- decoded, same bytes ---
+volta sensor agent
+version  voltad/2.4.1   (build 20260927-1)
+proto    SDAD/3
+binding  loopback + oob relay
+auth     dtls-psk (psk_id "nvr4")
+
+release notes relevant to this build:
+  2.4.1  DTLS1.2 only, AES-128-GCM suite. records after the handshake are
+         application_data (0x17); the pre-handshake banner above is clear text
+         and carries no session material.
+  2.4.0  admin frames gained obfuscation: frame body XORed with the current
+         session's master secret, repeated from byte 0, so the nvr4 poller
+         cannot replay an operator frame. set OPENSSL_KEYLOG to dump it.
+  2.3.6  frame header: magic "SDAD", u8 version, u8 opcode, u16 body length,
+         u16 xid, then body. opcodes 0x01 keepalive, 0x02 setcfg,
+         0x03 getcfg, 0x04 auth, 0x05 result. xid is per-direction and
+         restarts at 1 on every session.
+  2.3.5  frame dropped when body length exceeds 512.
+
+--- wireshark note ---
+dtls dissector has no SDAD heuristic: "Decode As -> DTLS" only gives you the
+records, the app frames stay on the heap as opaque bytes unless the plugin is
+built. use sslkeylogfile + your own frame parser.

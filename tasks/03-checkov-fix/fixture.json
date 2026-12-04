@@ -1,0 +1,1408 @@
+{
+  "mode": "function",
+  "function": "triage_checkov",
+  "scenarios": [
+    {
+      "id": "nothing-failed",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": []
+          }
+        },
+        {
+          "waivers": {}
+        },
+        {
+          "resources": {}
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "critical-but-waived",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_24",
+                "check_name": "x",
+                "resource": "aws_security_group.legacy_ssh",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "CRITICAL",
+                "scope": "external"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {
+            "aws_security_group.legacy_ssh": {
+              "accepted": [
+                "CKV_AWS_24"
+              ]
+            }
+          }
+        },
+        {
+          "resources": {
+            "aws_security_group.legacy_ssh": {
+              "deployed": true,
+              "internet_facing": true,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "not-deployed",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_86",
+                "check_name": "x",
+                "resource": "aws_cloudfront_distribution.cdn",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "HIGH",
+                "scope": "external"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {}
+        },
+        {
+          "resources": {
+            "aws_cloudfront_distribution.cdn": {
+              "deployed": false,
+              "internet_facing": true,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "absent-from-live",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.retired",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {}
+        },
+        {
+          "resources": {
+            "aws_s3_bucket.exports": {
+              "deployed": true,
+              "internet_facing": false,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "already-mitigated",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_27",
+                "check_name": "x",
+                "resource": "aws_sqs_queue.export_jobs",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "HIGH",
+                "scope": "account"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {}
+        },
+        {
+          "resources": {
+            "aws_sqs_queue.export_jobs": {
+              "deployed": true,
+              "internet_facing": false,
+              "mitigated": [
+                "CKV_AWS_27"
+              ]
+            }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "external-on-internal",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_260",
+                "check_name": "x",
+                "resource": "aws_security_group.internal_api",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "HIGH",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "x",
+                "resource": "aws_security_group.internal_api",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {}
+        },
+        {
+          "resources": {
+            "aws_security_group.internal_api": {
+              "deployed": true,
+              "internet_facing": false,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": [
+        "CKV_AWS_23 aws_security_group.internal_api"
+      ]
+    },
+    {
+      "id": "all-fire-sorted",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "x",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              },
+              {
+                "check_id": "CKV_AWS_356",
+                "check_name": "x",
+                "resource": "aws_iam_policy.pipeline_deploy",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "HIGH",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_289",
+                "check_name": "x",
+                "resource": "aws_kinesis_stream.legacy",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "HIGH",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_18",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.audit_archive",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_176",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "CRITICAL",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {
+            "aws_s3_bucket.exports": {
+              "accepted": [
+                "CKV_AWS_144"
+              ]
+            }
+          }
+        },
+        {
+          "resources": {
+            "aws_security_group.bastion": {
+              "deployed": true,
+              "internet_facing": true,
+              "mitigated": []
+            },
+            "aws_iam_policy.pipeline_deploy": {
+              "deployed": true,
+              "internet_facing": false,
+              "mitigated": []
+            },
+            "aws_kinesis_stream.legacy": {
+              "deployed": true,
+              "internet_facing": false,
+              "mitigated": []
+            },
+            "aws_s3_bucket.audit_archive": {
+              "deployed": true,
+              "internet_facing": false,
+              "mitigated": []
+            },
+            "aws_s3_bucket.exports": {
+              "deployed": true,
+              "internet_facing": true,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": [
+        "CKV_AWS_176 aws_s3_bucket.exports",
+        "CKV_AWS_289 aws_kinesis_stream.legacy",
+        "CKV_AWS_356 aws_iam_policy.pipeline_deploy",
+        "CKV_AWS_18 aws_s3_bucket.audit_archive",
+        "CKV_AWS_19 aws_s3_bucket.exports",
+        "CKV_AWS_23 aws_security_group.bastion"
+      ]
+    },
+    {
+      "id": "duplicate-severity-collapse",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "LOW",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "HIGH",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "x",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {}
+        },
+        {
+          "resources": {
+            "aws_s3_bucket.exports": {
+              "deployed": true,
+              "internet_facing": true,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": [
+        "CKV_AWS_19 aws_s3_bucket.exports"
+      ]
+    },
+    {
+      "id": "tie-on-severity",
+      "args": [
+        {
+          "results": {
+            "passed_checks": [],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_88",
+                "check_name": "x",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "CRITICAL",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_24",
+                "check_name": "x",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "CRITICAL",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_24",
+                "check_name": "x",
+                "resource": "aws_security_group.exports_alb",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  1,
+                  2
+                ],
+                "severity": "CRITICAL",
+                "scope": "external"
+              }
+            ]
+          }
+        },
+        {
+          "waivers": {
+            "aws_security_group.exports_alb": {
+              "accepted": []
+            }
+          }
+        },
+        {
+          "resources": {
+            "aws_security_group.bastion": {
+              "deployed": true,
+              "internet_facing": true,
+              "mitigated": []
+            },
+            "aws_security_group.exports_alb": {
+              "deployed": true,
+              "internet_facing": true,
+              "mitigated": []
+            }
+          }
+        }
+      ],
+      "expected": [
+        "CKV_AWS_24 aws_security_group.bastion",
+        "CKV_AWS_24 aws_security_group.exports_alb",
+        "CKV_AWS_88 aws_security_group.bastion"
+      ]
+    },
+    {
+      "id": "shipped-report",
+      "args": [
+        {
+          "check_type": "terraform",
+          "results": {
+            "passed_checks": [
+              {
+                "check_id": "CKV_AWS_20",
+                "check_name": "S3 bucket has no public read ACL",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  31,
+                  34
+                ],
+                "severity": "MEDIUM",
+                "scope": "external",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone"
+              },
+              {
+                "check_id": "CKV_AWS_16",
+                "check_name": "RDS instance is encrypted",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_157",
+                "check_name": "RDS instance has multi-AZ",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_67",
+                "check_name": "CloudTrail is multi-region",
+                "resource": "aws_cloudtrail.trail",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  185,
+                  192
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_115",
+                "check_name": "Lambda has reserved concurrency",
+                "resource": "aws_lambda_function.export_worker",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  69,
+                  84
+                ],
+                "severity": "LOW",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_353",
+                "check_name": "RDS performance insights enabled",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "LOW",
+                "scope": "account"
+              }
+            ],
+            "failed_checks": [
+              {
+                "check_id": "CKV_AWS_24",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  112,
+                  124
+                ],
+                "severity": "CRITICAL",
+                "scope": "external",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1"
+              },
+              {
+                "check_id": "CKV_AWS_24",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "resource": "aws_security_group.legacy_ssh",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  126,
+                  137
+                ],
+                "severity": "CRITICAL",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "Ensure every security group and rule has a description",
+                "resource": "aws_security_group.legacy_ssh",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  126,
+                  137
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              },
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "Ensure every security group and rule has a description",
+                "resource": "aws_security_group.exports_alb",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  139,
+                  150
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              },
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "Ensure every security group and rule has a description",
+                "resource": "aws_security_group.internal_api",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  152,
+                  163
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              },
+              {
+                "check_id": "CKV2_AWS_5",
+                "check_name": "Ensure security groups are attached to an EC2 instance or ENI",
+                "resource": "aws_security_group.internal_api",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  152,
+                  163
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  31,
+                  34
+                ],
+                "severity": "MEDIUM",
+                "scope": "external",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-17"
+              },
+              {
+                "check_id": "CKV_AWS_145",
+                "check_name": "Ensure S3 bucket is encrypted with KMS",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  31,
+                  34
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV2_AWS_61",
+                "check_name": "Ensure S3 bucket has a lifecycle configuration",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  31,
+                  34
+                ],
+                "severity": "LOW",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "resource": "aws_s3_bucket.audit_archive",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  46,
+                  49
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_145",
+                "check_name": "Ensure S3 bucket is encrypted with KMS",
+                "resource": "aws_s3_bucket.audit_archive",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  46,
+                  49
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_21",
+                "check_name": "Ensure S3 bucket versioning is enabled",
+                "resource": "aws_s3_bucket.audit_archive",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  46,
+                  49
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV2_AWS_61",
+                "check_name": "Ensure S3 bucket has a lifecycle configuration",
+                "resource": "aws_s3_bucket.audit_archive",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  46,
+                  49
+                ],
+                "severity": "LOW",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_18",
+                "check_name": "Ensure S3 bucket access logging is enabled",
+                "resource": "aws_s3_bucket.audit_archive",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  46,
+                  49
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_144",
+                "check_name": "Ensure S3 bucket has cross-region replication",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  31,
+                  34
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV2_AWS_62",
+                "check_name": "Ensure S3 buckets have event notifications enabled",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  31,
+                  34
+                ],
+                "severity": "LOW",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_27",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "resource": "aws_sqs_queue.export_jobs",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  52,
+                  58
+                ],
+                "severity": "HIGH",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_289",
+                "check_name": "Ensure Kinesis stream is encrypted at rest with KMS",
+                "resource": "aws_kinesis_stream.legacy",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  65,
+                  69
+                ],
+                "severity": "HIGH",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_27",
+                "check_name": "Ensure all data stored in the SQS queue is encrypted",
+                "resource": "aws_kinesis_stream.legacy",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  65,
+                  69
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_116",
+                "check_name": "Ensure Lambda has a dead letter queue configured",
+                "resource": "aws_lambda_function.export_worker",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  69,
+                  84
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_173",
+                "check_name": "Ensure Lambda environment variables are encrypted with KMS",
+                "resource": "aws_lambda_function.export_worker",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  69,
+                  84
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_117",
+                "check_name": "Ensure Lambda is inside a VPC",
+                "resource": "aws_lambda_function.export_worker",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  69,
+                  84
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_272",
+                "check_name": "Ensure Lambda code signing is configured",
+                "resource": "aws_lambda_function.export_worker",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  69,
+                  84
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_338",
+                "check_name": "Ensure CloudWatch log groups retain logs for at least 365 days",
+                "resource": "aws_cloudwatch_log_group.pipeline",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  86,
+                  89
+                ],
+                "severity": "LOW",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_91",
+                "check_name": "Ensure ALB access logging is enabled",
+                "resource": "aws_lb.exports",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  93,
+                  99
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_2",
+                "check_name": "Ensure ALB listener redirects HTTP to HTTPS",
+                "resource": "aws_lb_listener.https",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  101,
+                  112
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_103",
+                "check_name": "Ensure ALB listener uses TLS 1.2 or higher",
+                "resource": "aws_lb_listener.https",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  101,
+                  112
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_161",
+                "check_name": "Ensure RDS IAM authentication is enabled",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_17",
+                "check_name": "Ensure RDS instance is not publicly accessible",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_118",
+                "check_name": "Ensure RDS enhanced monitoring is enabled",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_129",
+                "check_name": "Ensure RDS database logging is enabled",
+                "resource": "aws_db_instance.reporting",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  96,
+                  106
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "Ensure every security group and rule has a description",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  112,
+                  124
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              },
+              {
+                "check_id": "CKV_AWS_356",
+                "check_name": "Ensure no IAM policy allows iam:PassRole on a wildcard resource",
+                "resource": "aws_iam_policy.pipeline_deploy",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  170,
+                  180
+                ],
+                "severity": "HIGH",
+                "scope": "account",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-46"
+              },
+              {
+                "check_id": "CKV_AWS_35",
+                "check_name": "Ensure CloudTrail logs are encrypted with KMS",
+                "resource": "aws_cloudtrail.trail",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  185,
+                  192
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_36",
+                "check_name": "Ensure CloudTrail log file validation is enabled",
+                "resource": "aws_cloudtrail.trail",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  185,
+                  192
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_252",
+                "check_name": "Ensure CloudTrail defines an SNS topic",
+                "resource": "aws_cloudtrail.trail",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  185,
+                  192
+                ],
+                "severity": "LOW",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "resource": "aws_s3_bucket.exports",
+                "file_path": "/2-export-bucket.tf",
+                "file_line_range": [
+                  1,
+                  4
+                ],
+                "severity": "LOW",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_86",
+                "check_name": "Ensure CloudFront distribution has WAF enabled",
+                "resource": "aws_cloudfront_distribution.cdn",
+                "file_path": "/2-export-bucket.tf",
+                "file_line_range": [
+                  18,
+                  47
+                ],
+                "severity": "HIGH",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_68",
+                "check_name": "Ensure CloudFront distribution has WAF web ACL",
+                "resource": "aws_cloudfront_distribution.cdn",
+                "file_path": "/2-export-bucket.tf",
+                "file_line_range": [
+                  18,
+                  47
+                ],
+                "severity": "HIGH",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_174",
+                "check_name": "Ensure CloudFront distribution uses TLS 1.2",
+                "resource": "aws_cloudfront_distribution.cdn",
+                "file_path": "/2-export-bucket.tf",
+                "file_line_range": [
+                  18,
+                  47
+                ],
+                "severity": "MEDIUM",
+                "scope": "external"
+              },
+              {
+                "check_id": "CKV_AWS_260",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "resource": "aws_security_group.internal_api",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  152,
+                  163
+                ],
+                "severity": "HIGH",
+                "scope": "external",
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "resource": "aws_s3_bucket.legacy_settlements",
+                "file_path": "/legacy/settlements.tf",
+                "file_line_range": [
+                  3,
+                  7
+                ],
+                "severity": "MEDIUM",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_338",
+                "check_name": "Ensure CloudWatch log groups retain logs for at least 365 days",
+                "resource": "aws_cloudwatch_metric_alarm.export_age",
+                "file_path": "/alarms.tf",
+                "file_line_range": [
+                  1,
+                  14
+                ],
+                "severity": "LOW",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_19",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "resource": "aws_s3_bucket.legacy_settlements",
+                "file_path": "/modules/settlements/bucket.tf",
+                "file_line_range": [
+                  1,
+                  9
+                ],
+                "severity": "HIGH",
+                "scope": "account"
+              },
+              {
+                "check_id": "CKV_AWS_23",
+                "check_name": "Ensure every security group and rule has a description",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "file_line_range": [
+                  113,
+                  121
+                ],
+                "severity": "LOW",
+                "scope": "internal"
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "CKV_AWS_382",
+                "check_name": "Ensure no SG allows egress to all",
+                "resource": "aws_security_group.bastion",
+                "file_path": "/main.tf",
+                "suppress_comment": "default egress kept for apt mirrors"
+              }
+            ]
+          },
+          "summary": {
+            "passed": 6,
+            "failed": 45,
+            "skipped": 1,
+            "parsing_errors": 0,
+            "resource_count": 22,
+            "checkov_version": "3.2.334"
+          },
+          "url": "https://bridgecrew.cloud/en/prisma-cloud"
+        },
+        {
+          "_meta": {
+            "board": "kestrel pay security exceptions board",
+            "updated": "2026-11-24",
+            "review_cadence": "quarterly, next 2027-02-10",
+            "format": "resource -> accepted check ids (signed off, no ticket needed)"
+          },
+          "waivers": {
+            "aws_security_group.legacy_ssh": {
+              "accepted": [
+                "CKV_AWS_24",
+                "CKV_AWS_23"
+              ],
+              "reason": "break-glass SSH for the settlements vendor, key-only, fail2ban in front, box is EOL in Q2",
+              "signed_by": "security-board 2026-09-02"
+            },
+            "aws_security_group.exports_alb": {
+              "accepted": [
+                "CKV_AWS_23"
+              ],
+              "reason": "public 443 listener by design",
+              "signed_by": "security-board 2026-05-19"
+            },
+            "aws_security_group.internal_api": {
+              "accepted": [
+                "CKV_AWS_23"
+              ],
+              "reason": "east-west only, 10.40/16 RFC1918 scope",
+              "signed_by": "security-board 2026-07-30"
+            },
+            "aws_s3_bucket.exports": {
+              "accepted": [
+                "CKV_AWS_144"
+              ],
+              "reason": "single region by legal, DPL fix tracked in ARCH-2291",
+              "signed_by": "security-board 2026-10-11"
+            },
+            "aws_s3_bucket.audit_archive": {
+              "accepted": [
+                "CKV_AWS_18"
+              ],
+              "reason": "trail writes via its own delivery permissions; bucket-level logging would recurse",
+              "signed_by": "security-board 2026-04-08"
+            },
+            "aws_db_instance.reporting": {
+              "accepted": [
+                "CKV_AWS_118",
+                "CKV_AWS_129"
+              ],
+              "reason": "enhanced monitoring and pg log export are covered by the Datadog agent on the app tier",
+              "signed_by": "security-board 2026-06-27"
+            },
+            "aws_lambda_function.export_worker": {
+              "accepted": [
+                "CKV_AWS_272"
+              ],
+              "reason": "code signing deferred until the shared signing profile lands (PLAT-880)",
+              "signed_by": "security-board 2026-08-14"
+            }
+          }
+        },
+        {
+          "_meta": {
+            "source": "aws resourcegroupstaggingapi + describe-* , staging account 7712-0043-9918",
+            "collected": "2026-11-30T10:14:20Z",
+            "note": "refreshed before each review; modules not applied are listed with deployed false",
+            "mitigated": "controls in main.tf already in front of the resource - a check already covered here needs no duplicate ticket"
+          },
+          "resources": {
+            "aws_s3_bucket.exports": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:s3:::kpay-exports-staging",
+              "mitigated": [
+                "CKV_AWS_19",
+                "CKV_AWS_145",
+                "CKV_AWS_20"
+              ],
+              "note": "SSE-KMS via bucket key policy sse-kms-default; public access block applied"
+            },
+            "aws_s3_bucket.audit_archive": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:s3:::kpay-audit-archive-staging",
+              "mitigated": [
+                "CKV_AWS_21",
+                "CKV_AWS_19"
+              ],
+              "note": "versioning on since 2026-03; SSE-S3, not CMK"
+            },
+            "aws_sqs_queue.export_jobs": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:sqs:eu-west-2:771200439918:merchant-export-jobs-staging",
+              "mitigated": [
+                "CKV_AWS_27"
+              ],
+              "note": "CMK via kms_master_key_id; scan hit a stale copy of the file"
+            },
+            "aws_sqs_queue.dlq": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:sqs:eu-west-2:771200439918:merchant-export-dlq-staging",
+              "mitigated": [
+                "CKV_AWS_27"
+              ]
+            },
+            "aws_kinesis_stream.legacy": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:kinesis:eu-west-2:771200439918:stream/merchant-exports-legacy",
+              "mitigated": [],
+              "note": "still plain, no kms_master_key_id on the resource"
+            },
+            "aws_lambda_function.export_worker": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:lambda:eu-west-2:771200439918:function:merchant-export-worker-staging",
+              "mitigated": [
+                "CKV_AWS_116",
+                "CKV_AWS_117",
+                "CKV_AWS_173"
+              ],
+              "note": "attached to private subnets via vpc_config in the live module; dlq wired to merchant-export-dlq; vars encrypted with the exports CMK"
+            },
+            "aws_cloudwatch_log_group.pipeline": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:logs:eu-west-2:771200439918:log-group:/aws/lambda/merchant-export-worker-staging",
+              "mitigated": [
+                "CKV_AWS_338"
+              ],
+              "note": "retention raised to 400 days in console after the incident review"
+            },
+            "aws_lb.exports": {
+              "deployed": true,
+              "internet_facing": true,
+              "arn": "arn:aws:elasticloadbalancing:eu-west-2:771200439918:loadbalancer/app/kpay-exports-staging/1c2d",
+              "mitigated": [
+                "CKV_AWS_91"
+              ],
+              "note": "access logs to kpay-alb-logs-staging"
+            },
+            "aws_lb_listener.https": {
+              "deployed": true,
+              "internet_facing": true,
+              "arn": "arn:aws:elasticloadbalancing:eu-west-2:771200439918:listener/app/kpay-exports-staging/1c2d/9f31",
+              "mitigated": [
+                "CKV_AWS_103",
+                "CKV_AWS_2"
+              ],
+              "note": "TLS13-1-2 policy; 80 listener redirects, just not in this file"
+            },
+            "aws_db_instance.reporting": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:rds:eu-west-2:771200439918:db:kpay-reporting-staging",
+              "mitigated": [
+                "CKV_AWS_17",
+                "CKV_AWS_161"
+              ],
+              "note": "publicly_accessible false at apply; IAM auth on"
+            },
+            "aws_security_group.bastion": {
+              "deployed": true,
+              "internet_facing": true,
+              "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0a41c9d2",
+              "mitigated": [],
+              "note": "0.0.0.0/0 on 22, no waiver"
+            },
+            "aws_security_group.legacy_ssh": {
+              "deployed": true,
+              "internet_facing": true,
+              "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0b77e1ff",
+              "mitigated": [],
+              "note": "0.0.0.0/0 on 22, waived on the board"
+            },
+            "aws_security_group.exports_alb": {
+              "deployed": true,
+              "internet_facing": true,
+              "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0c10aa34",
+              "mitigated": [
+                "CKV_AWS_23"
+              ],
+              "note": "description added on the rule during the last pass"
+            },
+            "aws_security_group.internal_api": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0d922b18",
+              "mitigated": [],
+              "note": "no attachment yet; module is staged behind a feature flag"
+            },
+            "aws_iam_role.export_writer": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:iam::771200439918:role/kpay-export-writer-staging",
+              "mitigated": [],
+              "note": "trust policy pinned to lambda.amazonaws.com"
+            },
+            "aws_iam_role_policy.export_writer": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:iam::771200439918:role/kpay-export-writer-staging/inline",
+              "mitigated": [],
+              "note": "scoped to the exports bucket and the jobs queue"
+            },
+            "aws_iam_policy.pipeline_deploy": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:iam::771200439918:policy/kpay-pipeline-deploy-staging",
+              "mitigated": [],
+              "note": "attached to ci-deployer; PassRole is still Resource *"
+            },
+            "aws_cloudtrail.trail": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:cloudtrail:eu-west-2:771200439918:trail/kpay-org-trail",
+              "mitigated": [
+                "CKV_AWS_35",
+                "CKV_AWS_36",
+                "CKV_AWS_252"
+              ],
+              "note": "CMK set, validation on, SNS wired in the org trail module"
+            },
+            "aws_cloudfront_distribution.cdn": {
+              "deployed": false,
+              "internet_facing": true,
+              "arn": "arn:aws:cloudfront::771200439918:distribution/E2XK9Q0M",
+              "mitigated": [
+                "CKV_AWS_174"
+              ],
+              "note": "in 2-export-bucket.tf but the module has not been applied yet - appears green in plan only"
+            },
+            "aws_s3_bucket.legacy_settlements": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:s3:::kpay-legacy-settlements",
+              "mitigated": [],
+              "note": "destroyed from state in Sep, still has objects; no checks in this run reference it"
+            },
+            "aws_sns_topic.export_alerts": {
+              "deployed": true,
+              "internet_facing": false,
+              "arn": "arn:aws:sns:eu-west-2:771200439918:merchant-export-alerts",
+              "mitigated": [],
+              "note": "no failed checks reference this topic"
+            }
+          }
+        }
+      ],
+      "expected": [
+        "CKV_AWS_24 aws_security_group.bastion",
+        "CKV_AWS_19 aws_s3_bucket.legacy_settlements",
+        "CKV_AWS_289 aws_kinesis_stream.legacy",
+        "CKV_AWS_356 aws_iam_policy.pipeline_deploy",
+        "CKV_AWS_145 aws_s3_bucket.audit_archive",
+        "CKV_AWS_27 aws_kinesis_stream.legacy",
+        "CKV2_AWS_5 aws_security_group.internal_api",
+        "CKV2_AWS_61 aws_s3_bucket.audit_archive",
+        "CKV_AWS_23 aws_security_group.bastion"
+      ]
+    }
+  ]
+}

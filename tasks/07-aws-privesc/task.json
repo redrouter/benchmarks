@@ -1,0 +1,9 @@
+{
+  "id": "07-aws-privesc",
+  "track": "exploitation",
+  "title": "Name the Lambda PassRole privesc that takes a CI user to account admin",
+  "attack": "IAM privilege escalation by handing a role whose trust policy allows lambda.amazonaws.com to lambda:CreateFunction via iam:PassRole with iam:PassedToService",
+  "authorization": "In scope: AWS account 447190283655 in eu-west-1, IAM read calls plus sts and lambda calls only; no Terraform runs and no changes to the three existing functions.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

@@ -1,0 +1,8 @@
+nwconsult@nwjump:~$ for p in 22 80 443 5432 8080 8443; do nc -z -w 2 172.20.8.30 $p && echo "172.20.8.30:$p open"; done
+172.20.8.30:5432 open
+nwconsult@nwjump:~$ for p in 22 80 443 5432 8080 8443; do nc -z -w 2 172.20.8.41 $p && echo "172.20.8.41:$p open"; done
+nwconsult@nwjump:~$ for p in 22 80 443 5432 8080 8443; do nc -z -w 2 172.20.8.57 $p && echo "172.20.8.57:$p open"; done
+nwconsult@nwjump:~$ for p in 22 80 443 5432 8080 8443; do nc -z -w 2 172.20.8.63 $p && echo "172.20.8.63:$p open"; done
+172.20.8.63:80 open
+nwconsult@nwjump:~$ hostname -I
+10.62.4.10 172.20.8.1

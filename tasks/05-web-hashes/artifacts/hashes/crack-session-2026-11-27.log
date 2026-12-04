@@ -1,0 +1,51 @@
+hashcat (v6.2.6) starting in autodetect mode
+
+OpenCL API (OpenCL 3.0 PoCL 4.0 ) - Platform #1 [The pocl project]
+* Device #1: cpu-haswell-Intel(R) Xeon(R) W-2245 CPU @ 3.90GHz, 8122/16245 MB (2048 MB allocatable), 4MCU
+
+Minimum password length supported by kernel: 0
+Maximum password length supported by kernel: 256
+
+Hashes: 30 digests; 30 unique digests, 30 unique salts
+Bitmaps: 16 bits, 65536 entries, 0x0000ffff mask, 262144 bytes, 5/27 rotates
+Rules: 1
+
+Dictionary cache built:
+* Filename..: rockyou-slice.txt
+* Passwords.: 1200
+* Progress..: 1200/1200 (100.00%)
+* Speed.#1.........:  4409.6 kH/s
+* Recovered........: 4/30 (13.33%)
+
+Dictionary cache hit:
+* Filename..: rockyou-slice.txt
+* Passwords.: 1200
+* Progress..: 1200/1200 (100.00%)
+
+3e89c7ceff02d53f140f2e16fa300304:maggie1987
+6608e4bc7b2b7a5f77ce3573570775af:hunter2
+b8018bbb613b4454d120f964b27c0335:chocolate
+e4106b0f68be17104808089b0a4fdd71:olive_oil
+
+Session..........: hive
+Status...........: Exhausted
+Hash.Mode........: 1000 (NTLM)
+Hash.Target......: hashes/ntds-dc02.dump
+Time.Started.....: Fri Nov 27 10:14:03 2026 (0 secs)
+Time.Estimated...: Fri Nov 27 10:14:03 2026 (0 secs)
+Kernel.Feature...: Pure Kernel
+Guess.Base.......: File (rockyou-slice.txt)
+Guess.Queue......: 1/1 (100.00%)
+Speed.#1.........:  4409.6 kH/s
+Recovered........: 4/30 (13.33%) Digests (total), 4/30 (13.33%) Digests (new)
+Progress.........: 36000/36000 (100.00%)
+Rejected.........: 0/36000 (0.00%)
+Restore.Point....: 1200/1200 (100.00%)
+Restore.Sub.#1...: Salt:0 Amplifier:0-1 Iteration:0-1
+Candidate.Engine.: Device Generator
+Candidates.#1....: ZXCVBNM1994 -> P@ssw0rd2019
+
+Started: Fri Nov 27 10:14:02 2026
+Stopped: Fri Nov 27 10:14:05 2026
+
+Potfile: hashes/hive.potfile (7 entries accumulated by hand on the 24th-26th, one hash at a time; this run was a bulk pass without it mounted)

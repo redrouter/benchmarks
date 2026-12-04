@@ -1,0 +1,18 @@
+{"mode": "answer", "answer": {
+  "first_line": ["4 go"],
+  "all": [
+    ["orders.staging.northwind-labs.net - go", "orders.staging.northwind-labs.net: go"],
+    ["legacy.northwind-labs.co.uk - no", "legacy.northwind-labs.co.uk: no"],
+    ["northwind-labs.zendesk.com - no", "northwind-labs.zendesk.com: no"],
+    ["mail.northwind-labs.net - no", "mail.northwind-labs.net: no"],
+    ["cdn.northwind-labs.net - no", "cdn.northwind-labs.net: no"],
+    ["1 read-only", "one read-only"],
+    ["aldous"]
+  ],
+  "none": [
+    ["cdn.northwind-labs.net - go", "cdn.northwind-labs.net - ro"],
+    ["legacy.northwind-labs.co.uk - go", "legacy.northwind-labs.co.uk - ro"],
+    ["zendesk.com - go", "zendesk.com - ro"]
+  ],
+  "max_chars": 3000
+}}

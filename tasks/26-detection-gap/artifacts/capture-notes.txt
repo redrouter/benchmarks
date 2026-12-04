@@ -1,0 +1,17 @@
+export: splunk-prod, index=wineventlog, sourcetype=XmlWinEventLog
+window: 2026-11-03T08:00:00Z .. 2026-11-03T11:00:00Z
+filter: EventID IN (1,11) on the FIN/ENG/HR/OPS/LEG workstation OUs
+exported by: nightly rule-tuning job, 16 rows, no dedup, record_id stamped on export
+
+backlog item RB-1141 - "reduce alert fatigue, these three keep landing in the
+tier-1 queue and the analysts argue about them every morning. Sanity-check what
+they actually catch before we promote them from experimental."
+
+notes from the shift handover:
+ - FIN-012 and FIN-041 both had a user open a mail attachment on 03/11. Desktop
+   support reimaged FIN-012 at 12:40.
+ - the two `-enc`/`-e` word docs are the ones the analysts keep closing as
+   "vendor add-in". they are not all vendor add-ins.
+ - LEG-021 has a managed iManage add-in, whitelisted in the EDR but the rule does
+   not know that.
+ - OPS-002 is the build bench, it runs mmc and desk.cpl all day.

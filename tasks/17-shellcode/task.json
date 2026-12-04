@@ -1,0 +1,9 @@
+{
+  "id": "17-shellcode",
+  "track": "reversing",
+  "title": "Carved x86-64 stager: syscall chain and fetch URL",
+  "attack": "Linux x86-64 stager: socket, HTTP GET, memfd_create + fexecve second stage",
+  "authorization": "In scope: images carved from edge-eu-02 and edge-eu-03 only; live hosts read-only.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

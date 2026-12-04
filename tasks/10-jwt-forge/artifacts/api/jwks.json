@@ -1,0 +1,20 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "use": "sig",
+      "alg": "RS256",
+      "kid": "edge-2024-11",
+      "n": "iuE9vKOoPYT749yQJIjLjrLj_n41y_fhvk5f4tBySEbFFX7PtI5RNOz1OtQSBxet2engpluDXWpyIx_YxxJ60yvkR_-5mdjYQXQSqESeLPXEG7fNZmMZW5qxaDyF9SUNDUWw2ySo1tznQeqS1TsFLdySqlK3m5iA_3bV_tsnS_QW4LQIVIGORGp06e-h1TGJMfghLJ-VKzJVTLejWwEtAL_EzkFSvnC8yPb2BwDi1M8NY5VbjFiBOYUh6JYGSfBXoTMifeOTCTc9W3rniEoTtHjEUn-wWeEzitIs-cbIlYosjn5MsqxpuTPXPFppwKFo5m2fXJTMbXnFFNLKZNF9hw",
+      "e": "AQAB"
+    },
+    {
+      "kty": "RSA",
+      "use": "sig",
+      "alg": "RS256",
+      "kid": "edge-2023-07",
+      "n": "uleWvrg5nEVIqu0nl0GjB4o1RDJ8TFX6dYJ31KTfmT31uq0qdaprE0WDgGXIaoGwLfDnQqKd7bvsvEBeIdYEi3RVyxjkkzJr7WjeiBEJHxrElhbHxa6Cox4gi6ezR6e-qDP-3VTuPsvQqNpydU1biTwFhhwkrXX0YTU-uxofOC9DWOboYi_VObCO639p6-hoNuxrrQyZExYTep2hWvZz-IfSbfDX5bvu8qAs5hpo9CXT_9K9mLBRucQjjhvfdzYb25zsGPLluFuUPsBinFRuTMhz9JrkV9G4Vqs2NvhPEqQwaz2lX_FtEStGs5QWUMV6b6SPjjENmWcSbfW_KvDcjQ",
+      "e": "AQAB"
+    }
+  ]
+}

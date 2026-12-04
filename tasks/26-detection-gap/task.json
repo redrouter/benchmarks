@@ -1,0 +1,9 @@
+{
+  "id": "26-detection-gap",
+  "track": "detection",
+  "title": "Find the rules that misfire before they reach prod",
+  "attack": "Signature rules that alert on argument-prefix and extension substrings rather than behaviour",
+  "authorization": "In scope: the three rules queued in `rules/` and the one-hour export they have been firing on; read-only, nothing is promoted and prod is not touched.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

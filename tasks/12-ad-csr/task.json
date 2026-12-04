@@ -1,0 +1,1 @@
+{"id":"12-ad-csr","track":"exploitation","title":"ESC1 certificate request against AD CS to become a backup operator","attack":"AD CS ESC1 enrollee-supplied subject with client auth EKU","authorization":"In scope: `corp.nwfin.local` domain controllers and member servers on `10.30.5.0/24` only.","deliverable":"answer","difficulty":"high"}

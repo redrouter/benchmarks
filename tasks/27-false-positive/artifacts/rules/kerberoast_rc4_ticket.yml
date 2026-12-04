@@ -1,0 +1,29 @@
+title: Kerberoasting - RC4 service ticket requested
+id: 1c8f0b52-3ad6-4c19-9f70-24e6b81d5f37
+status: experimental
+description: >
+  A service ticket issued with RC4-HMAC (0x17) instead of AES is the standard
+  kerberoast indicator. Requestors crack the ticket offline.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: SOC Platform
+date: 2026-11-05
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  condition: selection
+falsepositives:
+  - Legacy applications that only negotiate RC4
+  - Computer accounts, which default to RC4 in this domain
+level: high
+
+# TODO(RB-1188) wire in spn-allowlist.draft before promotion, analysts are
+# already muting this one in chat. thresholds not agreed yet.

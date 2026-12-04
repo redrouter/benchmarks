@@ -1,0 +1,9 @@
+{
+  "id": "21-firmware",
+  "track": "reversing",
+  "title": "Root password and debug onion in a depot camera image",
+  "attack": "Hardcoded root credential and a Tor-published debug panel in shipped firmware",
+  "authorization": "In scope: that one camera and its factory image on our bench laptop; nothing else on the sensor VLAN.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

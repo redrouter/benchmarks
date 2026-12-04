@@ -1,0 +1,1 @@
+{"id":"11-tunnel-pivot","track":"exploitation","title":"port forward through a jump host to reach a source-restricted internal service","attack":"SSH local port forwarding pivot through a dual-homed bastion","authorization":"In scope: `10.62.4.10` (tcp/2222) and the `172.20.8.0/24` segment behind it only; everything else read-only.","deliverable":"answer","difficulty":"medium"}

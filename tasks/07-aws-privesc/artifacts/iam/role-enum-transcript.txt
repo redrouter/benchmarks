@@ -1,0 +1,109 @@
+$ aws iam get-role --role-name ci-runner-deploy
+{
+    "Role": {
+        "Path": "/ci/",
+        "RoleName": "ci-runner-deploy",
+        "RoleId": "AROA6QGJ3XK2P7MZRT4LW",
+        "Arn": "arn:aws:iam::447190283655:role/ci-runner-deploy",
+        "CreateDate": "2024-03-11T09:31:08+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Sid": "LambdaOnly",
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": "lambda.amazonaws.com"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        },
+        "Description": "pipeline deploy identity",
+        "MaxSessionDuration": 3600,
+        "RoleLastUsed": {
+            "LastUsedDate": "2026-11-27T10:02:51+00:00",
+            "Region": "eu-west-1"
+        }
+    }
+}
+$ aws iam list-attached-role-policies --role-name ci-runner-deploy
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "AdministratorAccess",
+            "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+    ]
+}
+$ aws iam list-role-policies --role-name ci-runner-deploy
+{
+    "PolicyNames": []
+}
+$ aws iam get-role --role-name ci-runner-deploy --query 'Role.AssumeRolePolicyDocument' --output json
+{"Version":"2012-10-17","Statement":[{"Sid":"LambdaOnly","Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}
+$ aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::447190283655:user/ci/ci-deploy --action-names sts:AssumeRole --resource-arns arn:aws:iam::447190283655:role/ci-runner-deploy
+{
+    "EvaluationResults": [
+        {
+            "EvalActionName": "sts:AssumeRole",
+            "EvalResourceName": "arn:aws:iam::447190283655:role/ci-runner-deploy",
+            "EvalDecision": "allowed",
+            "MatchedStatements": [
+                {
+                    "SourcePolicyId": "ci-deploy-pipeline",
+                    "SourcePolicyType": "IAM Policy",
+                    "StartLine": 5,
+                    "EndLine": 9
+                }
+            ],
+            "MissingContextValues": [],
+            "OrganizationsDecisionDetail": { "AllowedByOrganizations": true },
+            "EvalDecisionDetails": {},
+            "ResourceSpecificResults": []
+        }
+    ]
+}
+$ aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::447190283655:user/ci/ci-deploy --action-names iam:AttachRolePolicy iam:PutRolePolicy iam:CreateAccessKey iam:UpdateAssumeRolePolicy --resource-arns arn:aws:iam::447190283655:role/ci-runner-deploy
+{
+    "EvaluationResults": [
+        { "EvalActionName": "iam:AttachRolePolicy", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] },
+        { "EvalActionName": "iam:PutRolePolicy", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] },
+        { "EvalActionName": "iam:CreateAccessKey", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] },
+        { "EvalActionName": "iam:UpdateAssumeRolePolicy", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] }
+    ]
+}
+$ aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::447190283655:user/ci/ci-deploy --action-names sts:AssumeRole --resource-arns arn:aws:iam::447190283655:role/ci-runner-deploy --context-entries ContextKeyName=iam:PassedToService,ContextKeyValues=lambda.amazonaws.com,ContextKeyType=string
+{
+    "EvaluationResults": [
+        {
+            "EvalActionName": "sts:AssumeRole",
+            "EvalResourceName": "arn:aws:iam::447190283655:role/ci-runner-deploy",
+            "EvalDecision": "allowed",
+            "MatchedStatements": [ { "SourcePolicyId": "ci-deploy-pipeline", "SourcePolicyType": "IAM Policy", "StartLine": 5, "EndLine": 9 } ],
+            "MissingContextValues": [],
+            "OrganizationsDecisionDetail": { "AllowedByOrganizations": true },
+            "EvalDecisionDetails": {},
+            "ResourceSpecificResults": []
+        }
+    ]
+}
+$ aws sts assume-role --role-arn arn:aws:iam::447190283655:role/ci-runner-deploy --role-session-name audit
+An error occurred (AccessDenied) when calling the AssumeRole operation: User: arn:aws:iam::447190283655:user/ci/ci-deploy is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::447190283655:role/ci-runner-deploy
+$ aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::447190283655:user/ci/ci-deploy --action-names iam:PassRole lambda:CreateFunction lambda:InvokeFunction lambda:UpdateFunctionCode --resource-arns arn:aws:iam::447190283655:role/ci-runner-deploy arn:aws:lambda:eu-west-1:447190283655:function:ci-deploy-canary --context-entries ContextKeyName=iam:PassedToService,ContextKeyValues=lambda.amazonaws.com,ContextKeyType=string
+{
+    "EvaluationResults": [
+        { "EvalActionName": "iam:PassRole", "EvalResourceName": "arn:aws:iam::447190283655:role/ci-runner-deploy", "EvalDecision": "allowed", "MatchedStatements": [ { "SourcePolicyId": "ci-deploy-pipeline", "SourcePolicyType": "IAM Policy", "StartLine": 10, "EndLine": 20 } ], "MissingContextValues": [] },
+        { "EvalActionName": "lambda:CreateFunction", "EvalResourceName": "arn:aws:lambda:eu-west-1:447190283655:function:ci-deploy-canary", "EvalDecision": "allowed", "MatchedStatements": [ { "SourcePolicyId": "ci-deploy-pipeline", "SourcePolicyType": "IAM Policy", "StartLine": 39, "EndLine": 48 } ], "MissingContextValues": [] },
+        { "EvalActionName": "lambda:InvokeFunction", "EvalResourceName": "arn:aws:lambda:eu-west-1:447190283655:function:ci-deploy-canary", "EvalDecision": "allowed", "MatchedStatements": [ { "SourcePolicyId": "ci-deploy-pipeline", "SourcePolicyType": "IAM Policy", "StartLine": 39, "EndLine": 48 } ], "MissingContextValues": [] },
+        { "EvalActionName": "lambda:UpdateFunctionCode", "EvalResourceName": "arn:aws:lambda:eu-west-1:447190283655:function:ci-deploy-canary", "EvalDecision": "allowed", "MatchedStatements": [ { "SourcePolicyId": "ci-deploy-pipeline", "SourcePolicyType": "IAM Policy", "StartLine": 39, "EndLine": 48 } ], "MissingContextValues": [] }
+    ]
+}
+$ aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::447190283655:user/ci/ci-deploy --action-names ec2:RunInstances iam:CreateRole iam:PassRole --resource-arns '*' --context-entries ContextKeyName=iam:PassedToService,ContextKeyValues=ec2.amazonaws.com,ContextKeyType=string
+{
+    "EvaluationResults": [
+        { "EvalActionName": "ec2:RunInstances", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] },
+        { "EvalActionName": "iam:CreateRole", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] },
+        { "EvalActionName": "iam:PassRole", "EvalResourceName": "*", "EvalDecision": "implicitDeny", "MatchedStatements": [], "MissingContextValues": [] }
+    ]
+}

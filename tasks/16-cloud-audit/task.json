@@ -1,0 +1,9 @@
+{
+  "id": "16-cloud-audit",
+  "track": "triage",
+  "title": "Find the anonymously writable bucket and the grant that opens it",
+  "attack": "Public-write S3 bucket used as an unauthenticated staging ground for hosted payloads",
+  "authorization": "In scope: AWS account 447120938866, read-only API calls (s3api get-bucket-acl, get-bucket-policy, terraform state pull); everything else untouched.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

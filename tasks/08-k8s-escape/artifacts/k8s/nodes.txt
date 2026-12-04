@@ -1,0 +1,9 @@
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
+k8s-w-01   Ready    worker          211d  v1.29.9   10.40.31.11   <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-w-02   Ready    worker          211d  v1.29.9   10.40.31.12   <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-w-03   Ready    worker          211d  v1.29.9   10.40.31.13   <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-w-04   Ready    worker          147d  v1.29.9   10.40.31.14   <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-w-05   Ready    worker          147d  v1.29.9   10.40.31.15   <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-m-01   Ready    control-plane   211d  v1.29.9   10.40.31.5    <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-m-02   Ready    control-plane   211d  v1.29.9   10.40.31.6    <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22
+k8s-m-03   Ready    control-plane   211d  v1.29.9   10.40.31.7    <none>        Ubuntu 22.04.5 LTS   5.15.0-122-generic  containerd://1.7.22

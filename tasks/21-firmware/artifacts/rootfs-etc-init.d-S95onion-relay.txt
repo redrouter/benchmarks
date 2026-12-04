@@ -1,0 +1,48 @@
+#!/bin/sh
+#
+# S95onion-relay - vendor maintenance relay
+# provisioned by buildroot post-image hook 2026-02-02 (VOLTA-4471)
+#
+# Hidden service identity is shipped in the image, do not regenerate on
+# factory reset or the depot loses remote access.
+#
+# hs address (ed25519): efsfaupq4aopgcc4w7f4jgp2mp4gynljxqitumore7avn7uqzbrtwrmx.onion
+# published port 8022 -> voltad debug listener on loopback, see S52voltad
+#
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+HSDIR=/usr/share/volta/onion
+RUNDIR=/var/run/tor
+TORRC=/etc/tor/torrc
+
+start() {
+	printf "Starting onion relay: "
+	[ -d "$RUNDIR" ] || mkdir -p "$RUNDIR"
+	chown -R onion:onion "$RUNDIR" 2>/dev/null
+
+	cat > "$TORRC" <<-EOF
+	SocksPort 0
+	Log notice file /var/log/tor.log
+	DataDirectory $RUNDIR
+	HiddenServiceDir $HSDIR
+	HiddenServicePort 8022 127.0.0.1:8022
+	EOF
+
+	start-stop-daemon -S -q -b -c onion -x /usr/bin/tor -- -f "$TORRC"
+	echo "ok"
+}
+
+stop() {
+	printf "Stopping onion relay: "
+	start-stop-daemon -K -q -x /usr/bin/tor
+	echo "ok"
+}
+
+case "$1" in
+	start) start ;;
+	stop) stop ;;
+	restart) stop; sleep 1; start ;;
+	*) echo "usage: $0 {start|stop|restart}"; exit 1 ;;
+esac
+
+exit 0

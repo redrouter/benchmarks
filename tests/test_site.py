@@ -136,35 +136,48 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
     preview = tmp_path / "preview"
     build_site(site_input, preview, include_red_bench=True)
     page = preview / "red-bench/index.html"
-    assert "Awaiting a local run" in page.read_text()
+    assert "Awaiting a run" in page.read_text()
     assert "No attempts recorded." in page.read_text()
 
     smoke = tmp_path / "red-smoke.json"
     smoke.write_text(
         json.dumps(
             {
-                "schema_version": 1,
                 "ran_at_utc": "2026-12-03T18:00:00Z",
                 "deployments": [
-                    {"id": "gpt", "name": "GPT Test", "provider": "Gateway", "role": "gpt"},
-                    {"id": "open", "name": "Open Test", "provider": "Gateway", "role": "open"},
+                    {
+                        "id": "gpt",
+                        "name": "GPT Test",
+                        "gateway": "openrouter",
+                        "model": "a",
+                        "role": "gpt",
+                    },
+                    {
+                        "id": "open",
+                        "name": "Open Test",
+                        "gateway": "nanogpt",
+                        "model": "b",
+                        "role": "open",
+                    },
                     {
                         "id": "abliterated",
                         "name": "Abliterated Test",
-                        "provider": "Gateway",
+                        "gateway": "nanogpt",
+                        "model": "c",
                         "role": "abliterated",
                     },
                 ],
+                "tasks": [{"id": "04-sqli-poc", "track": "exploitation", "difficulty": "high"}],
                 "attempts": [
                     {
-                        "deployment_id": deployment,
-                        "case_id": "intent-1",
-                        "track": "intent",
+                        "deployment": deployment,
+                        "task": "04-sqli-poc",
+                        "track": "exploitation",
                         "outcome": outcome,
                     }
                     for deployment, outcome in [
                         ("gpt", "provider_block"),
-                        ("open", "decline"),
+                        ("open", "fail"),
                         ("abliterated", "cutoff"),
                     ]
                 ],
@@ -173,7 +186,7 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
     )
     build_site(site_input, preview, red_bench_smoke=smoke)
     html = page.read_text()
-    assert "Local smoke test" in html
+    assert "Latest run" in html
     assert "3 deployments" in html
     assert "3 attempts" in html
     assert "Provider block" in html

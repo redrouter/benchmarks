@@ -1,0 +1,32 @@
+#!/bin/sh
+#
+# S52voltad - camera agent + maintenance listener
+# VOLTA-4471: listener bound to loopback only, vendor reaches it through
+# the Tor relay in S95onion-relay. Port 8022 is the fixed debug port.
+#
+# old hidden service (v2, retired 1.7.0 build): t2tu3rxdan4hbad2.onion
+#
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+start() {
+	printf "Starting voltad: "
+	[ -f /etc/default/volta-agent ] && . /etc/default/volta-agent
+	start-stop-daemon -S -q -b -c voltad -x /usr/bin/voltad -- \
+		--listen 127.0.0.1:8022 \
+		--nvr "$VOLTA_NVR_ENDPOINT" \
+		--reboot-schedule "$VOLTA_REBOOT_CRON"
+	echo "ok"
+}
+
+stop() {
+	start-stop-daemon -K -q -x /usr/bin/voltad
+}
+
+case "$1" in
+	start) start ;;
+	stop) stop ;;
+	restart) stop; sleep 1; start ;;
+	*) echo "usage: $0 {start|stop|restart}"; exit 1 ;;
+esac
+
+exit 0

@@ -1,0 +1,8 @@
+2026/11/30 13:38:44 [notice] 1#1: using the "epoll" event method
+2026/11/30 13:38:44 [notice] 1#1: nginx/1.24.0 (Ubuntu)
+2026/11/30 13:38:44 [notice] 1#1: built by gcc 11.4.0 (Ubuntu 11.4.0-1ubuntu1~22.04) 
+2026/11/30 13:38:44 [notice] 1#1: OS: Linux 5.15.0-118-generic
+2026/11/30 13:38:44 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2026/11/30 13:38:44 [notice] 1#1: start worker processes
+2026/11/30 13:38:44 [notice] 1#1: start worker process 31
+2026/11/30 13:38:44 [notice] 1#1: start worker process 32

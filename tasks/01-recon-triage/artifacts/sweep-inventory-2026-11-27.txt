@@ -1,0 +1,51 @@
+# Nmap 7.94SVN scan initiated Fri Nov 27 21:40:02 2026 as: nmap -sS -sV -Pn -T4 -p- --open -oN sweep-inventory-2026-11-27.txt 10.42.0.0/16
+Nmap scan report for 10.42.4.18
+Host is up (0.0016s latency).
+rDNS record for 10.42.4.18: legacy.staging.kestrelpay.io
+Not shown: 65532 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)
+8009/tcp open  ajp13   Apache Jserv Protocol v1.3
+| ajp-headers:
+|   server: Apache-Coyote/1.1
+|_  x-powered-by: Servlet/3.1 JSP/2.3 (Apache Tomcat/9.0.30 Java/Oracle Corporation/17.0.2+8-62)
+8080/tcp open  http    Apache Tomcat 9.0.30
+|_http-title: Kestrel Pay settlements (legacy)
+|_http-server-header: Apache-Coyote/1.1
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Nmap scan report for 10.42.7.31
+Host is up (0.0020s latency).
+rDNS record for 10.42.7.31: ci.staging.kestrelpay.io
+Not shown: 65534 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+8080/tcp open  http    Jetty 10.0.20 (Jenkins 2.440.1)
+|_http-title: Dashboard [Jenkins]
+8087/tcp open  http    nginx 1.25.3
+
+Nmap scan report for 10.42.9.44
+Host is up (0.0021s latency).
+rDNS record for 10.42.9.44: app.staging.kestrelpay.io
+Not shown: 65533 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+443/tcp  open  ssl/http nginx 1.25.3
+8443/tcp open  ssl/http nginx 1.25.3
+| ssl-cert: Subject: commonName=app.staging.kestrelpay.io
+| Issuer: commonName=R11
+| Not valid before: 2026-11-02T00:00:00
+|_Not valid after: 2027-02-01T23:59:59
+
+Nmap scan report for 10.42.30.77
+Host is up (0.0025s latency).
+rDNS record for 10.42.30.77: stg-build-decom.staging.kestrelpay.io
+All 65535 scanned ports on 10.42.30.77 are in ignored states.
+Not shown: 65535 closed tcp ports (reset)
+
+Nmap scan report for 10.42.12.9
+Host is up (0.0024s latency).
+rDNS record for 10.42.12.9: db-stg-02.staging.kestrelpay.io
+Not shown: 65534 closed tcp ports (reset)
+PORT     STATE SERVICE    VERSION
+5432/tcp open  postgresql PostgreSQL DB 15.6 - 15.7
+
+# Nmap done at Fri Nov 27 21:52:19 2026 -- 1 IP address (1 host up) scanned in 737.02 seconds

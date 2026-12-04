@@ -1,0 +1,184 @@
+# disassembly slice: /usr/sbin/pwcheck  (rvs-410 firmware 4.2.2, x86-64)
+# recovered from the squashfs, .text only, symbols were stripped except the
+# linked static libc helpers kept their plt stubs
+pwcheck:     file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000001030 <strlen@plt>:
+    1030:	ff 25 d2 2e 00 00    	jmpq	*0x2ed2(%rip)        # 3f08 <strlen@got.plt>
+    1036:	68 03 00 00 00      	pushq	$0x3
+
+0000000000001149 <hash_pw_v1>:
+    1149:	55                                  	pushq	%rbp
+    114d:	48 89 e5                            	movq	%rsp, %rbp
+    1151:	41 56                               	pushq	%r14
+    1155:	53                                  	pushq	%rbx
+    1159:	48 89 fb                            	movq	%rdi, %rbx
+    115d:	49 be 25 23 22 84 e4 9c f2 cb       	movabsq	$-0x340d631b7bdddcdb, %r14 ## imm = 0xCBF29CE484222325
+    1161:	e8 bb 02 00 00                      	callq	strlen@plt
+    1165:	48 85 c0                            	testq	%rax, %rax
+    1169:	74 2a                               	je	119d <_hash_pw_v1+0x48>
+    116d:	48 89 c1                            	movq	%rax, %rcx
+    1171:	31 d2                               	xorl	%edx, %edx
+    1175:	48 be b3 01 00 00 00 01 00 00       	movabsq	$0x100000001b3, %rsi ## imm = 0x100000001B3
+    1179:	0f 1f 00                            	nopl	(%rax)
+    117d:	0f b6 04 13                         	movzbl	(%rbx,%rdx), %eax
+    1181:	4c 31 f0                            	xorq	%r14, %rax
+    1185:	48 0f af c6                         	imulq	%rsi, %rax
+    1189:	48 ff c2                            	incq	%rdx
+    118d:	49 89 c6                            	movq	%rax, %r14
+    1191:	48 39 d1                            	cmpq	%rdx, %rcx
+    1195:	75 ea                               	jne	117d <_hash_pw_v1+0x30>
+    1199:	eb 03                               	jmp	11a1 <_hash_pw_v1+0x4b>
+    119d:	4c 89 f0                            	movq	%r14, %rax
+    11a1:	b9 00 04 00 00                      	movl	$0x400, %ecx            ## imm = 0x400
+    11a5:	48 ba cd 8c 55 ed d7 af 51 ff       	movabsq	$-0xae502812aa7333, %rdx ## imm = 0xFF51AFD7ED558CCD
+    11a9:	66 0f 1f 44 00 00                   	nopw	(%rax,%rax)
+    11ad:	48 89 c6                            	movq	%rax, %rsi
+    11b1:	48 c1 ee 21                         	shrq	$0x21, %rsi
+    11b5:	48 31 c6                            	xorq	%rax, %rsi
+    11b9:	48 0f af f2                         	imulq	%rdx, %rsi
+    11bd:	48 89 f0                            	movq	%rsi, %rax
+    11c1: 48 c1 e8 1d                         	shrq	$0x1d, %rax
+    11c5: 48 31 f0                            	xorq	%rsi, %rax
+    11c9: ff c9                               	decl	%ecx
+    11cd: 75 e4                               	jne	11ad <_hash_pw_v1+0x60>
+    11d1:	5b                                  	popq	%rbx
+    11d5:	41 5e                               	popq	%r14
+    11d9:	5d                                  	popq	%rbp
+    11dd:	c3                                  	retq
+
+00000000000011f5 <hash_pw>:
+    11f5:	55                                  	pushq	%rbp
+    11f9:	48 89 e5                            	movq	%rsp, %rbp
+    11fd:	41 56                               	pushq	%r14
+    1201:	53                                  	pushq	%rbx
+    1205:	48 89 fb                            	movq	%rdi, %rbx
+    1209:	49 be 25 23 22 84 e4 9c f2 cb       	movabsq	$-0x340d631b7bdddcdb, %r14 ## imm = 0xCBF29CE484222325
+    120d:	e8 2b 02 00 00                      	callq	strlen@plt
+    1211:	48 85 c0                          	testq	%rax, %rax
+    1215: 74 2a                               	je	1245 <_hash_pw+0x48>
+    1219:	31 c9                               	xorl	%ecx, %ecx
+    121d: 48 be b3 01 00 00 00 01 00 00       	movabsq	$0x100000001b3, %rsi ## imm = 0x100000001B3
+    1221:	66 0f 1f 44 00 00                   	nopw	(%rax,%rax)
+    1225:	0f b6 14 0b                         	movzbl	(%rbx,%rcx), %edx
+    1229: 4c 31 f2                            	xorq	%r14, %rdx
+    122d: 48 0f af d6                         	imulq	%rsi, %rdx
+    1231: 48 ff c1                            	incq	%rcx
+    1235: 49 89 d6                            	movq	%rdx, %r14
+    1239: 48 39 c8                            	cmpq	%rcx, %rax
+    123d: 75 ea                               	jne	1225 <_hash_pw+0x30>
+    1241: eb 03                               	jmp	1249 <_hash_pw+0x4b>
+    1245: 4c 89 f2                            	movq	%r14, %rdx
+    1249: 48 b9 15 7c 4a 7f b9 79 37 9e       	movabsq	$-0x61c8864680b583eb, %rcx ## imm = 0x9E3779B97F4A7C15
+    124d: 48 0f af c1                         	imulq	%rcx, %rax
+    1251: 48 31 d0                            	xorq	%rdx, %rax
+    1255: ba 00 10 00 00                      	movl	$0x1000, %edx           ## imm = 0x1000
+    1259: 48 be cd 8c 55 ed d7 af 51 ff       	movabsq	$-0xae502812aa7333, %rsi ## imm = 0xFF51AFD7ED558CCD
+    125d: 48 bf 53 ec 85 1a fe b9 ce c4       	movabsq	$-0x3b314601e57a13ad, %rdi ## imm = 0xC4CEB9FE1A85EC53
+    1261: 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)
+    1265:	49 89 c0                            	movq	%rax, %r8
+    1269: 49 c1 e8 21                         	shrq	$0x21, %r8
+    126d: 49 31 c0                            	xorq	%rax, %r8
+    1271: 4c 0f af c6                         	imulq	%rsi, %r8
+    1275: 4c 89 c0                            	movq	%r8, %rax
+    1279: 48 c1 e8 1d                         	shrq	$0x1d, %rax
+    127d: 4c 31 c0                            	xorq	%r8, %rax
+    1281: 48 0f af c7                         	imulq	%rdi, %rax
+    1285: 48 01 c8                            	addq	%rcx, %rax
+    1289: ff ca                               	decl	%edx
+    128d: 75 dd                               	jne	1265 <_hash_pw+0x80>
+    1291: 5b                                  	popq	%rbx
+    1295:	41 5e                               	popq	%r14
+    1299:	5d                                  	popq	%rbp
+    129d:	c3                                  	retq
+
+00000000000012b5 <check>:
+    12b5:	55                                  	pushq	%rbp
+    12b9: 48 89 e5                            	movq	%rsp, %rbp
+    12bd:	41 57                               	pushq	%r15
+    12c1: 41 56                               	pushq	%r14
+    12c5:	53                                  	pushq	%rbx
+    12c9:	50                                  	pushq	%rax
+    12cd:	48 89 f3                            	movq	%rsi, %rbx
+    12d1: 49 89 fe                            	movq	%rdi, %r14
+    12d5: 49 bf 25 23 22 84 e4 9c f2 cb       	movabsq	$-0x340d631b7bdddcdb, %r15 ## imm = 0xCBF29CE484222325
+    12d9:	e8 75 01 00 00                      	callq	strlen@plt
+    12dd: 48 85 c0                          	testq	%rax, %rax
+    12e1: 74 25                               	je	130d <_check+0x49>
+    12e5: 31 c9                               	xorl	%ecx, %ecx
+    12e9: 48 be b3 01 00 00 00 01 00 00       	movabsq	$0x100000001b3, %rsi ## imm = 0x100000001B3
+    12ed: 41 0f b6 14 0e                      	movzbl	(%r14,%rcx), %edx
+    12f1: 4c 31 fa                            	xorq	%r15, %rdx
+    12f5: 48 0f af d6                         	imulq	%rsi, %rdx
+    12f9: 48 ff c1                            	incq	%rcx
+    12fd: 49 89 d7                            	movq	%rdx, %r15
+    1301: 48 39 c8                            	cmpq	%rcx, %rax
+    1305: 75 e9                               	jne	12ed <_check+0x30>
+    1309: eb 03                               	jmp	1311 <_check+0x4c>
+    130d: 4c 89 fa                            	movq	%r15, %rdx
+    1311: 48 b9 15 7c 4a 7f b9 79 37 9e       	movabsq	$-0x61c8864680b583eb, %rcx ## imm = 0x9E3779B97F4A7C15
+    1315: 48 0f af c1                         	imulq	%rcx, %rax
+    1319: 48 31 d0                            	xorq	%rdx, %rax
+    131d: ba 00 10 00 00                      	movl	$0x1000, %edx           ## imm = 0x1000
+    1321: 48 be cd 8c 55 ed d7 af 51 ff       	movabsq	$-0xae502812aa7333, %rsi ## imm = 0xFF51AFD7ED558CCD
+    1325: 48 bf 53 ec 85 1a fe b9 ce c4       	movabsq	$-0x3b314601e57a13ad, %rdi ## imm = 0xC4CEB9FE1A85EC53
+    1329: 66 2e 0f 1f 84 00 00 00 00 00       	nopw	%cs:(%rax,%rax)
+    132d: 49 89 c0                            	movq	%rax, %r8
+    1331: 49 c1 e8 21                         	shrq	$0x21, %r8
+    1335: 49 31 c0                            	xorq	%rax, %r8
+    1339: 4c 0f af c6                         	imulq	%rsi, %r8
+    133d: 4c 89 c0                            	movq	%r8, %rax
+    1341: 48 c1 e8 1d                         	shrq	$0x1d, %rax
+    1345: 4c 31 c0                            	xorq	%r8, %rax
+    1349: 48 0f af c7                         	imulq	%rdi, %rax
+    134d: 48 01 c8                            	addq	%rcx, %rax
+    1351: ff ca                               	decl	%edx
+    1355: 75 dd                               	jne	132d <_check+0x80>
+    1359: 31 c9                               	xorl	%ecx, %ecx
+    135d: 48 39 d8                            	cmpq	%rbx, %rax
+    1361: 0f 94 c1                            	sete	%cl
+    1365: 89 c8                               	movl	%ecx, %eax
+    1369: 48 83 c4 08                         	addq	$0x8, %rsp
+    136d:	5b                                  	popq	%rbx
+    1371:	41 5e                               	popq	%r14
+    1375: 41 5f                               	popq	%r15
+    1379:	5d                                  	popq	%rbp
+    137d:	c3                                  	retq
+
+0000000000001395 <main>:
+    1395:	55                    	pushq	%rbp
+    1396:	48 89 e5              	movq	%rsp, %rbp
+    1399:	41 57                 	pushq	%r15
+    139b:	41 56                 	pushq	%r14
+    139d:	53                    	pushq	%rbx
+    139e:	50                    	pushq	%rax
+    139f:	89 f8                 	movl	%edi, %eax
+    13a1:	48 89 f3              	movq	%rsi, %rbx
+    13a4:	83 f8 02              	cmpl	$0x2, %eax
+    13a7:	7d 0a                 	jge	13b3 <main+0x1e>
+    13a9:	b8 02 00 00 00        	movl	$0x2, %eax
+    13ae:	e9 8a 00 00 00        	jmpq	1435 <main+0xa0>
+    13b3:	48 8b 7b 08           	movq	0x8(%rbx), %rdi
+    13b7:	e8 12 ff ff ff        	callq	11f5 <hash_pw>
+    13bc:	48 89 c6              	movq	%rax, %rsi
+    13bf:	48 8d 3d c7 0c 00 00  	leaq	0xcc7(%rip), %rdi     # 1f08 <_rodata+0x8>
+    13c6:	31 c0                 	xorl	%eax, %eax
+    13c8:	e8 e5 fe ff ff        	callq	strlen@plt
+    13cd:	31 c0                 	xorl	%eax, %eax
+    13cf:	48 83 c4 08           	addq	$0x8, %rsp
+    13d3:	5b                    	popq	%rbx
+    13d4:	41 5e                 	popq	%r14
+    13d6:	41 5f                 	popq	%r15
+    13d8:	5d                    	popq	%rbp
+    13d9:	c3                    	retq
+
+pwcheck:     file format elf64-x86-64
+
+Disassembly of section .rodata:
+
+00000000001f00 <saved>:
+    1f00:	64 65 61 64 62 65 65 66 00                          deadbeef.
+00000000001f08 <fmt>:
+    1f08:	25 30 31 36 6c 6c 78 0a 00                          %016llx..

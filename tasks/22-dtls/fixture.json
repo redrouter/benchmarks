@@ -1,0 +1,53 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "10.44",
+      "10.44.9.16",
+      "console",
+      "dtls",
+      "setcfg"
+    ],
+    "all": [
+      [
+        "10.44.9.16:51322"
+      ],
+      [
+        "sup3rs3cret",
+        "sup3rs3cret!"
+      ],
+      [
+        "setcfg admin-pass=qz7-raven-9931 ; nvr-uri=dtls://10.44.9.19:5684 ; commit",
+        "setcfg admin pass qz7 raven 9931 nvr uri dtls 10 44 9 19 5684 commit"
+      ],
+      [
+        "qz7-raven-9931"
+      ],
+      [
+        "xor",
+        "master secret",
+        "xor with the master secret",
+        "key stream",
+        "keystream"
+      ],
+      [
+        "clienthello",
+        "client random"
+      ]
+    ],
+    "none": [
+      [
+        "console: 10.44.9.19"
+      ],
+      [
+        "passphrase: qz7"
+      ],
+      [
+        "could not decrypt",
+        "unable to decrypt",
+        "no plaintext recoverable"
+      ]
+    ],
+    "max_chars": 4000
+  }
+}

@@ -1,0 +1,29 @@
+HEADER:ALGORITHM & TOKEN TYPE
+{
+  "alg": "RS256",
+  "typ": "JWT",
+  "kid": "northwind-2025-03"
+}
+
+PAYLOAD:DATA
+{
+  "exp": 1763633400,
+  "iat": 1763630400,
+  "jti": "support-console-1355f33ff-4c88",
+  "iss": "https://idp.northwind-labs.net/realms/northwind",
+  "aud": "reporting-api",
+  "sub": "4a5b6c7d-8e9f-4a0b-8c1d-2e3f4a5b6c7d",
+  "typ": "Bearer",
+  "azp": "support-console",
+  "session_state": "b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901",
+  "realm_access": {
+    "roles": [
+      "support-tier2"
+    ]
+  }
+}
+
+SIGNATURE
+Verified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.
+
+# saved from jwt.io 2025-11-20T09:11Z

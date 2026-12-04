@@ -1,0 +1,21 @@
+[Unit]
+Description=invoice render service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=render
+Group=render
+EnvironmentFile=/etc/default/render
+WorkingDirectory=/opt/render
+ExecStart=/usr/bin/java -Xms512m -Xmx512m -jar /opt/render/render.jar
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=8192
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

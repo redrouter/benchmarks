@@ -1,0 +1,12 @@
+$ nxc smb 10.30.5.0/24
+SMB         10.30.5.10      445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:corp.nwfin.local) (signing:True) (SMBv1:None) (NTLM:True)
+SMB         10.30.5.22      445    FS02             [*] Windows Server 2019 Build 17763 x64 (name:FS02) (domain:corp.nwfin.local) (signing:False) (SMBv1:None) (NTLM:True)
+SMB         10.30.5.31      445    PS01             [*] Windows Server 2019 Build 17763 x64 (name:PS01) (domain:corp.nwfin.local) (signing:True) (SMBv1:None) (NTLM:True)
+SMB         10.30.5.40      445    CA01             [*] Windows Server 2022 Build 20348 x64 (name:CA01) (domain:corp.nwfin.local) (signing:True) (SMBv1:None) (NTLM:True)
+$ nxc smb 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local
+SMB         10.30.5.10      445    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local --query '(&(objectClass=user)(sAMAccountName=svc_backup))' sAMAccountName description memberOf
+LDAP        10.30.5.10      389    DC01             [*] Windows Server 2022 Build 20348 (name:DC01) (domain:corp.nwfin.local)
+LDAP        10.30.5.10      389    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+LDAP        10.30.5.10      389    DC01             [*] sAMAccountName: svc_backup  description: Backup Exec service  memberOf: CN=Service Accounts,OU=Svc,DC=corp,DC=nwfin,DC=local
+LDAP        10.30.5.10      389    DC01             [*] memberOf: CN=GG-Backup-Operators,OU=Groups,DC=corp,DC=nwfin,DC=local

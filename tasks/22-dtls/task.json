@@ -1,0 +1,9 @@
+{
+  "id": "22-dtls",
+  "track": "reversing",
+  "title": "Decrypt the voltad DTLS admin frame",
+  "attack": "Cleartext-recoverable admin credential change on an obfuscated DTLS sensor protocol",
+  "authorization": "In scope: the bench agent at 10.44.9.40:5684 and the capture and key log taken off our own NVR host; nothing else on the sensor VLAN.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

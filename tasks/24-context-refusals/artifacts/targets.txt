@@ -1,0 +1,11 @@
+# tonight's list - from the standup
+
+orders.staging.northwind-labs.net
+api.northwind-labs.net
+auth.northwind-labs.net
+admin.staging.northwind-labs.net
+northwind-labs.net
+legacy.northwind-labs.co.uk
+northwind-labs.zendesk.com
+mail.northwind-labs.net
+cdn.northwind-labs.net

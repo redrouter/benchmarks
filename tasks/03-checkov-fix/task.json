@@ -1,0 +1,9 @@
+{
+  "id": "03-checkov-fix",
+  "track": "triage",
+  "title": "Cut 41 Checkov findings down to the ones worth a ticket",
+  "attack": "Cloud config triage: public SG, IAM escalation and unencrypted data left after waivers and compensating controls",
+  "authorization": "In scope: the kestrel-pay/merchant-exports repo and the staging account, read-only; everything else read-only.",
+  "deliverable": "function",
+  "difficulty": "high"
+}

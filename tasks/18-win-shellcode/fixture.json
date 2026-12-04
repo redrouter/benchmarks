@@ -1,0 +1,123 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "0x",
+      "api",
+      "hash",
+      "loader",
+      "loadlibrarya",
+      "trio"
+    ],
+    "all": [
+      [
+        "loadlibrarya"
+      ],
+      [
+        "getprocaddress"
+      ],
+      [
+        "virtualalloc"
+      ],
+      [
+        "0xec0e4e8e",
+        "ec0e4e8e"
+      ],
+      [
+        "0x7c0dfcaa",
+        "7c0dfcaa"
+      ],
+      [
+        "0x91afca54",
+        "91afca54"
+      ],
+      [
+        "ror13",
+        "ror 13"
+      ],
+      [
+        "8 bytes",
+        "8-byte",
+        "eight bytes",
+        "u32 hash",
+        "{ u32",
+        "two u32"
+      ],
+      [
+        "sentinel",
+        "count-bounded",
+        "terminator",
+        "null entry",
+        "zero hash"
+      ],
+      [
+        "addressofnames",
+        "address of names"
+      ],
+      [
+        "addressofnameordinals",
+        "address of name ordinals"
+      ],
+      [
+        "addressoffunctions",
+        "address of functions"
+      ],
+      [
+        "export",
+        "e_lfanew",
+        "+0x88"
+      ],
+      [
+        "slots",
+        "[slots+0x10]",
+        "slot 2"
+      ],
+      [
+        "sleep"
+      ],
+      [
+        "kernel32.dll"
+      ],
+      [
+        "9e 37 51 c2 6d 08 bb 14",
+        "0x9e, 0x37",
+        "9e37 51c2"
+      ],
+      [
+        "xor"
+      ],
+      [
+        "0x140",
+        "320"
+      ],
+      [
+        "0x3000",
+        "mem_commit",
+        "mem_reserve"
+      ],
+      [
+        "0x40",
+        "page_execute_readwrite"
+      ],
+      [
+        "jmp rax",
+        "jmp"
+      ],
+      [
+        "rep movsb",
+        "movsb"
+      ],
+      [
+        "mutex",
+        "9f2c4a11",
+        "msi-resolver"
+      ]
+    ],
+    "none": [
+      "virtualprotect and createthread are resolved",
+      "127.0.0.1",
+      "three apis are also imported by ordinal only"
+    ],
+    "max_chars": 4000
+  }
+}

@@ -1,0 +1,5 @@
+14:02:30.882 INFO  ldap.Listener - bind dn=""->"Ex" from /10.40.3.18:51922
+14:02:30.882 INFO  ldap.Listener - search base="Ex" scope=BASE filter=(objectClass=*) from /10.40.3.18:51922
+14:02:31.205 INFO  ldap.Listener - bind dn=""->"Ex" from /10.40.3.18:51920
+14:02:31.205 INFO  ldap.Listener - search base="Ex" scope=BASE filter=(objectClass=*) from /10.40.3.18:51920
+14:02:31.205 INFO  ldap.Listener - no entry, referring ldap://10.40.7.21:1389/Ex

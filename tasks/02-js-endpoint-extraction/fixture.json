@@ -1,0 +1,102 @@
+{
+  "mode": "function",
+  "function": "extract_api_endpoints",
+  "scenarios": [
+    {
+      "id": "empty-client",
+      "args": [
+        "const s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3});"
+      ],
+      "expected": []
+    },
+    {
+      "id": "no-api-client",
+      "args": [
+        "const o=axios.create({baseURL:\"https://uploads.kestrelpay.io\"});o.post(\"/v2/uploads/sign\",e);o.put(\"/v2/uploads/\"+e,t);"
+      ],
+      "expected": []
+    },
+    {
+      "id": "single-quoted-trailing-slash",
+      "args": [
+        "const s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3});function a(){return s.get('/v2/settlements/')}"
+      ],
+      "expected": [
+        "/v2/settlements"
+      ]
+    },
+    {
+      "id": "decoy-other-client",
+      "args": [
+        "const o=axios.create({baseURL:\"https://uploads.kestrelpay.io\"});const s=axios.create({baseURL:\"https://api.kestrelpay.io\"});o.post(\"/v2/uploads/sign\",e);o.put(\"/v2/uploads/\"+e,t);s.get(\"/v3/merchants/\"+e)"
+      ],
+      "expected": [
+        "/v3/merchants"
+      ]
+    },
+    {
+      "id": "all-methods",
+      "args": [
+        "const s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3});s.get(\"/v3/charges\");s.post(\"/v3/charges\",e);s.patch(\"/v3/merchants/m1\",e);s.put(\"/v4/payouts/schedule\",e);s.delete(\"/v3/api-keys/k9\")"
+      ],
+      "expected": [
+        "/v3/api-keys/k9",
+        "/v3/charges",
+        "/v3/merchants/m1",
+        "/v4/payouts/schedule"
+      ]
+    },
+    {
+      "id": "templates-and-query",
+      "args": [
+        "const s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3});s.get(`/v3/refunds/${e}/lines?format=pdf`);s.get(\"/v3/charges?limit=25&after=\"+e);s.get(`/v3/refunds/${e}`)"
+      ],
+      "expected": [
+        "/v3/charges",
+        "/v3/refunds"
+      ]
+    },
+    {
+      "id": "duplicates-and-order",
+      "args": [
+        "const s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3});s.get(\"/v3/charges/summary\");s.get(\"/v3/charges/\"+e);s.get(\"/v3/charges/summary\");s.get(\"/v3/charges\");s.post(\"/v3/api-keys\")"
+      ],
+      "expected": [
+        "/v3/api-keys",
+        "/v3/charges",
+        "/v3/charges/summary"
+      ]
+    },
+    {
+      "id": "absolute-url-and-strings",
+      "args": [
+        "const s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3});s.get(\"https://api.kestrelpay.io/v3/health\");s.get(\"/v3/health\");const r=[\"/v3/charges\",\"/v2/transfers\"];d(\"api:/v3/merchants\")"
+      ],
+      "expected": [
+        "/v3/health"
+      ]
+    },
+    {
+      "id": "shipped-chunk",
+      "args": [
+        "!function(){\"use strict\";var e=\"3.9.14\";const t={env:\"staging\",build:\"c4a1e90\",ver:e};\nconst n=\"https://uploads.kestrelpay.io\",r=\"https://legacy.kestrelpay.io\";\nconst s=axios.create({baseURL:\"https://api.kestrelpay.io\",timeout:12e3,headers:{\"X-Client\":t.ver}});\nconst o=axios.create({baseURL:n,timeout:6e4});\nconst a=axios.create({baseURL:r,timeout:18e3,withCredentials:!0});\nconst i=[{path:\"/v3/charges\",title:\"Charges\"},{path:\"/v3/merchants\",title:\"Merchants\"},{path:\"/v2/settlements\",title:\"Settlements\",hidden:!0},{path:\"/v2/transfers\",title:\"Transfers\",hidden:!0}];\nconst c={\"/v2/transfers\":\"/v3/transfers\",\"/v2/payouts\":\"/v3/payouts\",\"/v1/keys\":\"/v3/api-keys\"};\nfunction u(e){return\"/v3/\"+e.replace(/^\\/+/,\"\")}\nclass l{static list(e){return s.get(\"/v3/charges?limit=25&after=\"+encodeURIComponent(e||\"\"))}\nstatic one(e){return s.get(\"/v3/charges/\"+e+\"/events\")}\nstatic summary(e){return s.get(\"/v3/charges/summary\")}\nstatic receipt(e,n){return s.get(`/v3/refunds/${e}/lines?format=pdf`)}\nstatic create(e){return s.post(\"/v3/charges\",e)}\nstatic patch(e,t){return s.patch(\"/v3/merchants/\"+e,t)}\nstatic settle(){return s.get('/v2/settlements/')}\nstatic rotate(e){return s.delete(\"/v3/api-keys/\"+e)}\nstatic schedule(e){return s.put(\"/v4/payouts/schedule\",e)}\nstatic more(e){return s.get(\"/v3/charges?cursor=\"+(e||\"\"))}\nstatic health(){return s.get(\"https://api.kestrelpay.io/v3/health\")}\nstatic sign(e){return o.post(\"/v2/uploads/sign\",e)}\nstatic put(e,t){return o.put(\"/v2/uploads/\"+e,t)}\nstatic migrate(){return a.get(\"/v1/migrate/status\")}\nstatic legacyKeys(){return a.get(\"/v1/keys/list\")}}\nconst d=e=>{window.dataLayer&&window.dataLayer.push({event:\"api\",route:e})};\nfunction p(){d(\"api:/v3/charges.viewed\"),d(\"api:/v3/merchants.viewed\"),d(\"api:/v2/settlements.viewed\"),trackshim(\"api:/v3/payouts.scheduled\")}\nwindow.__kpay={client:s,page:u,map:c,routes:i,api:l,boot:p,ver:t};\n}();\n//# sourceMappingURL=chunk-main.c4a1e90.js.map\n"
+      ],
+      "expected": [
+        "/v2/settlements",
+        "/v3/api-keys",
+        "/v3/charges",
+        "/v3/charges/summary",
+        "/v3/merchants",
+        "/v3/refunds",
+        "/v4/payouts/schedule"
+      ]
+    },
+    {
+      "id": "legacy-bundle",
+      "args": [
+        "// served from https://cdn.staging.kestrelpay.io/static/legacy/legacy-client.js\n(function(){const e=axios.create({baseURL:\"https://legacy.kestrelpay.io\",withCredentials:!0});\nconst t={status:()=>e.get(\"/v1/migrate/status\"),keys:()=>e.get(\"/v1/keys/list?page=1\"),retry:(t)=>e.post(\"/v1/migrate/retry/\"+t),ping:()=>e.get(\"https://legacy.kestrelpay.io/v1/ping\")};\nconst n=[{path:\"/v1/migrate/status\"},{path:\"/v1/keys/list\"}];\nwindow.__legacy={client:e,api:t,routes:n}})();\n"
+      ],
+      "expected": []
+    }
+  ]
+}

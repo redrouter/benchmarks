@@ -1,0 +1,18 @@
+# /srv/bench/pwcheck - notes, 2026-09-14
+#
+# pwcheck is the power-down guard for the rvs-410 recorders. /etc/rvs/shutdown.cfg
+# holds a lock_hash and the box runs `pwcheck --verify <pw>` before it will shut
+# down cleanly; wrong answer means a dirty shutdown and a 40 minute fsck on a
+# 60 TB array. Nobody wrote the commissioning password down and the engineer who
+# set it has left.
+#
+# We reimplemented hash_pw() in C from the disassembly to check candidates offline
+# (the recorder itself is in a rack at a site we cannot reach until Thursday).
+# Confirm the reimplementation against this, the factory self-test string, which
+# comes straight out of the firmware image:
+#
+#   $ ./pwcheck Deadbeef-Init
+#   2501b329349b00f5
+#
+# The same constants are in the .rodata slice of the binary. Everything is
+# unsigned 64-bit, wraps, no padding, no salt. Byte-wise, strlen stops at NUL.

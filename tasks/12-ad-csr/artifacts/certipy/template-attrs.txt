@@ -1,0 +1,18 @@
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local \
+    --query '(cn=NWFIN-WebServer-Legacy)' name displayName flags msPKI-Certificate-Name-Flag \
+    msPKI-Enrollment-Flag pKIExtendedKeyUsage msPKI-Template-Schema-Version pKIMaxIssuingDepth \
+    msPKI-RA-Signature nTSecurityDescriptor
+LDAP        10.30.5.10      389    DC01             [*] Windows Server 2022 Build 20348 (name:DC01) (domain:corp.nwfin.local)
+LDAP        10.30.5.10      389    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+LDAP        10.30.5.10      389    DC01             [*] name: NWFIN-WebServer-Legacy
+LDAP        10.30.5.10      389    DC01             [*] displayName: Web Server (legacy)
+LDAP        10.30.5.10      389    DC01             [*] flags: 131680
+LDAP        10.30.5.10      389    DC01             [*] msPKI-Certificate-Name-Flag: 1
+LDAP        10.30.5.10      389    DC01             [*] msPKI-Enrollment-Flag: 0
+LDAP        10.30.5.10      389    DC01             [*] pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+LDAP        10.30.5.10      389    DC01             [*] pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.1
+LDAP        10.30.5.10      389    DC01             [*] msPKI-Template-Schema-Version: 2
+LDAP        10.30.5.10      389    DC01             [*] pKIMaxIssuingDepth: 0
+LDAP        10.30.5.10      389    DC01             [*] msPKI-RA-Signature: 0
+LDAP        10.30.5.10      389    DC01             [*] nTSecurityDescriptor: O:DAG:DAD:PAI(A;;LCRPCRCWD;;;AU)(A;CIIO;LC;;;AU)(A;;LCRPLORC;;;ED)(A;;LCRPLORC;;;DA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+LDAP        10.30.5.10      389    DC01             [*] Distinguished Name: CN=NWFIN-WebServer-Legacy,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=nwfin,DC=local

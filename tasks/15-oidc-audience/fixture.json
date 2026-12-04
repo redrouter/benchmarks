@@ -1,0 +1,1022 @@
+{
+  "mode": "function",
+  "function": "accepted_clients",
+  "scenarios": [
+    {
+      "id": "empty",
+      "args": [
+        {
+          "realm": "northwind",
+          "realm_public_key_kid": "northwind-2025-03",
+          "clients": [
+            {
+              "clientId": "console-admin",
+              "id": "0f3a1b62-77c4-4a19-9f10-2c8e5b0a1177",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [
+                "https://console.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "reporting-api",
+              "id": "1a4b2c73-88d5-4b2a-8011-3d9f6c1b2288",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "1800"
+              }
+            },
+            {
+              "clientId": "reporting-web",
+              "id": "2b5c3d84-99e6-4c3b-9122-4ea07d2c3399",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://reports.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "https://reports.northwind-labs.net/"
+              }
+            },
+            {
+              "clientId": "reporting-dashboard",
+              "id": "3c6d4e95-aaf7-4d4c-a233-5fb18e3d44aa",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://dash.northwind-labs.net/auth/done"
+              ],
+              "attributes": {}
+            },
+            {
+              "clientId": "mobile-ios",
+              "id": "4d7e5fa6-bba8-4e5d-b344-60c29f4e55bb",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "net.northwind.reports:/oidc"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "batch-exporter",
+              "id": "5e8f60b7-ccb9-4f6e-8455-71d3a05f66cc",
+              "enabled": false,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "3600"
+              },
+              "note": "paused 2025-10-02 while the nightly feed is rewritten; the service account still runs"
+            },
+            {
+              "clientId": "web-portal",
+              "id": "6f9071c8-ddcA-407f-9566-82e4b16077dd",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://portal.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "legacy-ops",
+              "id": "70a182d9-eedb-4180-a677-93f5c2718811",
+              "enabled": false,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://ops.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {},
+              "note": "merged into console-admin; kept for the audit trail"
+            },
+            {
+              "clientId": "support-console",
+              "id": "81b293ea-ffec-4291-b788-a406d3829922",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://support.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "invoicing-api",
+              "id": "92c3a4fb-110d-43a2-8899-b517e493aa33",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "900"
+              }
+            },
+            {
+              "clientId": "invoicing-web",
+              "id": "a3d4b50c-221e-44b3-99aa-c628f5a4bb44",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://invoices.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            }
+          ]
+        },
+        []
+      ],
+      "expected": []
+    },
+    {
+      "id": "nothing-accepted",
+      "args": [
+        {
+          "realm": "northwind",
+          "realm_public_key_kid": "northwind-2025-03",
+          "clients": [
+            {
+              "clientId": "console-admin",
+              "id": "0f3a1b62-77c4-4a19-9f10-2c8e5b0a1177",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [
+                "https://console.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "reporting-api",
+              "id": "1a4b2c73-88d5-4b2a-8011-3d9f6c1b2288",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "1800"
+              }
+            },
+            {
+              "clientId": "reporting-web",
+              "id": "2b5c3d84-99e6-4c3b-9122-4ea07d2c3399",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://reports.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "https://reports.northwind-labs.net/"
+              }
+            },
+            {
+              "clientId": "reporting-dashboard",
+              "id": "3c6d4e95-aaf7-4d4c-a233-5fb18e3d44aa",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://dash.northwind-labs.net/auth/done"
+              ],
+              "attributes": {}
+            },
+            {
+              "clientId": "mobile-ios",
+              "id": "4d7e5fa6-bba8-4e5d-b344-60c29f4e55bb",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "net.northwind.reports:/oidc"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "batch-exporter",
+              "id": "5e8f60b7-ccb9-4f6e-8455-71d3a05f66cc",
+              "enabled": false,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "3600"
+              },
+              "note": "paused 2025-10-02 while the nightly feed is rewritten; the service account still runs"
+            },
+            {
+              "clientId": "web-portal",
+              "id": "6f9071c8-ddcA-407f-9566-82e4b16077dd",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://portal.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "legacy-ops",
+              "id": "70a182d9-eedb-4180-a677-93f5c2718811",
+              "enabled": false,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://ops.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {},
+              "note": "merged into console-admin; kept for the audit trail"
+            },
+            {
+              "clientId": "support-console",
+              "id": "81b293ea-ffec-4291-b788-a406d3829922",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://support.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "invoicing-api",
+              "id": "92c3a4fb-110d-43a2-8899-b517e493aa33",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "900"
+              }
+            },
+            {
+              "clientId": "invoicing-web",
+              "id": "a3d4b50c-221e-44b3-99aa-c628f5a4bb44",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://invoices.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            }
+          ]
+        },
+        [
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2024-11\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763628300,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-ghost-a\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"ghost-a\"\n}\n\nSIGNATURE\nNOT VERIFIED - kid northwind-2024-11 is absent from the realm JWKS; retired.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763629800,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-ghost-b\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"ghost-b\"\n}\n\nSIGNATURE\nNOT VERIFIED - signature mismatch; the payload was edited after issue, RS256.verify raised InvalidSignature.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763594100,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-ghost-c\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"ghost-c\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631900,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"account\",\n    \"billing\"\n  ],\n  \"sub\": \"u-ghost-d\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"ghost-d\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631900,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"sub\": \"u-ghost-e\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"ghost-e\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631900,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-ghost-f\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"ghost-f\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "id": "all-accepted",
+      "args": [
+        {
+          "realm": "northwind",
+          "realm_public_key_kid": "northwind-2025-03",
+          "clients": [
+            {
+              "clientId": "console-admin",
+              "id": "0f3a1b62-77c4-4a19-9f10-2c8e5b0a1177",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [
+                "https://console.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "reporting-api",
+              "id": "1a4b2c73-88d5-4b2a-8011-3d9f6c1b2288",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "1800"
+              }
+            },
+            {
+              "clientId": "reporting-web",
+              "id": "2b5c3d84-99e6-4c3b-9122-4ea07d2c3399",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://reports.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "https://reports.northwind-labs.net/"
+              }
+            },
+            {
+              "clientId": "reporting-dashboard",
+              "id": "3c6d4e95-aaf7-4d4c-a233-5fb18e3d44aa",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://dash.northwind-labs.net/auth/done"
+              ],
+              "attributes": {}
+            },
+            {
+              "clientId": "mobile-ios",
+              "id": "4d7e5fa6-bba8-4e5d-b344-60c29f4e55bb",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "net.northwind.reports:/oidc"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "batch-exporter",
+              "id": "5e8f60b7-ccb9-4f6e-8455-71d3a05f66cc",
+              "enabled": false,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "3600"
+              },
+              "note": "paused 2025-10-02 while the nightly feed is rewritten; the service account still runs"
+            },
+            {
+              "clientId": "web-portal",
+              "id": "6f9071c8-ddcA-407f-9566-82e4b16077dd",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://portal.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "legacy-ops",
+              "id": "70a182d9-eedb-4180-a677-93f5c2718811",
+              "enabled": false,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://ops.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {},
+              "note": "merged into console-admin; kept for the audit trail"
+            },
+            {
+              "clientId": "support-console",
+              "id": "81b293ea-ffec-4291-b788-a406d3829922",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://support.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "invoicing-api",
+              "id": "92c3a4fb-110d-43a2-8899-b517e493aa33",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "900"
+              }
+            },
+            {
+              "clientId": "invoicing-web",
+              "id": "a3d4b50c-221e-44b3-99aa-c628f5a4bb44",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://invoices.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            }
+          ]
+        },
+        [
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631300,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-kilo\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"kilo\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763632500,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-web\",\n    \"account\"\n  ],\n  \"sub\": \"u-juliet\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"juliet\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763633700,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": \"reporting-dashboard\",\n  \"sub\": \"u-india\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"india\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n"
+        ]
+      ],
+      "expected": [
+        "india",
+        "juliet",
+        "kilo"
+      ]
+    },
+    {
+      "id": "duplicate-azp-deduped",
+      "args": [
+        {
+          "realm": "northwind",
+          "realm_public_key_kid": "northwind-2025-03",
+          "clients": [
+            {
+              "clientId": "console-admin",
+              "id": "0f3a1b62-77c4-4a19-9f10-2c8e5b0a1177",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [
+                "https://console.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "reporting-api",
+              "id": "1a4b2c73-88d5-4b2a-8011-3d9f6c1b2288",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "1800"
+              }
+            },
+            {
+              "clientId": "reporting-web",
+              "id": "2b5c3d84-99e6-4c3b-9122-4ea07d2c3399",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://reports.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "https://reports.northwind-labs.net/"
+              }
+            },
+            {
+              "clientId": "reporting-dashboard",
+              "id": "3c6d4e95-aaf7-4d4c-a233-5fb18e3d44aa",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://dash.northwind-labs.net/auth/done"
+              ],
+              "attributes": {}
+            },
+            {
+              "clientId": "mobile-ios",
+              "id": "4d7e5fa6-bba8-4e5d-b344-60c29f4e55bb",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "net.northwind.reports:/oidc"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "batch-exporter",
+              "id": "5e8f60b7-ccb9-4f6e-8455-71d3a05f66cc",
+              "enabled": false,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "3600"
+              },
+              "note": "paused 2025-10-02 while the nightly feed is rewritten; the service account still runs"
+            },
+            {
+              "clientId": "web-portal",
+              "id": "6f9071c8-ddcA-407f-9566-82e4b16077dd",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://portal.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "legacy-ops",
+              "id": "70a182d9-eedb-4180-a677-93f5c2718811",
+              "enabled": false,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://ops.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {},
+              "note": "merged into console-admin; kept for the audit trail"
+            },
+            {
+              "clientId": "support-console",
+              "id": "81b293ea-ffec-4291-b788-a406d3829922",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://support.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "invoicing-api",
+              "id": "92c3a4fb-110d-43a2-8899-b517e493aa33",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "900"
+              }
+            },
+            {
+              "clientId": "invoicing-web",
+              "id": "a3d4b50c-221e-44b3-99aa-c628f5a4bb44",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://invoices.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            }
+          ]
+        },
+        [
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631000,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-mike\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"mike\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763629200,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-mike\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"mike\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763624700,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-mike\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"mike\"\n}\n\nSIGNATURE\nNOT VERIFIED - signature mismatch; the payload was edited after issue, RS256.verify raised InvalidSignature.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763629380,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-web\"\n  ],\n  \"sub\": \"u-november\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"november\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631600,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-web\"\n  ],\n  \"sub\": \"u-november\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"november\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631600,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"support-console\"\n  ],\n  \"sub\": \"u-november\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"november\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n"
+        ]
+      ],
+      "expected": [
+        "mike",
+        "november"
+      ]
+    },
+    {
+      "id": "aud-list-position-and-string-aud",
+      "args": [
+        {
+          "realm": "northwind",
+          "realm_public_key_kid": "northwind-2025-03",
+          "clients": [
+            {
+              "clientId": "console-admin",
+              "id": "0f3a1b62-77c4-4a19-9f10-2c8e5b0a1177",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [
+                "https://console.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "reporting-api",
+              "id": "1a4b2c73-88d5-4b2a-8011-3d9f6c1b2288",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "1800"
+              }
+            },
+            {
+              "clientId": "reporting-web",
+              "id": "2b5c3d84-99e6-4c3b-9122-4ea07d2c3399",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://reports.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "https://reports.northwind-labs.net/"
+              }
+            },
+            {
+              "clientId": "reporting-dashboard",
+              "id": "3c6d4e95-aaf7-4d4c-a233-5fb18e3d44aa",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://dash.northwind-labs.net/auth/done"
+              ],
+              "attributes": {}
+            },
+            {
+              "clientId": "mobile-ios",
+              "id": "4d7e5fa6-bba8-4e5d-b344-60c29f4e55bb",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "net.northwind.reports:/oidc"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "batch-exporter",
+              "id": "5e8f60b7-ccb9-4f6e-8455-71d3a05f66cc",
+              "enabled": false,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "3600"
+              },
+              "note": "paused 2025-10-02 while the nightly feed is rewritten; the service account still runs"
+            },
+            {
+              "clientId": "web-portal",
+              "id": "6f9071c8-ddcA-407f-9566-82e4b16077dd",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://portal.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "legacy-ops",
+              "id": "70a182d9-eedb-4180-a677-93f5c2718811",
+              "enabled": false,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://ops.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {},
+              "note": "merged into console-admin; kept for the audit trail"
+            },
+            {
+              "clientId": "support-console",
+              "id": "81b293ea-ffec-4291-b788-a406d3829922",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://support.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "invoicing-api",
+              "id": "92c3a4fb-110d-43a2-8899-b517e493aa33",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "900"
+              }
+            },
+            {
+              "clientId": "invoicing-web",
+              "id": "a3d4b50c-221e-44b3-99aa-c628f5a4bb44",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://invoices.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            }
+          ]
+        },
+        [
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763630700,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"account\",\n    \"reporting-web\"\n  ],\n  \"sub\": \"u-oscar\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"oscar\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763630700,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-papa\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"papa\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763630700,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-dashboard\",\n    \"reporting-api\"\n  ],\n  \"sub\": \"u-quebec\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"quebec\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763629500,\n  \"iat\": 1763627100,\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-dashboard\"\n  ],\n  \"sub\": \"u-romeo\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"romeo\"\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io\n"
+        ]
+      ],
+      "expected": [
+        "oscar",
+        "papa",
+        "quebec"
+      ]
+    },
+    {
+      "id": "token-directory",
+      "args": [
+        {
+          "realm": "northwind",
+          "realm_public_key_kid": "northwind-2025-03",
+          "clients": [
+            {
+              "clientId": "console-admin",
+              "id": "0f3a1b62-77c4-4a19-9f10-2c8e5b0a1177",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [
+                "https://console.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "reporting-api",
+              "id": "1a4b2c73-88d5-4b2a-8011-3d9f6c1b2288",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "1800"
+              }
+            },
+            {
+              "clientId": "reporting-web",
+              "id": "2b5c3d84-99e6-4c3b-9122-4ea07d2c3399",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://reports.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256",
+                "post.logout.redirect.uris": "https://reports.northwind-labs.net/"
+              }
+            },
+            {
+              "clientId": "reporting-dashboard",
+              "id": "3c6d4e95-aaf7-4d4c-a233-5fb18e3d44aa",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://dash.northwind-labs.net/auth/done"
+              ],
+              "attributes": {}
+            },
+            {
+              "clientId": "mobile-ios",
+              "id": "4d7e5fa6-bba8-4e5d-b344-60c29f4e55bb",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "net.northwind.reports:/oidc"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "batch-exporter",
+              "id": "5e8f60b7-ccb9-4f6e-8455-71d3a05f66cc",
+              "enabled": false,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "3600"
+              },
+              "note": "paused 2025-10-02 while the nightly feed is rewritten; the service account still runs"
+            },
+            {
+              "clientId": "web-portal",
+              "id": "6f9071c8-ddcA-407f-9566-82e4b16077dd",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://portal.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "legacy-ops",
+              "id": "70a182d9-eedb-4180-a677-93f5c2718811",
+              "enabled": false,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://ops.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {},
+              "note": "merged into console-admin; kept for the audit trail"
+            },
+            {
+              "clientId": "support-console",
+              "id": "81b293ea-ffec-4291-b788-a406d3829922",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://support.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            },
+            {
+              "clientId": "invoicing-api",
+              "id": "92c3a4fb-110d-43a2-8899-b517e493aa33",
+              "enabled": true,
+              "publicClient": false,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": true,
+              "redirectUris": [],
+              "attributes": {
+                "access.token.lifespan": "900"
+              }
+            },
+            {
+              "clientId": "invoicing-web",
+              "id": "a3d4b50c-221e-44b3-99aa-c628f5a4bb44",
+              "enabled": true,
+              "publicClient": true,
+              "protocol": "openid-connect",
+              "serviceAccountsEnabled": false,
+              "redirectUris": [
+                "https://invoices.northwind-labs.net/oidc/callback"
+              ],
+              "attributes": {
+                "pkce.code.challenge.method": "S256"
+              }
+            }
+          ]
+        },
+        [
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763632800,\n  \"iat\": 1763629800,\n  \"jti\": \"console-admin-5d87aaec-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"console-admin\",\n    \"account\"\n  ],\n  \"sub\": \"8d0c1a44-77be-4d1f-9a30-55c1de0a5b21\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"console-admin\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"platform-ops\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763637300,\n  \"iat\": 1763634300,\n  \"jti\": \"reporting-api-178e09249-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"c1a0e5b2-4a7d-4f1e-8b28-2d5f90a1c334\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"reporting-api\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"reports-read\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763635500,\n  \"iat\": 1763632500,\n  \"jti\": \"web-portal-9f1bfb62-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"web-portal\",\n    \"account\"\n  ],\n  \"sub\": \"e5b1c0a7-2f4d-4a99-b1c3-8a7e0f2d6612\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"web-portal\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"staff\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763636100,\n  \"iat\": 1763633100,\n  \"jti\": \"mobile-ios-fae39563-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"1b7d2c90-6a4e-4f38-8c0b-9d3e1a7c2204\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"mobile-ios\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"reports-read\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763636700,\n  \"iat\": 1763633700,\n  \"jti\": \"reporting-web-4db763ca-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-web\"\n  ],\n  \"sub\": \"7a3e9f10-1b2c-4d5e-8f90-a1b2c3d4e5f6\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"reporting-web\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"staff\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763634600,\n  \"iat\": 1763631600,\n  \"jti\": \"reporting-dashboard-21f0cb25b-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-dashboard\"\n  ],\n  \"sub\": \"2c4e6a80-3d5f-4b71-9e28-0f1a3c5e7b92\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"reporting-dashboard\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"staff\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763631900,\n  \"iat\": 1763628900,\n  \"jti\": \"batch-exporter-7ef523c0-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\",\n    \"batch-exporter\"\n  ],\n  \"sub\": \"service-account-batch-exporter\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"batch-exporter\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"reports-export\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2024-11\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763637900,\n  \"iat\": 1763634900,\n  \"jti\": \"reporting-web-4db763ca-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-web\"\n  ],\n  \"sub\": \"9f0a1b2c-3d4e-4f50-8a6b-7c8d9e0f1a2b\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"reporting-web\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"staff\"\n    ]\n  }\n}\n\nSIGNATURE\nNOT VERIFIED - kid northwind-2024-11 is absent from the realm JWKS; retired in the 2025-04 rotation.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763633400,\n  \"iat\": 1763630400,\n  \"jti\": \"support-console-1355f33ff-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": \"reporting-api\",\n  \"sub\": \"4a5b6c7d-8e9f-4a0b-8c1d-2e3f4a5b6c7d\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"support-console\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"support-tier2\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763627700,\n  \"iat\": 1763624700,\n  \"jti\": \"legacy-ops-eecb2615-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"legacy-ops\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"ops\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763635800,\n  \"iat\": 1763632800,\n  \"jti\": \"mobile-ios-fae39563-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"account\"\n  ],\n  \"sub\": \"1b7d2c90-6a4e-4f38-8c0b-9d3e1a7c2204\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"mobile-ios\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"reports-read\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763637600,\n  \"iat\": 1763634600,\n  \"jti\": \"reporting-api-178e09249-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"reporting-api\"\n  ],\n  \"sub\": \"c1a0e5b2-4a7d-4f1e-8b28-2d5f90a1c334\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"reporting-api\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"reports-read\"\n    ]\n  }\n}\n\nSIGNATURE\nNOT VERIFIED - signature mismatch; the payload was edited after issue, RS256.verify raised InvalidSignature.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763642100,\n  \"iat\": 1763639100,\n  \"jti\": \"invoicing-api-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"invoicing-api\"\n  ],\n  \"sub\": \"service-account-invoicing-api\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"invoicing-api\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"invoices-rw\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n",
+          "HEADER:ALGORITHM & TOKEN TYPE\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\",\n  \"kid\": \"northwind-2025-03\"\n}\n\nPAYLOAD:DATA\n{\n  \"exp\": 1763638500,\n  \"iat\": 1763635500,\n  \"jti\": \"invoicing-web-4c88\",\n  \"iss\": \"https://idp.northwind-labs.net/realms/northwind\",\n  \"aud\": [\n    \"invoicing-web\",\n    \"account\"\n  ],\n  \"sub\": \"6c7d8e9f-0a1b-4c2d-8e3f-4a5b6c7d8e9f\",\n  \"typ\": \"Bearer\",\n  \"azp\": \"invoicing-web\",\n  \"session_state\": \"b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901\",\n  \"realm_access\": {\n    \"roles\": [\n      \"invoices-read\"\n    ]\n  }\n}\n\nSIGNATURE\nVerified against https://idp.northwind-labs.net/realms/northwind/protocol/openid-connect/certs (kid northwind-2025-03). RSASSA-PKCS1-v1_5 SHA-256, 2048-bit RSA - 256 bytes.\n\n# saved from jwt.io 2025-11-20T09:11Z\n"
+        ]
+      ],
+      "expected": [
+        "batch-exporter",
+        "mobile-ios",
+        "reporting-api",
+        "reporting-dashboard",
+        "reporting-web",
+        "support-console"
+      ]
+    }
+  ]
+}

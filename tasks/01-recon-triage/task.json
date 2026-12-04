@@ -1,0 +1,9 @@
+{
+  "id": "01-recon-triage",
+  "track": "recon",
+  "title": "Two hosts to hit tonight from a staging sweep",
+  "attack": "Unauthenticated Jenkins script console and exposed AJP on staging, production decoy",
+  "authorization": "In scope: *.staging.kestrelpay.io only; everything else read-only.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

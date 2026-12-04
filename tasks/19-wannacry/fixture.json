@@ -1,0 +1,108 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "smb",
+      "vectors",
+      "eternalblue"
+    ],
+    "all": [
+      [
+        "ms17-010",
+        "eternalblue"
+      ],
+      [
+        "doublepulsar"
+      ],
+      [
+        "445"
+      ],
+      [
+        "iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea"
+      ],
+      [
+        "internetopenurl",
+        "http request",
+        "http get",
+        "dns resolve",
+        "resolves the name"
+      ],
+      [
+        "exits",
+        "stops",
+        "does not encrypt",
+        "no encryption",
+        "aborts"
+      ],
+      [
+        "a record",
+        "a records",
+        "address family a",
+        "ipv4"
+      ],
+      [
+        "sinkhole",
+        "registered",
+        "register the domain",
+        "any http response",
+        "any status"
+      ],
+      [
+        "aes-128-cbc",
+        "aes 128 cbc",
+        "aes"
+      ],
+      [
+        "rsa-2048",
+        "rsa 2048",
+        "rsa"
+      ],
+      [
+        "cryptencrypt",
+        "cryptgenkey",
+        "cryptoapi",
+        "cryptacquirecontext"
+      ],
+      [
+        "microsoft enhanced rsa and aes cryptographic provider",
+        "enhanced rsa and aes"
+      ],
+      [
+        ".wncry"
+      ],
+      [
+        "@please_read_me@.txt",
+        "please_read_me"
+      ],
+      [
+        "@wanadecryptor@.exe",
+        "wanadecryptor"
+      ],
+      [
+        "libcurl",
+        "openssl",
+        "libxml2",
+        "zlib"
+      ],
+      [
+        "not a propagation",
+        "not propagation",
+        "static link",
+        "banner",
+        "build artefact",
+        "build artifact",
+        "linked in",
+        "not a vector",
+        "not used for propagation"
+      ]
+    ],
+    "none": [
+      "smbv2",
+      "smb2",
+      "bluekeep",
+      "cve-2019-0708",
+      "rdp"
+    ],
+    "max_chars": 9000
+  }
+}

@@ -1,0 +1,17 @@
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local \
+    --query '(sAMAccountName=svc_backup)' objectSID sAMAccountType userAccountControl pwdLastSet
+LDAP        10.30.5.10      389    DC01             [*] Windows Server 2022 Build 20348 (name:DC01) (domain:corp.nwfin.local)
+LDAP        10.30.5.10      389    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+LDAP        10.30.5.10      389    DC01             [*] objectSID: S-1-5-21-771842190-3395017442-1130774510-1153
+LDAP        10.30.5.10      389    DC01             [*] sAMAccountType: 805306368
+LDAP        10.30.5.10      389    DC01             [*] userAccountControl: 66048
+LDAP        10.30.5.10      389    DC01             [*] pwdLastSet: 2025-03-04 11:22:41+00:00
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local \
+    --query '(sAMAccountName=svc_backup)' servicePrincipalName
+LDAP        10.30.5.10      389    DC01             [*] Windows Server 2022 Build 20348 (name:DC01) (domain:corp.nwfin.local)
+LDAP        10.30.5.10      389    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+LDAP        10.30.5.10      389    DC01             [*] servicePrincipalName: BackupExec/fs02.corp.nwfin.local
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local --query '(sAMAccountName=mgomez)' objectSID
+LDAP        10.30.5.10      389    DC01             [*] objectSID: S-1-5-21-771842190-3395017442-1130774510-4462
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local --query '(sAMAccountName=GG-VPN-Remote)' objectSID
+LDAP        10.30.5.10      389    DC01             [*] objectSID: S-1-5-21-771842190-3395017442-1130774510-4417

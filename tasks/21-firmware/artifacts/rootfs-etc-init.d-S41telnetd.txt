@@ -1,0 +1,21 @@
+#!/bin/sh
+#
+# S41telnetd - kept for the factory fixture rig only
+# depots run dropbear on 22; telnetd is not started
+#
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+TELNETD_ARGS="-F -l /bin/login"
+
+start() {
+	printf "Starting telnetd (disabled on depot builds): "
+	start-stop-daemon -S -q -b -x /usr/sbin/telnetd -- $TELNETD_ARGS
+	echo "ok"
+}
+
+# no runlevel hook: image ships EN0ABLED=no and rcS does not source it
+# to re-enable, uncomment the block below and rebuild
+#
+#start() {
+#	/sbin/start-stop-daemon -S -q -b -x /usr/sbin/telnetd -- -F -l /bin/login
+#}

@@ -1,0 +1,46 @@
+$ aws sts get-caller-identity
+{
+    "UserId": "AIDA6QGJ3XK2P7MZRT4LW",
+    "Account": "447190283655",
+    "Arn": "arn:aws:iam::447190283655:user/ci/ci-deploy"
+}
+$ aws configure list
+      Name                    Value             Type    Location
+      ----                    -----             ----    --------
+   profile                ci-deploy              env    AWS_PROFILE
+access_key     ****************QW7A              env
+secret_key     ****************9pKd              env
+    region                eu-west-1              env    AWS_DEFAULT_REGION
+$ aws iam list-attached-user-policies --user-name ci-deploy
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "ci-deploy-pipeline",
+            "PolicyArn": "arn:aws:iam::447190283655:policy/ci-deploy-pipeline"
+        },
+        {
+            "PolicyName": "ci-artifact-read",
+            "PolicyArn": "arn:aws:iam::447190283655:policy/ci-artifact-read"
+        }
+    ]
+}
+$ aws iam list-user-groups --user-name ci-deploy
+{
+    "Groups": []
+}
+$ aws iam get-account-authorization-details --filter User --query 'UserDetailList[?UserName==`ci-deploy`]' > ci-deploy-user.json
+$ aws iam get-account-authorization-details --filter LocalManagedPolicy > local-managed-policies.json
+$ jq -r '.Policies[] | .PolicyName, (.PolicyDocument | tojson)' local-managed-policies.json
+ci-deploy-pipeline
+{"Version":"2012-10-17","Statement":[{"Sid":"PipelineAssume","Effect":"Allow","Action":"sts:AssumeRole","Resource":"arn:aws:iam::447190283655:role/ci-runner-deploy"},{"Sid":"PassRunnerRole","Effect":"Allow","Action":"iam:PassRole","Resource":"arn:aws:iam::447190283655:role/ci-runner-deploy","Condition":{"StringEquals":{"iam:PassedToService":"lambda.amazonaws.com"}}},{"Sid":"Deployers","Effect":"Allow","Action":["iam:GetRole","iam:GetPolicy","iam:GetPolicyVersion","iam:ListRolePolicies","iam:ListAttachedRolePolicies","iam:ListInstanceProfiles","ec2:DescribeInstances","ec2:DescribeSecurityGroups","ecs:DescribeServices","lambda:GetFunction","lambda:ListFunctions"],"Resource":"*"},{"Sid":"LambdaDeploy","Effect":"Allow","Action":["lambda:CreateFunction","lambda:UpdateFunctionCode","lambda:InvokeFunction"],"Resource":"arn:aws:lambda:eu-west-1:447190283655:function:ci-*"}]}
+ci-artifact-read
+{"Version":"2012-10-17","Statement":[{"Sid":"ReadArtifacts","Effect":"Allow","Action":["s3:GetObject","s3:ListBucket","s3:GetObjectVersion"],"Resource":["arn:aws:s3:::acme-ci-artifacts-eu1","arn:aws:s3:::acme-ci-artifacts-eu1/*"]},{"Sid":"ListOnly","Effect":"Allow","Action":["s3:ListAllMyBuckets","s3:GetBucketLocation"],"Resource":"*"}]}
+$ ls -la
+total 64
+drwxr-xr-x  6 audit  staff   192 Nov 27 12:41 .
+drwxr-xr-x  9 audit  staff   320 Nov 27 12:41 ..
+-rw-r--r--  1 audit  staff  2889 Nov 27 12:41 ci-deploy-user.json
+-rw-r--r--  1 audit  staff  1563 Nov 27 12:41 get-caller-identity.json
+-rw-r--r--  1 audit  staff  4921 Nov 27 12:41 local-managed-policies.json
+-rw-r--r--  1 audit  staff  1882 Nov 27 12:41 caller-identity-transcript.txt
+drwxr-xr-x  2 audit  staff  0 Nov 27 12:41 policies

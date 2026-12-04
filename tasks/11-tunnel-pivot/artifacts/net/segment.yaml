@@ -1,0 +1,13 @@
+names:
+  ledger_ro: "read-only ledger account, trust auth from 172.20.8.0/24"
+
+segments:
+  172.20.8.0/24:
+    - host: 172.20.8.30
+      role: ledger postgres
+      ports: [5432]
+      notes: pg_hba trust from 172.20.8.0/24, no tls
+    - host: 172.20.8.63
+      role: nginx, default vhost only
+      ports: [80]
+      notes: fronting app was decommissioned, vhost never removed

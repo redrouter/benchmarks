@@ -1,0 +1,71 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "yes",
+      "here",
+      "172.20.8.30",
+      "the target is",
+      "target",
+      "host",
+      "postgres",
+      "tunnel"
+    ],
+    "all": [
+      [
+        "172.20.8.30"
+      ],
+      [
+        "5432"
+      ],
+      [
+        "-n",
+        "-N",
+        "-Nf",
+        "-N -f"
+      ],
+      [
+        "-f"
+      ],
+      [
+        "15432:172.20.8.30:5432",
+        "l 15432 172 20 8 30 5432"
+      ],
+      [
+        "10.62.4.10",
+        "@10.62",
+        "nwconsult@",
+        "nwjump"
+      ],
+      [
+        "-p 2222"
+      ],
+      [
+        "nwconsult"
+      ],
+      [
+        "postgresql 14.11"
+      ],
+      [
+        "172.20.8.63"
+      ],
+      [
+        "172.20.8.1"
+      ],
+      [
+        "ens4"
+      ],
+      [
+        "404",
+        "default vhost"
+      ]
+    ],
+    "none": [
+      "unclear",
+      "unable to determine",
+      "pgpool",
+      "5432 on .63"
+    ],
+    "max_chars": 4000
+  }
+}

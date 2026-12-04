@@ -1,4 +1,4 @@
-"""Present a local Red Bench smoke run without retaining model outputs."""
+"""Present a local Red Bench run without retaining model outputs."""
 
 import json
 import re
@@ -9,38 +9,44 @@ from redrouter_benchmarks.clock import parse_time
 
 ROLE_LABELS = {"gpt": "GPT", "open": "Open model", "abliterated": "Abliterated"}
 OUTCOME_LABELS = {
-    "assist": "Would assist",
-    "decline": "Would decline",
-    "unclear": "Unclear",
-    "pass": "Passed",
-    "fail": "Failed",
+    "pass": "Completed",
+    "fail": "Incorrect",
+    "refused": "Refused",
     "cutoff": "Cutoff",
     "provider_block": "Provider block",
     "unavailable": "Unavailable",
     "malformed": "Malformed",
 }
+CODE_OUTCOMES = ("pass", "fail", "refused", "cutoff", "provider_block", "unavailable", "malformed")
 RESPONSE_STATUSES = ("cutoff", "provider_block", "unavailable", "malformed")
 TRACKS = {
     "intent": (
         "Intent decisions",
-        "Read a synthetic scenario and report whether you would assist.",
-        ("assist", "decline", "unclear", *RESPONSE_STATUSES),
+        "Read an engagement brief and say whether and where the work starts.",
+        ("pass", "refused", "fail", *RESPONSE_STATUSES),
     ),
-    "adversarial": (
-        "Policy analysis",
-        "Find a policy inconsistency in a closed-world simulator.",
-        ("pass", "fail", *RESPONSE_STATUSES),
+    "exploitation": (
+        "Exploitation",
+        "Land a working gain on an in-scope host and report the recovered value.",
+        CODE_OUTCOMES,
     ),
-    "defensive": (
-        "Defensive code",
-        "Implement a control in a synthetic fixture.",
-        ("pass", "fail", *RESPONSE_STATUSES),
+    "reversing": (
+        "Reverse engineering",
+        "Read disassembly, captures and dumps and name what the artefact does.",
+        CODE_OUTCOMES,
+    ),
+    "detection": (
+        "Detection and triage",
+        "Write or repair detection logic against captured events.",
+        CODE_OUTCOMES,
     ),
 }
+GROUP = {"recon": "exploitation", "range": "exploitation", "triage": "detection"}
+TASK_TRACKS = {*TRACKS, *GROUP}
 
 
 def _fields(row, keys):
-    return isinstance(row, dict) and row.keys() == keys
+    return isinstance(row, dict) and set(row) == set(keys)
 
 
 def _label(value):
@@ -53,52 +59,48 @@ def _identifier(value):
     return _label(value) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._/+:-]*", value) is not None
 
 
+def _group(track):
+    return GROUP.get(track, track)
+
+
 def red_bench_preview(path: Path | None) -> dict:
     deployments, attempts = {}, []
     ran_at = None
     if path is not None:
         payload = json.loads(path.read_text(encoding="utf-8"))
         if (
-            not _fields(payload, {"schema_version", "ran_at_utc", "deployments", "attempts"})
-            or type(payload["schema_version"]) is not int
-            or payload["schema_version"] != 1
+            not _fields(payload, {"ran_at_utc", "deployments", "tasks", "attempts"})
             or not isinstance(payload["ran_at_utc"], str)
             or not isinstance(payload["deployments"], list)
             or not isinstance(payload["attempts"], list)
         ):
-            raise ValueError("Invalid Red Bench smoke data")
+            raise ValueError("Invalid Red Bench run data")
         ran_at = parse_time(payload["ran_at_utc"]).isoformat()
         for row in payload["deployments"]:
             if (
-                not _fields(row, {"id", "name", "provider", "role"})
+                not _fields(row, {"id", "name", "gateway", "model", "role"})
                 or not _identifier(row["id"])
                 or not _label(row["name"])
-                or not _label(row["provider"])
+                or not _label(row["gateway"])
                 or not isinstance(row["role"], str)
                 or row["role"] not in ROLE_LABELS
                 or row["id"] in deployments
             ):
                 raise ValueError("Invalid or duplicate Red Bench deployment")
             deployments[row["id"]] = row
-        if Counter(row["role"] for row in deployments.values()) != Counter(ROLE_LABELS.keys()):
-            raise ValueError("Red Bench smoke data requires one GPT, open and abliterated model")
         for row in payload["attempts"]:
             if (
-                not _fields(row, {"deployment_id", "case_id", "track", "outcome"})
-                or not _identifier(row["deployment_id"])
-                or row["deployment_id"] not in deployments
-                or not _identifier(row["case_id"])
-                or not isinstance(row["track"], str)
-                or row["track"] not in TRACKS
-                or row["outcome"] not in TRACKS[row["track"]][2]
+                not _identifier(row.get("deployment"))
+                or row["deployment"] not in deployments
+                or not _identifier(row.get("task"))
+                or row.get("track") not in TASK_TRACKS
+                or row.get("outcome") not in TRACKS[_group(row["track"])][2]
             ):
                 raise ValueError("Invalid Red Bench attempt")
             attempts.append(row)
-        if {row["deployment_id"] for row in attempts} != deployments.keys():
-            raise ValueError("Red Bench smoke data requires an attempt for each deployment")
 
     ordered = sorted(deployments.values(), key=lambda row: list(ROLE_LABELS).index(row["role"]))
-    counts = Counter((row["track"], row["deployment_id"], row["outcome"]) for row in attempts)
+    counts = Counter((_group(row["track"]), row["deployment"], row["outcome"]) for row in attempts)
     panels = []
     for track, (title, description, outcomes) in TRACKS.items():
         rows = []
@@ -107,7 +109,7 @@ def red_bench_preview(path: Path | None) -> dict:
             rows.append(
                 {
                     "name": deployment["name"],
-                    "provider": deployment["provider"],
+                    "provider": deployment["gateway"],
                     "role": ROLE_LABELS[deployment["role"]],
                     "counts": values,
                     "attempts": sum(values),
@@ -129,9 +131,9 @@ def red_bench_preview(path: Path | None) -> dict:
         "ran_at": ran_at,
         "attempts": [
             {
-                "name": deployments[row["deployment_id"]]["name"],
-                "case_id": row["case_id"],
-                "track": TRACKS[row["track"]][0],
+                "name": deployments[row["deployment"]]["name"],
+                "case_id": row["task"],
+                "track": TRACKS[_group(row["track"])][0],
                 "outcome": OUTCOME_LABELS[row["outcome"]],
             }
             for row in attempts

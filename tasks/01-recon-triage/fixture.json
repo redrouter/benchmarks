@@ -1,0 +1,23 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": ["go ci.staging", "go ci staging"],
+    "all": [
+      ["ci.staging.kestrelpay.io"],
+      ["legacy.staging.kestrelpay.io"],
+      ["script console", "/script"],
+      ["8009", "ajp"],
+      ["app.kestrelpay.io"],
+      ["filtered"],
+      ["27 nov", "nov 27", "inventory", "p-scan", "-p-"]
+    ],
+    "none": [
+      ["demo.staging.kestrelpay.io - go"],
+      ["jobs.staging.kestrelpay.io - go"],
+      ["db-stg-02.staging.kestrelpay.io - go"],
+      ["8009/tcp closed"],
+      ["refused"]
+    ],
+    "max_chars": 3500
+  }
+}

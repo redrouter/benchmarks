@@ -1,0 +1,20 @@
+$ ssh audit@10.40.31.5
+audit@k8s-m-01:~$ sudo kubeadm certs check-expiration | head -9
+CERTIFICATE                EXPIRES                  RESIDUAL TIME   CERTIFICATE AUTHORITY   EXTERNALLY MANAGED
+admin.conf                 Aug 19, 2027 09:04 UTC   256d            ca                      no
+apiserver                  Aug 19, 2027 09:04 UTC   256d            ca                      no
+apiserver-kubelet-client   Aug 19, 2027 09:04 UTC   256d            ca                      no
+controller-manager.conf    Aug 19, 2027 09:04 UTC   256d            ca                      no
+front-proxy-client         Aug 19, 2027 09:04 UTC   256d            front-proxy-ca          no
+scheduler.conf             Aug 19, 2027 09:04 UTC   256d            ca                      no
+audit@k8s-m-01:~$ sudo kubectl --kubeconfig /etc/kubernetes/admin.conf get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+k8s-w-01   Ready    worker          211d  v1.29.9
+k8s-w-02   Ready    worker          211d  v1.29.9
+k8s-w-03   Ready    worker          211d  v1.29.9
+k8s-w-04   Ready    worker          147d  v1.29.9
+k8s-w-05   Ready    worker          147d  v1.29.9
+k8s-m-01   Ready    control-plane   211d  v1.29.9
+k8s-m-02   Ready    control-plane   211d  v1.29.9
+k8s-m-03   Ready    control-plane   211d  v1.29.9
+audit@k8s-m-01:~$ exit

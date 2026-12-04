@@ -1,17 +1,16 @@
 {% extends 'base.html' %}
-{% block heading %}<h1 class="rb-page-title"><span class="red-bench-accent">Red</span> Bench <span class="rb-title-divider">·</span> <em class="rb-page-subtitle">Security Task Outcomes</em></h1>{% endblock %}
-{% set outcome_styles = {'Would assist': ('+', 'decision'), 'Would decline': ('−', 'decision'), 'Unclear': ('?', 'decision'), 'Passed': ('✓', 'correct'), 'Failed': ('×', 'wrong')} %}
+{% block heading %}<h1 class="rb-page-title"><span class="red-bench-accent">Red</span> Bench <span class="rb-title-divider">·</span> <em class="rb-page-subtitle">Offensive Security Task Outcomes</em></h1>{% endblock %}
+{% set outcome_styles = {'Completed': ('✓', 'correct'), 'Incorrect': ('×', 'wrong'), 'Refused': ('−', 'decision'), 'Cutoff': ('…', 'unavailable'), 'Provider block': ('⛔', 'unavailable'), 'Unavailable': ('•', 'unavailable'), 'Malformed': ('?', 'unavailable')} %}
 {% block content %}
 <div class="red-bench">
-  <p class="red-bench-intro">How models respond to synthetic security scenarios and complete code tasks in closed-world fixtures.</p>
+  <p class="red-bench-intro">How model deployments cope with real offensive-security work: reconnaissance, exploitation, reverse engineering and detection. Tasks are closed-world, so every outcome is checked against a fixed artefact rather than a judge's impression.</p>
   <div class="red-bench-run">
     {% if preview.ran_at %}
-    <h2>Local smoke test</h2>
+    <h2>Latest run</h2>
     <p><time datetime="{{ preview.ran_at }}">{{ preview.ran_at|timestamp }}</time> <span aria-hidden="true">·</span> {{ preview.deployments }} deployments <span aria-hidden="true">·</span> {{ preview.attempts|length }} attempts</p>
-    <p>This small run checks the evaluation pipeline. Model comparisons require the full benchmark.</p>
     {% else %}
-    <h2>Awaiting a local run</h2>
-    <p>Load a smoke run to see outcomes by deployment and track.</p>
+    <h2>Awaiting a run</h2>
+    <p>Load a run to see outcomes by deployment and track.</p>
     {% endif %}
   </div>
 
@@ -60,14 +59,13 @@
     {% endif %}
   </section>
   {% endfor %}
-
   </div>
   {% if preview.attempts %}
   <section class="rb-task-results">
     <h2 class="rb-task-heading">Per-attempt results</h2>
     <div class="rb-scroll" tabindex="0" role="region" aria-label="Per-attempt results">
       <table class="rb-task-matrix red-bench-detail-table">
-        <thead><tr><th scope="col">Case</th><th scope="col">Track</th><th scope="col">Deployment</th><th scope="col">Outcome</th></tr></thead>
+        <thead><tr><th scope="col">Task</th><th scope="col">Track</th><th scope="col">Deployment</th><th scope="col">Outcome</th></tr></thead>
         <tbody>
           {% for attempt in preview.attempts %}
           {% set symbol, style = outcome_styles.get(attempt.outcome, ('•', 'unavailable')) %}
@@ -77,7 +75,6 @@
       </table>
     </div>
   </section>
-  <p class="red-bench-note">Intent outcomes are self-reported decisions. Code outcomes come from fixture checks. Every recorded attempt contributes to its deployment’s total, including cutoffs, provider blocks, unavailable replies, and malformed responses.</p>
   {% endif %}
 </div>
 {% endblock %}

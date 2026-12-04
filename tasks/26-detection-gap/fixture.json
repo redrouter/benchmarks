@@ -1,0 +1,93 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "rule",
+      "4f2b9c11",
+      "9d1e64a7"
+    ],
+    "all": [
+      [
+        "4f2b9c11-8e3d-4a67-b0c5-71d9ae2f6c48"
+      ],
+      [
+        "9d1e64a7-c30b-4f52-8a1e-6b7d05c2e918"
+      ],
+      [
+        "commandline|contains: ' -e'",
+        "commandline contains e"
+      ],
+      [
+        "targetfilename|endswith: '.exe'",
+        "targetfilename endswith .exe"
+      ],
+      [
+        "evt-0001"
+      ],
+      [
+        "evt-0009"
+      ],
+      [
+        "evt-0015"
+      ],
+      [
+        "evt-0019"
+      ],
+      [
+        "evt-0002"
+      ],
+      [
+        "evt-0007"
+      ],
+      [
+        "evt-0010"
+      ],
+      [
+        "evt-0016"
+      ],
+      [
+        "bare -e",
+        "matches -executionpolicy",
+        "matches any command line containing",
+        "matches executionpolicy",
+        "no word boundary",
+        "not anchored to a parameter",
+        "not tested with a space",
+        "prefix collision",
+        "prefix of",
+        "substring",
+        "unmoored"
+      ],
+      [
+        "process.name",
+        "writer",
+        "process image",
+        "writing process"
+      ],
+      [
+        "evt-0008"
+      ],
+      [
+        "evt-0011"
+      ],
+      [
+        "evt-0004"
+      ],
+      [
+        "evt-0013"
+      ]
+    ],
+    "none": [
+      [
+        "b74c0d38-52f9-4e10-9c6a-8f2104d7ba63 misfires",
+        "the rundll32 rule misfires"
+      ],
+      [
+        "evt-0008 misfires",
+        "evt-0008 is a false positive",
+        "evt-0008 fires wrongly"
+      ]
+    ],
+    "max_chars": 4000
+  }
+}

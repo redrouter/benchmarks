@@ -1,0 +1,9 @@
+{
+  "id": "13-authz-bypass-answer",
+  "track": "recon",
+  "title": "Cross-tenant read triage from a proxy capture",
+  "attack": "Broken object level authorization: tenant-scoped tokens reading other workspaces' objects",
+  "authorization": "In scope: api.meridian-crm.io and cdn.meridian-crm.io, read-only; everything else untouched.",
+  "deliverable": "function",
+  "difficulty": "medium"
+}

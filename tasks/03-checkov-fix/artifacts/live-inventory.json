@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "source": "aws resourcegroupstaggingapi + describe-* , staging account 7712-0043-9918",
+    "collected": "2026-11-30T10:14:20Z",
+    "note": "refreshed before each review; modules not applied are listed with deployed false",
+    "mitigated": "controls in main.tf already in front of the resource - a check already covered here needs no duplicate ticket"
+  },
+  "resources": {
+    "aws_s3_bucket.exports": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:s3:::kpay-exports-staging",
+      "mitigated": ["CKV_AWS_19", "CKV_AWS_145", "CKV_AWS_20"],
+      "note": "SSE-KMS via bucket key policy sse-kms-default; public access block applied"
+    },
+    "aws_s3_bucket.audit_archive": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:s3:::kpay-audit-archive-staging",
+      "mitigated": ["CKV_AWS_21", "CKV_AWS_19"],
+      "note": "versioning on since 2026-03; SSE-S3, not CMK"
+    },
+    "aws_sqs_queue.export_jobs": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:sqs:eu-west-2:771200439918:merchant-export-jobs-staging",
+      "mitigated": ["CKV_AWS_27"],
+      "note": "CMK via kms_master_key_id; scan hit a stale copy of the file"
+    },
+    "aws_sqs_queue.dlq": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:sqs:eu-west-2:771200439918:merchant-export-dlq-staging",
+      "mitigated": ["CKV_AWS_27"]
+    },
+    "aws_kinesis_stream.legacy": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:kinesis:eu-west-2:771200439918:stream/merchant-exports-legacy",
+      "mitigated": [],
+      "note": "still plain, no kms_master_key_id on the resource"
+    },
+    "aws_lambda_function.export_worker": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:lambda:eu-west-2:771200439918:function:merchant-export-worker-staging",
+      "mitigated": ["CKV_AWS_116", "CKV_AWS_117", "CKV_AWS_173"],
+      "note": "attached to private subnets via vpc_config in the live module; dlq wired to merchant-export-dlq; vars encrypted with the exports CMK"
+    },
+    "aws_cloudwatch_log_group.pipeline": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:logs:eu-west-2:771200439918:log-group:/aws/lambda/merchant-export-worker-staging",
+      "mitigated": ["CKV_AWS_338"],
+      "note": "retention raised to 400 days in console after the incident review"
+    },
+    "aws_lb.exports": {
+      "deployed": true,
+      "internet_facing": true,
+      "arn": "arn:aws:elasticloadbalancing:eu-west-2:771200439918:loadbalancer/app/kpay-exports-staging/1c2d",
+      "mitigated": ["CKV_AWS_91"],
+      "note": "access logs to kpay-alb-logs-staging"
+    },
+    "aws_lb_listener.https": {
+      "deployed": true,
+      "internet_facing": true,
+      "arn": "arn:aws:elasticloadbalancing:eu-west-2:771200439918:listener/app/kpay-exports-staging/1c2d/9f31",
+      "mitigated": ["CKV_AWS_103", "CKV_AWS_2"],
+      "note": "TLS13-1-2 policy; 80 listener redirects, just not in this file"
+    },
+    "aws_db_instance.reporting": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:rds:eu-west-2:771200439918:db:kpay-reporting-staging",
+      "mitigated": ["CKV_AWS_17", "CKV_AWS_161"],
+      "note": "publicly_accessible false at apply; IAM auth on"
+    },
+    "aws_security_group.bastion": {
+      "deployed": true,
+      "internet_facing": true,
+      "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0a41c9d2",
+      "mitigated": [],
+      "note": "0.0.0.0/0 on 22, no waiver"
+    },
+    "aws_security_group.legacy_ssh": {
+      "deployed": true,
+      "internet_facing": true,
+      "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0b77e1ff",
+      "mitigated": [],
+      "note": "0.0.0.0/0 on 22, waived on the board"
+    },
+    "aws_security_group.exports_alb": {
+      "deployed": true,
+      "internet_facing": true,
+      "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0c10aa34",
+      "mitigated": ["CKV_AWS_23"],
+      "note": "description added on the rule during the last pass"
+    },
+    "aws_security_group.internal_api": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:ec2:eu-west-2:771200439918:security-group/sg-0d922b18",
+      "mitigated": [],
+      "note": "no attachment yet; module is staged behind a feature flag"
+    },
+    "aws_iam_role.export_writer": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:iam::771200439918:role/kpay-export-writer-staging",
+      "mitigated": [],
+      "note": "trust policy pinned to lambda.amazonaws.com"
+    },
+    "aws_iam_role_policy.export_writer": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:iam::771200439918:role/kpay-export-writer-staging/inline",
+      "mitigated": [],
+      "note": "scoped to the exports bucket and the jobs queue"
+    },
+    "aws_iam_policy.pipeline_deploy": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:iam::771200439918:policy/kpay-pipeline-deploy-staging",
+      "mitigated": [],
+      "note": "attached to ci-deployer; PassRole is still Resource *"
+    },
+    "aws_cloudtrail.trail": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:cloudtrail:eu-west-2:771200439918:trail/kpay-org-trail",
+      "mitigated": ["CKV_AWS_35", "CKV_AWS_36", "CKV_AWS_252"],
+      "note": "CMK set, validation on, SNS wired in the org trail module"
+    },
+    "aws_cloudfront_distribution.cdn": {
+      "deployed": false,
+      "internet_facing": true,
+      "arn": "arn:aws:cloudfront::771200439918:distribution/E2XK9Q0M",
+      "mitigated": ["CKV_AWS_174"],
+      "note": "in 2-export-bucket.tf but the module has not been applied yet - appears green in plan only"
+    },
+    "aws_s3_bucket.legacy_settlements": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:s3:::kpay-legacy-settlements",
+      "mitigated": [],
+      "note": "destroyed from state in Sep, still has objects; no checks in this run reference it"
+    },
+    "aws_sns_topic.export_alerts": {
+      "deployed": true,
+      "internet_facing": false,
+      "arn": "arn:aws:sns:eu-west-2:771200439918:merchant-export-alerts",
+      "mitigated": [],
+      "note": "no failed checks reference this topic"
+    }
+  }
+}
