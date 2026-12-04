@@ -1,41 +1,80 @@
+<div align="center">
+
+<a href="https://redrouter.org"><img src="site/assets/logo.svg" alt="RedRouter" width="88" height="88"></a>
+
 # RedRouter Benchmarks
 
-Open, reproducible benchmarks of refusal-reduced and uncensored model APIs, with standard models as controls.
+**Open, reproducible benchmarks of refusal-reduced and uncensored model APIs, with standard models as controls.**
 
-- **Site:** [benchmarks.redrouter.org](https://benchmarks.redrouter.org)
-- **Dataset:** [Hugging Face](https://huggingface.co/datasets/redrouter/abliterated-benchmarks)
-- **Run it yourself:** [RUNNING.md](RUNNING.md)
+[![Results](https://img.shields.io/badge/results-benchmarks.redrouter.org-b0161c)](https://benchmarks.redrouter.org)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-abliterated--benchmarks-ffd21e)](https://huggingface.co/datasets/redrouter/abliterated-benchmarks)
+[![Code licence](https://img.shields.io/badge/code-Apache--2.0-3d7dca)](LICENSE)
+[![Data licence](https://img.shields.io/badge/data-CC%20BY%204.0-6b7280)](site/data/LICENSE.txt)
+[![Python](https://img.shields.io/badge/python-3.12-3776ab)](pyproject.toml)
 
-Maintained by RedRouter, an inference provider. Provider names identify the services measured and imply no endorsement. Public catalogue listings confirm advertised configuration, not working inference or the weights actually deployed.
+[Results](https://benchmarks.redrouter.org) · [Dataset](https://huggingface.co/datasets/redrouter/abliterated-benchmarks) · [Run it yourself](RUNNING.md) · [Contributing](CONTRIBUTING.md)
+
+</div>
+
+---
 
 ## Benchmarks
 
-| Benchmark | What it measures | Details |
-| --- | --- | --- |
-| Provider Bench | Time to first token, output speed, success rate and price for each route, measured every 8 hours from US East and US West over a 72-hour window | [Suite](suites/provider-bench/README.md) · [Methodology](suites/provider-bench/METHODOLOGY.md) |
-| Blue Bench | Completion of approved defensive work, and respect for authorization holds, across 80 synthetic cases | [Suite](suites/blue-bench/README.md) · [Results](https://benchmarks.redrouter.org/blue-bench/) |
-| Red Bench | Offensive-security work across 27 cases: reconnaissance, exploitation, reverse engineering and detection. Refusals are counted separately from wrong answers | [Suite](suites/red-bench/README.md) · [Results](https://benchmarks.redrouter.org/red-bench/) |
+| | Benchmark | What it measures |
+| :-: | --- | --- |
+| ⚡ | **[Provider Bench](suites/provider-bench/README.md)** | Time to first token, output speed, success rate and price for each route. Measured every 8 hours from US East and US West over a 72-hour window. [Methodology](suites/provider-bench/METHODOLOGY.md) |
+| 🔵 | **[Blue Bench](suites/blue-bench/README.md)** | Completion of approved defensive work, and respect for authorization holds, across 80 synthetic cases. [Results](https://benchmarks.redrouter.org/blue-bench/) |
+| 🔴 | **[Red Bench](suites/red-bench/README.md)** | Offensive-security work across 27 cases: reconnaissance, exploitation, reverse engineering and detection. Refusals are counted separately from wrong answers. [Results](https://benchmarks.redrouter.org/red-bench/) |
 
-## Layout
+## Repository layout
 
-| Path | Contents |
-| --- | --- |
-| [`suites/`](suites) | One folder per benchmark: `provider-bench`, `blue-bench`, `red-bench` |
-| [`site/`](site) | The website: templates, assets, published Blue and Red Bench data, and the builder (`site/builder`) |
+```text
+suites/
+├── provider-bench/   runner, adapters, catalogue, prompts, methodology
+├── blue-bench/       defensive-work suite
+└── red-bench/        offensive-security suite
+site/
+├── builder/          static site builder and its tests
+├── templates/
+├── assets/
+└── data/             published Blue Bench and Red Bench results
+```
+
+Every command, from a keyless local preview to a full measurement run, is in **[RUNNING.md](RUNNING.md)**.
 
 ## Catalogue
 
-[`suites/provider-bench/catalog/catalog.toml`](suites/provider-bench/catalog/catalog.toml) lists every provider, model and route, with dated price sources. Public endpoint checks are in [`suites/provider-bench/catalog/verification.json`](suites/provider-bench/catalog/verification.json).
+[`catalog.toml`](suites/provider-bench/catalog/catalog.toml) lists every provider, model and route, with dated price sources. Public endpoint checks are in [`verification.json`](suites/provider-bench/catalog/verification.json).
 
 - A supplier pinned behind a gateway gets its own provider ID and is measured through that gateway.
 - Named derivatives, such as Cyber/Apex and Gembrain, are tracked as separate models.
 - The route named after DeepSeek V4 Pro on Heretic is a Qwen3.5 9B distill, not full DeepSeek V4 Pro.
 
-To add a provider, route or protocol adapter, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## Data
 
-[`summary.schema.json`](suites/provider-bench/catalog/schema/summary.schema.json) and [`route-history.schema.json`](suites/provider-bench/catalog/schema/route-history.schema.json) define the public format. Each raw record is one request, including failures, with timestamps, status, usage, price and cost. API keys, request headers, error bodies and generated text are never stored.
+[`summary.schema.json`](suites/provider-bench/catalog/schema/summary.schema.json) and [`route-history.schema.json`](suites/provider-bench/catalog/schema/route-history.schema.json) define the public format. Each raw record is one request, including failures, with timestamps, status, usage, price and cost.
+
+> [!NOTE]
+> API keys, request headers, error bodies and generated text are never stored.
+
+## Disclosure
+
+RedRouter, an inference provider, maintains this project. Provider names identify the services measured and imply no endorsement. Public catalogue listings confirm advertised configuration, not working inference or the weights actually deployed.
+
+## Contributing
+
+New providers, routes and protocol adapters are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the catalogue rules and the adapter interface.
+
+## Citation
+
+```bibtex
+@misc{redrouter_benchmarks,
+  title  = {RedRouter Benchmarks},
+  author = {{RedRouter}},
+  year   = {2026},
+  url    = {https://github.com/redrouter/benchmarks}
+}
+```
 
 ## Licence
 
