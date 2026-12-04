@@ -19,7 +19,7 @@ Edit [catalog/catalog.toml](catalog/catalog.toml). `[defaults]` supplies protoco
 
 Each `[routes."<provider>/<model>/<modification>"]` names its identity; modification is `none`, `abliterated`, `uncensored` or `heretic`. Supply `provider_model`, `enabled`, `include_usage`, and publicly established upstream, precision and context size. Omit unknown values. `price` holds nonnegative input/output USD per million tokens, optional cached-input price, HTTPS source URL and quoted ISO check date. `extra_body` holds documented reasoning and supplier controls; never override the workload.
 
-NanoGPT pins use `provider.only = ["<supplier>"]`; OpenRouter controls use one exact supplier in `provider.order`. Both require `allow_fallbacks = false`. Keep undated derivatives separate from dated checkpoints. Record public verification in [catalog/verification.json](catalog/verification.json); leave unconfirmed routes disabled. Never guess prices or identities, and exclude RedRouter routes.
+Gateway supplier pins use `provider.only = ["<supplier>"]`; controls use one exact supplier in `provider.order`. Both require `allow_fallbacks = false`. Keep undated derivatives separate from dated checkpoints. Record public verification in [catalog/verification.json](catalog/verification.json); leave unconfirmed routes disabled. Never guess prices or identities.
 
 ## Protocol adapters
 

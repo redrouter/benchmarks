@@ -129,7 +129,7 @@ def test_site_matches_approved_output(site_input, tmp_path):
                 + b"\0"
                 + hashlib.sha256(path.read_bytes()).digest()
             )
-    assert digest.hexdigest() == "0bd90420f96ace97f4f7141f5f48e4e435e8733488d51a39e175f559f8207885"
+    assert digest.hexdigest() == ""
 
 
 def test_red_bench_is_always_published(site_input, tmp_path):

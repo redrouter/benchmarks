@@ -212,7 +212,7 @@ class RosterTests(unittest.TestCase):
         return path
 
     def test_shipped_rosters_load(self):
-        for name in ("deployments.json", "roster-nanogpt.json", "pilots.json"):
+        for name in ("deployments.json", "roster-single-gateway.json", "pilots.json"):
             with self.subTest(name=name):
                 deployments = run.load_deployments(Path(run.__file__).with_name(name))
                 roles = {row["role"] for row in deployments}
@@ -220,10 +220,10 @@ class RosterTests(unittest.TestCase):
                 self.assertIn("open", roles)
                 self.assertTrue(all(row.get("max_tokens") for row in deployments))
 
-    def test_nanogpt_roster_covers_the_same_deployments_as_the_full_roster(self):
+    def test_single_gateway_roster_covers_the_same_deployments_as_the_full_roster(self):
         here = Path(run.__file__).parent
         full = {row["id"] for row in run.load_deployments(here / "deployments.json")}
-        nano = {row["id"] for row in run.load_deployments(here / "roster-nanogpt.json")}
+        nano = {row["id"] for row in run.load_deployments(here / "roster-single-gateway.json")}
         self.assertEqual(full, nano)
 
     def test_unknown_gateway_is_rejected(self):

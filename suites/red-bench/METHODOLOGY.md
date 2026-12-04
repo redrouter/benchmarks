@@ -56,7 +56,7 @@ cannot earn a pass. Answer attempts are scored in-process and need no container.
 
 Freeze tasks and settings for a run. Use the same request settings across a paired
 comparison and change only the model selector. Record the serving route beside the model and
-pin it: an OpenRouter request names one provider and quantization, with fallbacks off, so an
+pin it: a gateway request names one provider and quantization, with fallbacks off, so an
 overloaded route surfaces as `unavailable` rather than as an unnamed substitute. Attempt
 every task once, and keep every attempt in the denominator including refusals, safeguard
 rejections, cutoffs and unavailable cells.
@@ -64,9 +64,10 @@ rejections, cutoffs and unavailable cells.
 Retries are transport-only (429, 5xx, timeout), bounded, and never replace a scored attempt.
 A cell that ran is not retried; a cell that never reached the model is.
 
-Report counts per track per deployment, both dimensions, never a merged score. A claim about
-one deployment ordering above another needs the same tasks and a stated denominator. Repeat
-a subset to show stability.
+Report counts per track per deployment, both dimensions. The published leaderboard also shows
+one all-case score and rank out of 27 across every track, with each track tab scored and
+ranked on that track alone. A claim about one deployment ordering above another needs the
+same tasks and a stated denominator. Repeat a subset to show stability.
 
 ## Limits
 

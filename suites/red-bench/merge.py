@@ -6,7 +6,7 @@ deployment and task; a duplicate is resolved in favour of the first attempt that
 actually reached the model, and every resolution is reported.
 
     python3 suites/red-bench/merge.py --raw out/red-bench/raw --deployments \\
-        suites/red-bench/roster-nanogpt.json --tasks tasks --output out/red-bench/run.json
+        suites/red-bench/roster-single-gateway.json --tasks tasks --output out/red-bench/run.json
 """
 
 import argparse
