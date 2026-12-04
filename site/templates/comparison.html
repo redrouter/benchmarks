@@ -6,7 +6,23 @@
 {% block content %}
 {% if active == 'overview' %}
 <h1 class="sr-only">Abliterated Benchmarks</h1>
-{% include 'blue-bench-preview.html' %}
+{% include 'blue-bench-preview.html' %}{% if red_preview %}
+<section class="bench-preview red-bench-card" aria-labelledby="red-bench-preview-title">
+  <div class="bench-preview-intro">
+    <h2 id="red-bench-preview-title"><span class="red-bench-accent">Red</span> Bench</h2>
+    <p>Compares models on controlled offensive security cases.</p>
+    <a class="bench-preview-link" href="/red-bench/">See all Red Bench results</a>
+  </div>
+  {% if red_preview.attempts %}
+  <table class="bench-preview-ranking" aria-label="Red Bench completions by track">
+    <thead><tr><th scope="col">Track</th><th scope="col">Completed / attempts</th></tr></thead>
+    <tbody>{% for panel in red_preview.groups %}
+      <tr><th scope="row">{{ panel.title }}</th><td>{{ panel.completed }} / {{ panel.attempts }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  {% else %}<p>Awaiting a run</p>{% endif %}
+</section>
+{% endif %}
 <div class="section-heading"><h2>Provider benchmarks</h2>{{ provider_window() }}</div>
 {% endif %}
 {% set model_picker = true %}{% include 'table-bar.html' %}

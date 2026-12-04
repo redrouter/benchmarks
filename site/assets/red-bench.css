@@ -1,29 +1,28 @@
 .red-bench-accent { color: var(--brand-text); }
-.red-bench-intro, .red-bench-run p, .red-bench-description p, .red-bench-empty, .red-bench-note {
+.red-bench-note, .red-bench-empty {
+  max-width: 78ch;
   color: var(--text-muted);
   font-size: var(--text-sm);
 }
-.red-bench-run {
-  margin-top: 16px;
-  padding: 12px 16px;
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--brand);
-  border-radius: 9px;
-  background: var(--card-surface);
-}
-.red-bench-run h2 { font-size: var(--text-md); }
-.red-bench-run p { margin: 3px 0 0; }
-.red-bench-description { margin: 16px 0 10px; }
-.red-bench-description h2 { margin-bottom: 2px; }
-.red-bench-description p { margin: 0; }
+.red-bench-note { margin: 0 0 12px; }
 .red-bench-table.rb-task-matrix { min-width: 810px; }
-.red-bench .rb-task-matrix tbody small { padding-left: 0; }
+.red-bench :is(.rb-task-matrix, .rb-ranking) tbody :is(th, td) { padding-block: 7px; }
+.red-bench :is(.rb-task-matrix, .rb-ranking) tbody tr:hover > :is(th, td) { background: var(--surface-hover); }
+.red-bench .rb-model { white-space: nowrap; }
+.red-bench-variant { color: var(--text-muted); flex: none; font-size: var(--text-xs); }
 .red-bench-table td { font: 13px var(--font-mono); font-variant-numeric: tabular-nums; }
-.red-bench-detail-table.rb-task-matrix { min-width: 650px; }
-.red-bench-detail-table.rb-task-matrix thead th, .red-bench-detail-table.rb-task-matrix td { text-align: left; }
-.red-bench-result { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-.red-bench-note { max-width: 85ch; margin-top: 12px; }
+.red-bench-ranking.rb-ranking thead th:nth-child(2) { width: 48%; }
+.red-bench-ranking.rb-ranking tr > :nth-child(n+3) { text-align: right; }
+.red-bench .rb-count { font: 13px var(--font-mono); font-variant-numeric: tabular-nums; }
+.red-bench .rb-count small { color: var(--text-muted); font-size: 11px; }
+.red-bench-task-matrix.rb-task-matrix { min-width: 100%; }
+.red-bench-task-matrix th:not(:first-child) { min-width: 40px; }
+.red-bench-card .bench-preview-link { color: var(--brand-text); }
 .red-bench .rb-scroll:focus-visible { outline-color: var(--brand); }
+.rb-outcome-none { color: var(--text-muted); font: 600 13px var(--font-mono); }
 @media (max-width: 620px) {
-  .red-bench .rb-task-matrix tbody th:first-child { overflow-wrap: anywhere; }
+  .red-bench .view-controls { flex-wrap: wrap; }
+  .red-bench .rb-task-matrix tbody th:first-child { width: 150px; max-width: 150px; }
+  .red-bench-ranking.rb-ranking { min-width: 620px; }
+  .red-bench-ranking.rb-ranking thead th:nth-child(2) { width: 170px; }
 }

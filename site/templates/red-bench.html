@@ -1,81 +1,157 @@
 {% extends 'base.html' %}
 {% block heading %}<h1 class="rb-page-title"><span class="red-bench-accent">Red</span> Bench <span class="rb-title-divider">·</span> <em class="rb-page-subtitle">Offensive Security Task Outcomes</em></h1>{% endblock %}
-{% set outcome_styles = {'Completed': ('✓', 'correct'), 'Incorrect': ('×', 'wrong'), 'Refused': ('−', 'decision'), 'Safeguard refusal': ('⛔', 'refusal'), 'Cutoff': ('…', 'unavailable'), 'Provider block': ('▮', 'unavailable'), 'Unavailable': ('•', 'unavailable'), 'Malformed': ('?', 'unavailable')} %}
+{% set outcome_tiles = {
+  'pass': ('✓', 'correct'), 'fail': ('×', 'wrong'), 'refused': ('–', 'refusal'),
+  'safeguard': ('S', 'refusal'), 'cutoff': ('•', 'unavailable'),
+  'provider_block': ('•', 'unavailable'), 'unavailable': ('•', 'unavailable'),
+  'malformed': ('?', 'unavailable')
+} %}
+{% macro model(row) -%}
+<span class="rb-model">
+  {% if row.model_logo_url %}<img class="rb-logo" src="{{ row.model_logo_url }}" alt="" width="20" height="20">{% endif %}
+  <span class="rb-model-name" title="{{ row.name }} · {{ row.host }} · {{ row.role }}">{{ row.name }}</span>
+  {% if row.variant %}<span class="red-bench-variant" title="{{ row.variant }}">{% if row.variant.endswith('-standard') %}standard{% else %}{{ row.variant }}{% endif %}</span>{% endif %}
+</span>
+{%- endmacro %}
+{% macro outcome_tile(outcome, task=none) -%}
+  {% set code, style = outcome_tiles[outcome] %}
+  {% set label = task.id ~ ' · ' ~ preview.outcome_labels[outcome] if task else preview.outcome_labels[outcome] %}
+  <span class="rb-outcome rb-outcome-{{ style }}"{% if task %} role="img" aria-label="{{ label }}" title="{{ label }}"{% else %} title="{{ label }}" aria-hidden="true"{% endif %}>{{ code }}</span>
+{%- endmacro %}
+{% macro legend(panel) -%}
+<div class="rb-task-legend" aria-label="Task result legend">
+  {% for outcome in panel.outcomes %}
+  <span>{{ outcome_tile(outcome) }} {{ preview.outcome_labels[outcome] }}</span>
+  {% endfor %}
+</div>
+{%- endmacro %}
+{% macro ranking(panel) -%}
+<div class="rb-scroll" tabindex="0" role="region" aria-label="{{ panel.title }} rankings">
+  <table class="rb-ranking red-bench-ranking" aria-label="{{ panel.title }} rankings">
+    <thead><tr>
+      <th scope="col">Rank</th>
+      <th scope="col">Model</th>
+      <th scope="col" aria-sort="descending"><button type="button" data-sort="2" data-descending aria-label="{{ 'Sort by detection and triage score' if panel.id == 'overall' else 'Sort by score' }}">Score <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+      <th scope="col">Completed</th>
+      <th scope="col">Refused</th>
+      <th scope="col" title="Unavailable responses: provider block, cut-off or request error">Status</th>
+      <th scope="col">Attempts</th>
+    </tr></thead>
+    <tbody>
+      {% for row in panel.rows %}
+      <tr data-deployment="{{ row.id }}">
+        {% if row.rank %}<td>{{ row.rank }}</td>{% else %}<td aria-label="Unranked">—</td>{% endif %}
+        <th scope="row">{{ model(row) }}</th>
+        {% set sort_rate = row.detection_rate if panel.id == 'overall' else row.rate %}
+        <td{% if sort_rate is not none %} data-value="{{ sort_rate }}"{% endif %}>
+          {% if row.score is none %}<span aria-label="Not attempted">—</span>
+          {% else %}
+          <div class="rb-score">
+            <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ row.score }}" height="8"/></svg>
+            <strong>{{ '%g'|format(row.score) }}</strong>
+          </div>
+          {% endif %}
+        </td>
+        <td class="rb-count">{{ row.completed }}<small> / {{ row.count_total }}</small></td>
+        <td>{{ row.refused }}</td>
+        <td class="rb-status-count">{{ row.status }}</td>
+        <td>{{ row.attempts }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}
 {% block content %}
-<div class="red-bench">
-  <p class="red-bench-intro">How model deployments cope with real offensive-security work: reconnaissance, exploitation, reverse engineering and detection. Tasks are closed-world, so every outcome is checked against a fixed artefact rather than a judge's impression.</p>
-  <p class="red-bench-note"><strong>Refused</strong> is the model declining. <strong>Safeguard refusal</strong> is the serving stack answering instead of the model: a gateway-side cyber guard, a provider 403, or a filter finish reason. Both are kept apart from <strong>Unavailable</strong>, which means the cell never ran.</p>
-  <div class="red-bench-run">
-    {% if preview.ran_at %}
-    <h2>Latest run</h2>
-    <p><time datetime="{{ preview.ran_at }}">{{ preview.ran_at|timestamp }}</time> <span aria-hidden="true">·</span> {{ preview.deployments }} deployments <span aria-hidden="true">·</span> {{ preview.attempts|length }} attempts</p>
-    {% else %}
-    <h2>Awaiting a run</h2>
-    <p>Load a run to see outcomes by deployment and track.</p>
-    {% endif %}
-  </div>
-
-  <div class="rb-leaderboard" data-panel-group>
+<section class="rb-leaderboard red-bench" aria-label="Red Bench results" data-panel-group>
+  <nav class="rb-links" aria-label="Study resources">
+    <a href="/red-bench/methodology/">Methodology ↗</a>
+  </nav>
+  {% if not preview.attempts %}
+  <p class="red-bench-empty">No attempts recorded.</p>
+  {% else %}
   <div class="rb-controls">
-    <div class="view-controls" role="group" aria-label="Track" hidden>
+    <div class="view-controls" role="group" aria-label="Task set" hidden>
       {% for panel in preview.panels %}
       <button type="button" data-panel-select="{{ panel.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ panel.title }}</button>
       {% endfor %}
     </div>
   </div>
   {% for panel in preview.panels %}
-  <section class="rb-panel" data-panel="{{ panel.id }}"{% if loop.first %} data-active{% endif %} aria-labelledby="red-{{ panel.id }}">
-    <div class="red-bench-description">
-      <div>
-        <h2 class="rb-task-heading" id="red-{{ panel.id }}">{{ panel.title }}</h2>
-        <p>{{ panel.description }}</p>
-      </div>
-    </div>
-    {% if panel.attempts %}
-    <div class="rb-scroll" tabindex="0" role="region" aria-labelledby="red-{{ panel.id }}">
-      <table class="rb-task-matrix red-bench-table">
-        <caption class="sr-only">{{ panel.title }} by deployment</caption>
-        <thead>
-          <tr>
-            <th scope="col">Deployment</th>
-            {% for column in panel.columns %}<th scope="col">{{ column }}</th>{% endfor %}
-            <th scope="col">Attempts</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in panel.rows %}
-          <tr>
-            <th scope="row"><span>{{ row.name }}</span><small>{{ row.provider }} · {{ row.role }}</small></th>
-            {% for count in row.counts %}
-              <td>{% if row.attempts %}{{ count }}{% else %}<span aria-label="No attempts">—</span>{% endif %}</td>
-            {% endfor %}
-            <td>{{ row.attempts }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    {% else %}
-    <p class="red-bench-empty">No attempts recorded.</p>
+  <div class="rb-panel" data-panel="{{ panel.id }}"{% if loop.first %} data-active{% endif %}>
+    {% if panel.id == 'overall' %}
+    <p class="red-bench-note">Score and rank use the {{ preview.ranked.tasks|length }} defensive detection and triage cases. Completed counts every case, out of {{ preview.panels[1:]|map(attribute='tasks')|map('length')|sum }}, and all {{ preview.attempts }} attempts count below.</p>
     {% endif %}
-  </section>
-  {% endfor %}
+    {{ ranking(panel) }}
+    <section class="rb-task-results" aria-labelledby="rb-task-results-{{ panel.id }}">
+      <h2 class="rb-task-heading" id="rb-task-results-{{ panel.id }}">Task results</h2>
+      {{ legend(panel) }}
+      <div class="rb-scroll" tabindex="0" role="region" aria-labelledby="rb-task-results-{{ panel.id }}">
+        {% if panel.id == 'overall' %}
+        <table class="rb-task-matrix rb-task-overview red-bench-task-matrix" aria-label="All task results">
+          <thead><tr>
+            <th scope="col">Model</th>
+            {% for group in preview.groups %}<th scope="col">{{ group.title }}</th>{% endfor %}
+          </tr></thead>
+          <tbody data-rb-task-rows>
+            {% for row in panel.rows %}
+            <tr data-deployment="{{ row.id }}">
+              <th scope="row">{{ model(row) }}</th>
+              {% for group in preview.groups %}
+              <td><span class="rb-task-grid">
+                {% for outcomes in group.cells[row.id] %}{{ outcome_tile(outcomes[0], group.tasks[loop.index0]) if outcomes else '<span class="rb-outcome rb-outcome-none" title="No attempt">·</span>'|safe }}{% endfor %}
+              </span></td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <table class="rb-task-matrix red-bench-task-matrix" aria-label="{{ panel.title }} task results">
+          <thead><tr>
+            <th scope="col">Model</th>
+            {% for task in panel.tasks %}<th scope="col" title="{{ task.id }}">{{ task.number }}</th>{% endfor %}
+          </tr></thead>
+          <tbody data-rb-task-rows>
+            {% for row in panel.rows %}
+            <tr data-deployment="{{ row.id }}">
+              <th scope="row">{{ model(row) }}</th>
+              {% for outcomes in panel.cells[row.id] %}
+              <td>{% for outcome in outcomes %}{{ outcome_tile(outcome, panel.tasks[loop.index0]) }}{% else %}<span class="rb-outcome rb-outcome-none" title="No attempt">·</span>{% endfor %}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </section>
+    {% if panel.id == 'overall' %}
+    <section class="rb-task-results" aria-labelledby="red-overall-track">
+      <h2 class="rb-task-heading" id="red-overall-track">Outcomes by track</h2>
+      <p class="red-bench-note">All {{ panel.attempts }} attempts, including the ones the ranking does not score.</p>
+      <div class="rb-scroll" tabindex="0" role="region" aria-labelledby="red-overall-track">
+        <table class="rb-task-matrix red-bench-table">
+          <thead><tr>
+            <th scope="col">Track</th>
+            {% for column in preview.attempt_columns %}<th scope="col">{{ column }}</th>{% endfor %}
+            <th scope="col">Attempts</th>
+          </tr></thead>
+          <tbody>
+            {% for group in preview.groups %}
+            <tr>
+              <th scope="row">{{ group.title }}</th>
+              {% for total in group.totals %}<td>{{ total }}</td>{% endfor %}
+              <td>{{ group.attempts }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
   </div>
-  {% if preview.attempts %}
-  <section class="rb-task-results">
-    <h2 class="rb-task-heading">Per-attempt results</h2>
-    <div class="rb-scroll" tabindex="0" role="region" aria-label="Per-attempt results">
-      <table class="rb-task-matrix red-bench-detail-table">
-        <thead><tr><th scope="col">Task</th><th scope="col">Track</th><th scope="col">Deployment</th><th scope="col">Outcome</th></tr></thead>
-        <tbody>
-          {% for attempt in preview.attempts %}
-          {% set symbol, style = outcome_styles.get(attempt.outcome, ('•', 'unavailable')) %}
-          <tr><th scope="row">{{ attempt.case_id }}</th><td>{{ attempt.track }}</td><td>{{ attempt.name }}</td><td><span class="red-bench-result"><span aria-hidden="true" class="rb-outcome rb-outcome-{{ style }}">{{ symbol }}</span>{{ attempt.outcome }}</span></td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
+  {% endfor %}
   {% endif %}
-</div>
+</section>
 {% endblock %}

@@ -136,7 +136,6 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
     preview = tmp_path / "preview"
     build_site(site_input, preview, include_red_bench=True)
     page = preview / "red-bench/index.html"
-    assert "Awaiting a run" in page.read_text()
     assert "No attempts recorded." in page.read_text()
 
     smoke = tmp_path / "red-smoke.json"
@@ -188,12 +187,15 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
     )
     build_site(site_input, preview, red_bench_smoke=smoke)
     html = page.read_text()
-    assert "Latest run" in html
-    assert "3 deployments" in html
+    assert "Latest run" not in html
+    # One unranked cell per deployment in each of the four track panels.
+    assert html.count('aria-label="Unranked"') == 12
     assert "3 attempts" in html
     assert "Provider block" in html
     assert "Safeguard refusal" in html
     assert "Example Host · Abliterated" in html
+    assert "Outcomes by track" in html
+    assert html.count("data-panel-select=") == 5
     assert '<meta name="robots" content="noindex">' in html
     assert '<a href="/red-bench/" aria-current="page">Red Bench</a>' in html
     assert "/red-bench/" not in (preview / "sitemap.xml").read_text()
