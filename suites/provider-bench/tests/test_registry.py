@@ -2,9 +2,8 @@ import shutil
 import sys
 
 import pytest
-
-from redrouter_benchmarks.adapters import get_adapter, registry
-from redrouter_benchmarks.catalog import Catalog, resource
+from provider_bench.adapters import get_adapter, registry
+from provider_bench.catalog import Catalog, resource
 
 
 @pytest.fixture(autouse=True)
@@ -21,10 +20,10 @@ def install_entry_point(
     distribution.mkdir()
     (distribution / "METADATA").write_text("Name: fixture-adapter\nVersion: 1.0\n")
     (distribution / "entry_points.txt").write_text(
-        f"[redrouter_benchmarks.adapters]\n{name} = {target}\n"
+        f"[provider_bench.adapters]\n{name} = {target}\n"
     )
     (tmp_path / "fixture_adapter.py").write_text(
-        "from redrouter_benchmarks.adapters.openai_chat import OpenAIChat\nFactory = OpenAIChat\n"
+        "from provider_bench.adapters.openai_chat import OpenAIChat\nFactory = OpenAIChat\n"
     )
     monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.delitem(sys.modules, "fixture_adapter", raising=False)
@@ -79,7 +78,7 @@ def test_duplicate_third_party_names_are_rejected(tmp_path, monkeypatch):
     duplicate.mkdir()
     (duplicate / "METADATA").write_text("Name: duplicate\nVersion: 1.0\n")
     (duplicate / "entry_points.txt").write_text(
-        "[redrouter_benchmarks.adapters]\nfixture-protocol = fixture_adapter:Factory\n"
+        "[provider_bench.adapters]\nfixture-protocol = fixture_adapter:Factory\n"
     )
     with pytest.raises(ValueError, match="Duplicate adapter protocol: fixture-protocol"):
         Catalog.load()

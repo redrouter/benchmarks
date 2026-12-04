@@ -2,10 +2,9 @@ import copy
 from datetime import timedelta
 
 import pytest
-
-from redrouter_benchmarks.catalog import Catalog
-from redrouter_benchmarks.clock import iso
-from redrouter_benchmarks.demo import DEMO_NOW
+from provider_bench.catalog import Catalog
+from provider_bench.clock import iso
+from provider_bench.demo import DEMO_NOW
 
 
 @pytest.fixture(scope="session")

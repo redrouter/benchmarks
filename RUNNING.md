@@ -18,7 +18,7 @@ Open `http://localhost:8787`. Demo data goes through the real runner and aggrega
 
 ## Measure providers
 
-Set keys only for the providers you want to measure. Each provider's `api_key_env` in [`catalog/catalog.toml`](catalog/catalog.toml) names its environment variable.
+Set keys only for the providers you want to measure. Each provider's `api_key_env` in [`suites/provider-bench/catalog/catalog.toml`](suites/provider-bench/catalog/catalog.toml) names its environment variable.
 
 ```sh
 uv run redrouter-benchmarks run --region us-east-1 --output out/requests
@@ -63,5 +63,5 @@ The site publishes Red Bench from `site/data/red-bench.json`. Replace that file 
 uv run pytest -q
 uv run ruff check .
 uv run ruff format --check .
-uv run python tests/validate_data.py out/demo
+uv run python suites/provider-bench/tests/validate_data.py out/demo
 ```

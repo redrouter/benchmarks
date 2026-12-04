@@ -5,11 +5,10 @@ import shutil
 import zipfile
 
 import pytest
+from bench_site.site import build_site
 from jsonschema import Draft202012Validator, FormatChecker
-
-from redrouter_benchmarks import external
-from redrouter_benchmarks.catalog import resource
-from redrouter_benchmarks.site import build_site
+from provider_bench import external
+from provider_bench.catalog import resource
 
 
 def test_import_filters_and_preserves_provenance(tmp_path, site_input):

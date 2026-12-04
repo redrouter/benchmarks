@@ -2,9 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
-
-from redrouter_benchmarks.adapters import get_adapter
-from redrouter_benchmarks.adapters.base import (
+from provider_bench.adapters import get_adapter
+from provider_bench.adapters.base import (
     Content,
     Done,
     Finish,

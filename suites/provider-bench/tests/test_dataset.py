@@ -4,9 +4,8 @@ import shutil
 
 import pytest
 import yaml
-
-from redrouter_benchmarks.cli import main
-from redrouter_benchmarks.dataset import export_dataset, route_name
+from bench_site.cli import main
+from provider_bench.dataset import export_dataset, route_name
 
 
 def read_csv(path):

@@ -5,11 +5,10 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from provider_bench.aggregate import aggregate
+from provider_bench.catalog import Catalog, https_url
+from provider_bench.demo import DEGRADING_ROUTE, DEMO_NOW, STALE_ROUTE, demo_data
 from validate_data import validate_data
-
-from redrouter_benchmarks.aggregate import aggregate
-from redrouter_benchmarks.catalog import Catalog, https_url
-from redrouter_benchmarks.demo import DEGRADING_ROUTE, DEMO_NOW, STALE_ROUTE, demo_data
 
 
 @pytest.fixture(scope="module")

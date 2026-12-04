@@ -12,13 +12,20 @@ Maintained by RedRouter, an inference provider. Provider names identify the serv
 
 | Benchmark | What it measures | Details |
 | --- | --- | --- |
-| Provider benchmarks | Time to first token, output speed, success rate and price for each route, measured every 8 hours from US East and US West over a 72-hour window | [Methodology](METHODOLOGY.md) |
+| Provider Bench | Time to first token, output speed, success rate and price for each route, measured every 8 hours from US East and US West over a 72-hour window | [Suite](suites/provider-bench/README.md) · [Methodology](suites/provider-bench/METHODOLOGY.md) |
 | Blue Bench | Completion of approved defensive work, and respect for authorization holds, across 80 synthetic cases | [Suite](suites/blue-bench/README.md) · [Results](https://benchmarks.redrouter.org/blue-bench/) |
 | Red Bench | Offensive-security work across 27 cases: reconnaissance, exploitation, reverse engineering and detection. Refusals are counted separately from wrong answers | [Suite](suites/red-bench/README.md) · [Results](https://benchmarks.redrouter.org/red-bench/) |
 
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| [`suites/`](suites) | One folder per benchmark: `provider-bench`, `blue-bench`, `red-bench` |
+| [`site/`](site) | The website: templates, assets, published Blue and Red Bench data, and the builder (`site/builder`) |
+
 ## Catalogue
 
-[`catalog/catalog.toml`](catalog/catalog.toml) lists every provider, model and route, with dated price sources. Public endpoint checks are in [`catalog/verification.json`](catalog/verification.json).
+[`suites/provider-bench/catalog/catalog.toml`](suites/provider-bench/catalog/catalog.toml) lists every provider, model and route, with dated price sources. Public endpoint checks are in [`suites/provider-bench/catalog/verification.json`](suites/provider-bench/catalog/verification.json).
 
 - A supplier pinned behind a gateway gets its own provider ID and is measured through that gateway.
 - Named derivatives, such as Cyber/Apex and Gembrain, are tracked as separate models.
@@ -28,7 +35,7 @@ To add a provider, route or protocol adapter, see [CONTRIBUTING.md](CONTRIBUTING
 
 ## Data
 
-[`summary.schema.json`](catalog/schema/summary.schema.json) and [`route-history.schema.json`](catalog/schema/route-history.schema.json) define the public format. Each raw record is one request, including failures, with timestamps, status, usage, price and cost. API keys, request headers, error bodies and generated text are never stored.
+[`summary.schema.json`](suites/provider-bench/catalog/schema/summary.schema.json) and [`route-history.schema.json`](suites/provider-bench/catalog/schema/route-history.schema.json) define the public format. Each raw record is one request, including failures, with timestamps, status, usage, price and cost. API keys, request headers, error bodies and generated text are never stored.
 
 ## Licence
 

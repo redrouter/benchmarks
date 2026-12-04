@@ -4,7 +4,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-from redrouter_benchmarks.aggregate import METRICS
+from provider_bench.aggregate import METRICS
 
 IDENTITY_COLUMNS = (
     "route_id",

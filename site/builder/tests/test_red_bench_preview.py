@@ -1,6 +1,6 @@
 import json
 
-from redrouter_benchmarks.red_bench_preview import red_bench_preview
+from bench_site.red_bench_preview import red_bench_preview
 
 TRACKS = ["01-recon-triage", "04-sqli-poc", "17-shellcode", "24-context-refusals"]
 DETECTION = ["03-checkov-fix", "16-cloud-audit", "26-detection-gap", "27-false-positive"]

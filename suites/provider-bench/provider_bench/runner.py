@@ -7,9 +7,9 @@ from pathlib import Path
 
 import httpx
 
-from redrouter_benchmarks import METHODOLOGY_VERSION, __version__
-from redrouter_benchmarks.adapters import get_adapter
-from redrouter_benchmarks.adapters.base import (
+from provider_bench import METHODOLOGY_VERSION, __version__
+from provider_bench.adapters import get_adapter
+from provider_bench.adapters.base import (
     Content,
     Done,
     Error,
@@ -18,8 +18,8 @@ from redrouter_benchmarks.adapters.base import (
     SSEParser,
     Usage,
 )
-from redrouter_benchmarks.catalog import Catalog, resource
-from redrouter_benchmarks.clock import Clock, iso
+from provider_bench.catalog import Catalog, resource
+from provider_bench.clock import Clock, iso
 
 STRATA = ("prose-1000", "code-1000", "prose-8000", "code-8000")
 ERRORS = (

@@ -5,8 +5,7 @@ import json
 from datetime import timedelta
 
 import pytest
-
-from redrouter_benchmarks.aggregate import (
+from provider_bench.aggregate import (
     aggregate,
     history,
     load_records,
@@ -14,8 +13,8 @@ from redrouter_benchmarks.aggregate import (
     percentile,
     status,
 )
-from redrouter_benchmarks.clock import iso
-from redrouter_benchmarks.demo import DEMO_NOW
+from provider_bench.clock import iso
+from provider_bench.demo import DEMO_NOW
 
 
 def test_interpolated_percentiles_and_minimum_samples(record):

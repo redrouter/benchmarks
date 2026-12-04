@@ -5,12 +5,11 @@ from pathlib import Path
 
 import httpx
 import pytest
-
-from redrouter_benchmarks.adapters import registry
-from redrouter_benchmarks.adapters.base import Content, Done, Finish, Usage
-from redrouter_benchmarks.clock import SimulatedClock
-from redrouter_benchmarks.demo import DEMO_NOW, sse
-from redrouter_benchmarks.runner import (
+from provider_bench.adapters import registry
+from provider_bench.adapters.base import Content, Done, Finish, Usage
+from provider_bench.clock import SimulatedClock
+from provider_bench.demo import DEMO_NOW, sse
+from provider_bench.runner import (
     STRATA,
     cost_usd,
     measure,

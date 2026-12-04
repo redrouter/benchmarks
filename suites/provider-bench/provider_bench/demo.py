@@ -8,10 +8,10 @@ from pathlib import Path
 
 import httpx
 
-from redrouter_benchmarks.aggregate import CADENCE_HOURS, REGIONS, aggregate
-from redrouter_benchmarks.catalog import Catalog
-from redrouter_benchmarks.clock import SimulatedClock
-from redrouter_benchmarks.runner import run_suite
+from provider_bench.aggregate import CADENCE_HOURS, REGIONS, aggregate
+from provider_bench.catalog import Catalog
+from provider_bench.clock import SimulatedClock
+from provider_bench.runner import run_suite
 
 DEMO_NOW = datetime(2026, 11, 5, tzinfo=UTC)
 DEGRADING_ROUTE = "nanogpt-heabsy/deepseek-v4.1-flash-1017/uncensored"

@@ -1,6 +1,5 @@
 import pytest
-
-from redrouter_benchmarks.cli import main
+from bench_site.cli import main
 
 
 def test_disabled_route_is_rejected_before_credentials_or_requests(catalog, tmp_path, capsys):
@@ -13,7 +12,7 @@ def test_disabled_route_is_rejected_before_credentials_or_requests(catalog, tmp_
 
 
 def test_only_enabled_routes_with_credentials_are_selected(catalog, monkeypatch, tmp_path):
-    import redrouter_benchmarks.cli as cli
+    import bench_site.cli as cli
 
     for provider in catalog.providers.values():
         monkeypatch.delenv(provider["api_key_env"], raising=False)

@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from redrouter_benchmarks.adapters import registry
+from provider_bench.adapters import registry
 
 SLUG = re.compile(r"[a-z0-9][a-z0-9.-]*\Z")
 MODIFICATIONS = {"none", "abliterated", "uncensored", "heretic"}
@@ -15,7 +15,7 @@ MODIFICATIONS = {"none", "abliterated", "uncensored", "heretic"}
 def resource(name: str) -> Path:
     if name == "schema":
         return resource("catalog") / "schema"
-    checkout = Path(__file__).resolve().parents[2] / name
+    checkout = Path(__file__).resolve().parents[1] / name
     return checkout if checkout.exists() else Path(__file__).parent / f"_{name}"
 
 

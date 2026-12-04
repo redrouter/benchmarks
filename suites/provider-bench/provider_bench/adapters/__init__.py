@@ -2,11 +2,11 @@ from collections.abc import Callable
 from functools import cache
 from importlib.metadata import EntryPoint, entry_points
 
-from redrouter_benchmarks.adapters.anthropic_messages import AnthropicMessages
-from redrouter_benchmarks.adapters.base import Adapter
-from redrouter_benchmarks.adapters.openai_chat import OpenAIChat
+from provider_bench.adapters.anthropic_messages import AnthropicMessages
+from provider_bench.adapters.base import Adapter
+from provider_bench.adapters.openai_chat import OpenAIChat
 
-ENTRY_POINT_GROUP = "redrouter_benchmarks.adapters"
+ENTRY_POINT_GROUP = "provider_bench.adapters"
 
 
 @cache

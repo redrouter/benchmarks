@@ -1,6 +1,6 @@
 import httpx
 
-from redrouter_benchmarks.adapters.base import (
+from provider_bench.adapters.base import (
     Content,
     Done,
     Error,

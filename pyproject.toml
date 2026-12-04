@@ -13,23 +13,24 @@ authors = [{name = "RedRouter", email = "support@redrouter.org"}]
 dependencies = ["httpx>=0.28,<0.29", "jinja2>=3.1,<4", "markdown>=3.7,<4"]
 
 [project.scripts]
-redrouter-benchmarks = "redrouter_benchmarks.cli:main"
+redrouter-benchmarks = "bench_site.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8.3,<10", "jsonschema[format]>=4.23,<5", "ruff>=0.9,<1", "pyyaml>=6,<7"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/suites"]
+exclude = ["/suites/blue-bench", "/suites/red-bench"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/redrouter_benchmarks"]
+packages = ["suites/provider-bench/provider_bench", "site/builder/bench_site"]
 
 [tool.hatch.build.targets.wheel.force-include]
-catalog = "redrouter_benchmarks/_catalog"
-prompts = "redrouter_benchmarks/_prompts"
-site = "redrouter_benchmarks/_site"
-"METHODOLOGY.md" = "redrouter_benchmarks/_METHODOLOGY.md"
-LICENSE = "redrouter_benchmarks/_LICENSE"
+"suites/provider-bench/catalog" = "provider_bench/_catalog"
+"suites/provider-bench/prompts" = "provider_bench/_prompts"
+"suites/provider-bench/METHODOLOGY.md" = "provider_bench/_METHODOLOGY.md"
+"site/templates" = "bench_site/_site/templates"
+"site/assets" = "bench_site/_site/assets"
+"site/data" = "bench_site/_site/data"
 
 [tool.ruff]
 target-version = "py312"
@@ -40,8 +41,8 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 # Collected-source excerpts are not whole modules.
-"tasks/*/artifacts/*.py" = ["F821", "E501"]
 "suites/red-bench/tasks/*/artifacts/*.py" = ["F821", "E501"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "suites/red-bench"]
+testpaths = ["suites/provider-bench/tests", "site/builder/tests", "suites/red-bench"]
+pythonpath = ["suites/provider-bench/tests"]

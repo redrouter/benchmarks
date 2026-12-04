@@ -15,12 +15,13 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
+from provider_bench.aggregate import CADENCE_HOURS
+from provider_bench.catalog import resource
+from provider_bench.external import EPOCH, licence_label, load_external
 
-from redrouter_benchmarks.aggregate import CADENCE_HOURS
-from redrouter_benchmarks.badges import write_badges
-from redrouter_benchmarks.catalog import resource
-from redrouter_benchmarks.external import EPOCH, licence_label, load_external
-from redrouter_benchmarks.red_bench_preview import red_bench_preview
+from bench_site import SITE
+from bench_site.badges import write_badges
+from bench_site.red_bench_preview import red_bench_preview
 
 SITE_URL = "https://benchmarks.redrouter.org"
 SITE_NAME = "Abliterated Benchmarks by RedRouter"
@@ -620,7 +621,7 @@ def write_assets(
 
 
 def blue_bench_results() -> dict:
-    results = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
+    results = json.loads((SITE / "data" / "blue-bench-matched.json").read_text())
     approved_weight = 80
     held_weight = 100 - approved_weight
     model_providers = {"openai": "OpenAI", "deepseek": "DeepSeek", "zai": "Z.ai"}
@@ -659,16 +660,16 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         or data_dir.is_relative_to(output_dir)
     ):
         raise ValueError("Data and output directories must not overlap")
-    red_preview = red_bench_preview(resource("site") / "data" / "red-bench.json")
+    red_preview = red_bench_preview(SITE / "data" / "red-bench.json")
     methodology = resource("METHODOLOGY.md")
     if not methodology.is_file():
         raise FileNotFoundError(f"Methodology is required to build the site: {methodology}")
     summary = json.loads((data_dir / "summary.json").read_text())
     external = load_external(data_dir / "external.json")
-    further_reading = json.loads((resource("site") / "data" / "further-reading.json").read_text())
+    further_reading = json.loads((SITE / "data" / "further-reading.json").read_text())
     if summary["schema_version"] != 1:
         raise ValueError("Unsupported summary schema_version")
-    assets = resource("site") / "assets"
+    assets = SITE / "assets"
 
     def logo_for(provider, key="logo"):
         path = assets / "providers" / Path(provider[key]).name
@@ -743,9 +744,9 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
     write_badges(summary, output_dir, (assets / "tokens.css").read_text())
     shutil.copytree(data_dir, output_dir / "data", dirs_exist_ok=True)
     shutil.copytree(resource("schema"), output_dir / "data" / "schema", dirs_exist_ok=True)
-    shutil.copy2(resource("site") / "data" / "LICENSE.txt", output_dir / "data" / "LICENSE.txt")
+    shutil.copy2(SITE / "data" / "LICENSE.txt", output_dir / "data" / "LICENSE.txt")
     env = Environment(
-        loader=FileSystemLoader(resource("site") / "templates"),
+        loader=FileSystemLoader(SITE / "templates"),
         autoescape=select_autoescape(),
     )
     env.filters.update(
@@ -884,7 +885,7 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
             markdown.markdown(methodology.read_text(), extensions=["tables", "fenced_code", "toc"])
         ),
     )
-    article = json.loads((resource("site") / "data" / "abliteration.json").read_text())
+    article = json.loads((SITE / "data" / "abliteration.json").read_text())
     render(
         "what-is-abliteration/index.html",
         "abliteration.html",

@@ -3,11 +3,11 @@ import asyncio
 import os
 from pathlib import Path
 
-from redrouter_benchmarks.aggregate import REGIONS, aggregate
-from redrouter_benchmarks.catalog import Catalog
-from redrouter_benchmarks.clock import parse_time
-from redrouter_benchmarks.demo import demo_data
-from redrouter_benchmarks.runner import run_suite
+from provider_bench.aggregate import REGIONS, aggregate
+from provider_bench.catalog import Catalog
+from provider_bench.clock import parse_time
+from provider_bench.demo import demo_data
+from provider_bench.runner import run_suite
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -73,19 +73,19 @@ def main(argv: list[str] | None = None) -> None:
             result = asyncio.run(demo_data(args.output, args.days, args.seed))
             print(f"Demo data: {len(result['routes'])} routes, {args.days} days, seed {args.seed}")
         elif args.command == "fetch-external":
-            from redrouter_benchmarks.external import fetch_external
+            from provider_bench.external import fetch_external
 
             fetch_external(args.output, args.zip)
         elif args.command == "build-site":
-            from redrouter_benchmarks.site import build_site
+            from bench_site.site import build_site
 
             build_site(args.data, args.output)
         elif args.command == "export-dataset":
-            from redrouter_benchmarks.dataset import export_dataset
+            from provider_bench.dataset import export_dataset
 
             export_dataset(args.data, args.output)
         elif args.command == "serve":
-            from redrouter_benchmarks.site import serve
+            from bench_site.site import serve
 
             serve(args.dist, args.port)
     except (ValueError, FileNotFoundError, FileExistsError) as exc:

@@ -7,10 +7,10 @@ from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from redrouter_benchmarks import METHODOLOGY_VERSION
-from redrouter_benchmarks.catalog import Catalog
-from redrouter_benchmarks.clock import iso, parse_time
-from redrouter_benchmarks.runner import ERRORS, sample_metrics
+from provider_bench import METHODOLOGY_VERSION
+from provider_bench.catalog import Catalog
+from provider_bench.clock import iso, parse_time
+from provider_bench.runner import ERRORS, sample_metrics
 
 WINDOW_HOURS = 72
 CADENCE_HOURS = 8

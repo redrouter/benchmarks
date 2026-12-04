@@ -13,9 +13,8 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 import pytest
+from bench_site.site import SiteHandler, build_site, serve, write_assets
 from validate_data import validate_data
-
-from redrouter_benchmarks.site import SiteHandler, build_site, serve, write_assets
 
 
 def benchmark_pages(root):
@@ -147,14 +146,14 @@ def test_red_bench_is_always_published(site_input, tmp_path):
 
 
 def test_blue_bench_matched_roster(site_input, tmp_path):
-    from redrouter_benchmarks.catalog import resource
+    from bench_site import SITE
 
     build_site(site_input, tmp_path)
     blue = tmp_path / "blue-bench"
     home = (tmp_path / "index.html").read_text()
     landing = (blue / "index.html").read_text()
     method = (blue / "methodology" / "index.html").read_text()
-    data = json.loads((resource("site") / "data" / "blue-bench-matched.json").read_text())
+    data = json.loads((SITE / "data" / "blue-bench-matched.json").read_text())
     nav = re.search(r'<nav aria-label="Main navigation">(.*?)</nav>', home)[1]
     assert re.findall(r'<a href="([^"]+)"', nav)[:2] == ["/", "/blue-bench/"]
     preview = re.search(r'<section class="bench-preview".*?</section>', home, re.S)[0]
@@ -358,8 +357,8 @@ def test_provider_and_route_badges(site_input, tmp_path):
 
 
 def test_badges_choose_fastest_eligible_route(site_input, tmp_path):
-    from redrouter_benchmarks.badges import write_badges
-    from redrouter_benchmarks.catalog import resource
+    from bench_site import SITE
+    from bench_site.badges import write_badges
 
     summary = json.loads((site_input / "summary.json").read_text())
     route = deepcopy(summary["routes"][0])
@@ -371,7 +370,7 @@ def test_badges_choose_fastest_eligible_route(site_input, tmp_path):
     duplicate["status"] = "insufficient_data"
     duplicate["metrics"]["all"]["output_tokens_per_second"]["p50"] = 999
     summary["routes"].append(duplicate)
-    write_badges(summary, tmp_path, (resource("site") / "assets/tokens.css").read_text())
+    write_badges(summary, tmp_path, (SITE / "assets/tokens.css").read_text())
     for path in ("refuseless.svg", "refuseless/another-model.svg"):
         assert "248 tok/s · 99.6% up" in (tmp_path / "badges" / path).read_text()
     assert "85 tok/s" in (tmp_path / "badges/refuseless/deepseek-v4.1-flash-1017.svg").read_text()
@@ -382,8 +381,8 @@ def test_badges_choose_fastest_eligible_route(site_input, tmp_path):
     ["requests", "successes", "speed", "rate", "stale", "window", "routes"],
 )
 def test_badges_without_recent_data(site_input, tmp_path, missing):
-    from redrouter_benchmarks.badges import write_badges
-    from redrouter_benchmarks.catalog import resource
+    from bench_site import SITE
+    from bench_site.badges import write_badges
 
     summary = json.loads((site_input / "summary.json").read_text())
     for route in summary["routes"]:
@@ -400,7 +399,7 @@ def test_badges_without_recent_data(site_input, tmp_path, missing):
         summary["window_hours"] = 24
     if missing == "routes":
         summary["routes"] = []
-    write_badges(summary, tmp_path, (resource("site") / "assets/tokens.css").read_text())
+    write_badges(summary, tmp_path, (SITE / "assets/tokens.css").read_text())
     for provider in summary["providers"]:
         assert (tmp_path / "badges" / f"{provider['id']}.svg").is_file()
     for path in (tmp_path / "badges").rglob("*.svg"):

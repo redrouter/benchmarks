@@ -11,8 +11,8 @@ from pathlib import Path
 
 import httpx
 
-from redrouter_benchmarks import __version__
-from redrouter_benchmarks.catalog import https_url, resource
+from provider_bench import __version__
+from provider_bench.catalog import https_url, resource
 
 EPOCH = "https://epoch.ai/benchmarks"
 ZIP_URL = "https://epoch.ai/data/benchmark_data.zip"

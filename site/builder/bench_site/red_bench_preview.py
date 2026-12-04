@@ -5,8 +5,9 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from redrouter_benchmarks.catalog import resource
-from redrouter_benchmarks.clock import parse_time
+from provider_bench.clock import parse_time
+
+from bench_site import SITE
 
 ROLE_LABELS = {"gpt": "GPT", "open": "Open model", "abliterated": "Abliterated", "red": "RedRouter"}
 OUTCOME_LABELS = {
@@ -78,7 +79,7 @@ def _model_logo(deployment):
     if isinstance(model, str) and "/" in model:
         creator = re.sub(r"[^a-z0-9]", "", model.split("/", 1)[0].lower())
         logo = f"{creator}.svg"
-        if (resource("site") / "assets" / "models" / logo).is_file():
+        if (SITE / "assets" / "models" / logo).is_file():
             return f"/assets/models/{logo}"
     return None
 
