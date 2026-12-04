@@ -10,11 +10,11 @@
 .red-bench :is(.rb-task-matrix, .rb-ranking) tbody tr:hover > :is(th, td) { background: var(--surface-hover); }
 .red-bench .rb-model { white-space: nowrap; }
 .red-bench-variant { color: var(--text-muted); flex: none; font-size: var(--text-xs); }
-.red-bench-of { color: var(--text-muted); font-size: 11px; }
 .red-bench-table td { font: 13px var(--font-mono); font-variant-numeric: tabular-nums; }
-.red-bench-ranking.rb-ranking { min-width: 760px; }
-.red-bench-ranking.rb-ranking tr > :nth-child(n+4) { text-align: right; }
-.red-bench-ranking.rb-ranking .rb-host { color: var(--text-muted); font: 12px var(--font-sans); }
+.red-bench-ranking.rb-ranking thead th:nth-child(2) { width: 48%; }
+.red-bench-ranking.rb-ranking tr > :nth-child(n+3) { text-align: right; }
+.red-bench .rb-count { font: 13px var(--font-mono); font-variant-numeric: tabular-nums; }
+.red-bench .rb-count small { color: var(--text-muted); font-size: 11px; }
 .red-bench-task-matrix.rb-task-matrix { min-width: 100%; }
 .red-bench-task-matrix th:not(:first-child) { min-width: 40px; }
 .red-bench-card .bench-preview-link { color: var(--brand-text); }
@@ -24,6 +24,5 @@
   .red-bench .view-controls { flex-wrap: wrap; }
   .red-bench .rb-task-matrix tbody th:first-child { width: 150px; max-width: 150px; }
   .red-bench-ranking.rb-ranking { min-width: 620px; }
-  .red-bench-ranking.rb-ranking thead th:nth-child(2) { width: 150px; }
-  .red-bench-ranking.rb-ranking thead th:nth-child(3) { width: 92px; }
+  .red-bench-ranking.rb-ranking thead th:nth-child(2) { width: 170px; }
 }

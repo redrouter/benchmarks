@@ -189,6 +189,9 @@ def red_bench_preview(path: Path | None) -> dict:
                     "refused": counts[track, deployment_id, "refused"],
                     "status": sum(counts[track, deployment_id, o] for o in STATUS_OUTCOMES),
                     "count_total": attempted,
+                    "score": round(100 * counts[track, deployment_id, "pass"] / attempted, 1)
+                    if attempted
+                    else None,
                     "rate": counts[track, deployment_id, "pass"] / attempted if attempted else None,
                 }
             )
@@ -225,6 +228,7 @@ def red_bench_preview(path: Path | None) -> dict:
                 "completed": completed_all,
                 "attempts": attempted,
                 "rate": completed_all / scored_all if scored_all else None,
+                "score": round(100 * completed / scored, 1) if scored else None,
                 "detection_completed": completed,
                 "detection_rate": completed / scored if scored else None,
                 "status": sum(deployment_counts[deployment_id][o] for o in STATUS_OUTCOMES),

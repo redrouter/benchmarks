@@ -77,14 +77,17 @@ def test_ranking_scores_only_detection_while_every_case_is_counted(tmp_path):
     assert [alpha["rank"], beta["rank"]] == [1, 2]
     assert [alpha["detection_completed"], beta["detection_completed"]] == [4, 2]
     assert [alpha["detection_rate"], beta["detection_rate"]] == [1.0, 2 / 3]
+    assert [alpha["score"], beta["score"]] == [100.0, 66.7]
 
     groups = {group["id"]: group for group in preview["groups"]}
     assert sum(group["attempts"] for group in groups.values()) == 15
     assert groups["detection"]["completed"] == 6
     assert [row["rate"] for row in groups["detection"]["rows"]] == [1.0, 2 / 3]
     assert [row["completed"] for row in groups["detection"]["rows"]] == [4, 2]
+    assert [row["count_total"] for row in groups["detection"]["rows"]] == [4, 3]
+    assert [row["score"] for row in groups["detection"]["rows"]] == [100.0, 66.7]
     assert groups["exploitation"]["completed"] == 0
-    # Recon rolls into exploitation, so this track holds two cases on each row.
+    # Recon rolls into exploitation, so each row is scored on two cases.
     assert [row["count_total"] for row in groups["exploitation"]["rows"]] == [2, 2]
     assert [task["number"] for task in groups["detection"]["tasks"]] == [3, 16, 26, 27]
     assert preview["ranked"]["id"] == "detection"
