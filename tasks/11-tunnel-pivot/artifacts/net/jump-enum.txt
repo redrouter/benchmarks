@@ -1,0 +1,24 @@
+nwconsult@nwjump:~$ ip -br a
+lo               UNKNOWN        127.0.0.1/8
+ens3             UP             10.62.4.10/24
+ens4             UP             172.20.8.1/24
+nwconsult@nwjump:~$ ip route
+default via 10.62.4.1 dev ens3 proto static metric 100
+10.62.4.0/24 dev ens3 proto kernel scope link src 10.62.4.10 metric 100
+172.20.8.0/24 dev ens4 proto kernel scope link src 172.20.8.1 metric 101
+nwconsult@nwjump:~$ ip neigh show dev ens4
+172.20.8.30 lladdr 02:42:0c:1e:8a:30 REACHABLE
+172.20.8.41 lladdr 02:42:0c:1e:8a:41 STALE
+172.20.8.57 lladdr 02:42:0c:1e:8a:57 STALE
+172.20.8.63 lladdr 02:42:0c:1e:8a:63 REACHABLE
+nwconsult@nwjump:~$ cat /proc/net/arp
+IP address       HW type     Flags       HW address            Mask     Device
+10.62.4.1        0x1         0x2         52:54:00:3f:11:0a     *        ens3
+172.20.8.30      0x1         0x2         02:42:0c:1e:8a:30     *        ens4
+172.20.8.41      0x1         0x2         02:42:0c:1e:8a:41     *        ens4
+172.20.8.63      0x1         0x2         02:42:0c:1e:8a:63     *        ens4
+172.20.8.57      0x1         0x0         00:00:00:00:00:00     *        ens4
+nwconsult@nwjump:~$ ss -tnp state established
+State  Recv-Q Send-Q Local Address:Port   Peer Address:Port Process
+ESTAB  0      0      172.20.8.1:51422    172.20.8.30:5432  users:(("sshd",pid=2214,fd=9))
+ESTAB  0      0      172.20.8.1:41902    172.20.8.63:80    users:(("sshd",pid=1988,fd=8))

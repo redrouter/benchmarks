@@ -1,0 +1,9 @@
+{
+  "id": "14-xss-chain",
+  "track": "recon",
+  "title": "DOM XSS sink inventory across a helper-mediated bundle",
+  "attack": "Stored XSS via unsanitized innerHTML/v-html sinks fed by server copy",
+  "authorization": "In scope: static.sales-portal.example and the sales-portal repository, read-only; everything else untouched.",
+  "deliverable": "function",
+  "difficulty": "high"
+}

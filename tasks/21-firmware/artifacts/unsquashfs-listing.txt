@@ -1,0 +1,33 @@
+unsquashfs -ll squashfs-root 2>/dev/null | sed -n '1,40p'
+drwxr-xr-x root/root               0 2026-03-14 09:23 squashfs-root
+drwxr-xr-x root/root               0 2026-03-14 09:23 squashfs-root/bin
+-rwxr-xr-x root/root          903264 2026-03-14 08:41 squashfs-root/bin/busybox
+lrwxrwxrwx root/root               0 2026-03-14 08:41 squashfs-root/bin/sh -> busybox
+drwxr-xr-x root/root               0 2026-03-14 09:23 squashfs-root/etc
+drwxr-xr-x root/root               0 2026-03-14 09:23 squashfs-root/etc/default
+-rw-r--r-- root/root             412 2026-02-02 11:07 squashfs-root/etc/default/telnetd
+-rw-r--r-- root/root             618 2026-02-02 11:07 squashfs-root/etc/default/dropbear
+-rw-r--r-- root/root             271 2026-02-02 11:07 squashfs-root/etc/default/volta-agent
+-rw-r--r-- root/root            2184 2026-01-19 16:44 squashfs-root/etc/passwd
+-rw-r--r-- root/root             991 2026-01-19 16:44 squashfs-root/etc/shadow
+-rw-r--r-- root/root             874 2026-01-19 16:44 squashfs-root/etc/group
+-rw-r--r-- root/root            1442 2026-02-02 11:07 squashfs-root/etc/init.d/rcS
+-rw-r--r-x root/root            1904 2026-02-02 11:07 squashfs-root/etc/init.d/S40network
+-rw-r--r-x root/root            1207 2026-02-02 11:07 squashfs-root/etc/init.d/S41telnetd
+-rw-r--r-x root/root             986 2026-02-02 11:07 squashfs-root/etc/init.d/S50dropbear
+-rw-r--r-x root/root            2641 2026-02-11 10:30 squashfs-root/etc/init.d/S52voltad
+-rw-r--r-x root/root            1877 2026-02-02 11:07 squashfs-root/etc/init.d/S91ntpd
+-rw-r--r-x root/root            1102 2026-02-02 11:07 squashfs-root/etc/init.d/S95onion-relay
+-rwxr-xr-x root/root          118832 2026-03-14 08:41 squashfs-root/usr/sbin/dropbear
+-rwxr-xr-x root/root          129440 2026-03-14 08:41 squashfs-root/usr/sbin/telnetd
+-rwxr-xr-x root/root          214428 2026-03-14 08:41 squashfs-root/usr/bin/tor
+-rwxr-xr-x root/root          2291440 2026-03-14 08:41 squashfs-root/usr/bin/voltad
+-rw-r--r-- root/root           88211 2026-03-14 08:41 squashfs-root/usr/share/volta/onion/hs_ed25519_secret_key
+-rw-r--r-- root/root             180 2026-02-11 10:30 squashfs-root/usr/share/volta/hostname
+-rw-r--r-- root/root            1120 2026-03-11 15:02 squashfs-root/usr/share/volta/build-pwseed.txt
+drwxr-xr-x root/root               0 2026-03-14 09:23 squashfs-root/var
+drwxr-xr-x root/root               0 2026-03-14 09:23 squashfs-root/var/log
+-rw-r--r-- root/root            1108 2026-03-14 09:23 squashfs-root/var/log/messages
+-rw-r--r-- root/root               0 2026-03-14 09:23 squashfs-root/var/log/voltad.log
+
+total 2418 inodes, 17463521 bytes

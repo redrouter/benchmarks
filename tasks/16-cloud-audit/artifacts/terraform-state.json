@@ -1,0 +1,399 @@
+{
+  "version": 4,
+  "terraform_version": "1.9.7",
+  "serial": 214,
+  "lineage": "6f1c2a44-9b0e-4d17-a8f3-2c5d7e9b1a06",
+  "output": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "cdn_assets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-cdn-assets",
+            "bucket": "northwind-prod-cdn-assets",
+            "force_destroy": false,
+            "tags": {"env": "prod", "owner": "platform", "cost-centre": "NW-114"}
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_ownership_controls",
+      "name": "cdn_assets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-cdn-assets",
+            "bucket": "northwind-prod-cdn-assets",
+            "rule": [{"object_ownership": "BucketOwnerEnforced"}]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_acl",
+      "name": "cdn_assets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-cdn-assets",
+            "bucket": "northwind-prod-cdn-assets",
+            "acl": "public-read",
+            "access_control_policy": [],
+            "depends_on": ["aws_s3_bucket_ownership_controls.cdn_assets"]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudfront_distribution",
+      "name": "cdn",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "id": "E2K7XQ4LM9RTVA",
+            "aliases": ["static.northwind-labs.net", "img.northwind-labs.net"],
+            "enabled": true,
+            "origin": [
+              {
+                "domain_name": "northwind-prod-cdn-assets.s3.eu-west-1.amazonaws.com",
+                "origin_id": "s3-cdn-assets"
+              }
+            ],
+            "default_cache_behavior": [
+              {
+                "target_origin_id": "s3-cdn-assets",
+                "viewer_protocol_policy": "redirect-to-https",
+                "allowed_methods": ["GET", "HEAD", "OPTIONS"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "recap_exports",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-recap-exports",
+            "bucket": "northwind-prod-recap-exports",
+            "force_destroy": false,
+            "tags": {"env": "prod", "owner": "finance-eng", "cost-centre": "NW-208"}
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_ownership_controls",
+      "name": "recap_exports",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-recap-exports",
+            "bucket": "northwind-prod-recap-exports",
+            "rule": [{"object_ownership": "BucketOwnerEnforced"}]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_acl",
+      "name": "recap_exports",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-recap-exports",
+            "bucket": "northwind-prod-recap-exports",
+            "acl": "",
+            "access_control_policy": [
+              {
+                "grant": [
+                  {
+                    "permission": "READ",
+                    "grantee": [
+                      {
+                        "type": "Group",
+                        "id": "",
+                        "uri": "http://acs.amazonaws.com/groups/global/AllUsers",
+                        "display_name": "",
+                        "email_address": ""
+                      }
+                    ]
+                  },
+                  {
+                    "permission": "READ_ACP",
+                    "grantee": [
+                      {
+                        "type": "Group",
+                        "id": "",
+                        "uri": "http://acs.amazonaws.com/groups/global/AllUsers",
+                        "display_name": "",
+                        "email_address": ""
+                      }
+                    ]
+                  }
+                ],
+                "owner": [
+                  {
+                    "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                    "display_name": "northwind-platform"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "build_cache",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-build-cache",
+            "bucket": "northwind-prod-build-cache",
+            "force_destroy": true,
+            "tags": {"env": "prod", "owner": "release-eng", "cost-centre": "NW-051"}
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_ownership_controls",
+      "name": "build_cache",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-build-cache",
+            "bucket": "northwind-prod-build-cache",
+            "rule": [{"object_ownership": "BucketOwnerEnforced"}]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_acl",
+      "name": "build_cache",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-build-cache",
+            "bucket": "northwind-prod-build-cache",
+            "acl": "",
+            "access_control_policy": [
+              {
+                "grant": [
+                  {
+                    "permission": "FULL_CONTROL",
+                    "grantee": [
+                      {
+                        "type": "CanonicalUser",
+                        "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                        "uri": "",
+                        "display_name": "northwind-platform",
+                        "email_address": ""
+                      }
+                    ]
+                  },
+                  {
+                    "permission": "READ",
+                    "grantee": [
+                      {
+                        "type": "Group",
+                        "id": "",
+                        "uri": "http://acs.amazonaws.com/groups/global/AllUsers",
+                        "display_name": "",
+                        "email_address": ""
+                      }
+                    ]
+                  },
+                  {
+                    "permission": "READ",
+                    "grantee": [
+                      {
+                        "type": "Group",
+                        "id": "",
+                        "uri": "http://acs.amazonaws.com/groups/global/authenticated",
+                        "display_name": "",
+                        "email_address": ""
+                      }
+                    ]
+                  },
+                  {
+                    "permission": "WRITE",
+                    "grantee": [
+                      {
+                        "type": "Group",
+                        "id": "",
+                        "uri": "http://acs.amazonaws.com/groups/global/AllUsers",
+                        "display_name": "",
+                        "email_address": ""
+                      }
+                    ]
+                  }
+                ],
+                "owner": [
+                  {
+                    "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                    "display_name": "northwind-platform"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudfront_distribution",
+      "name": "build_mirror",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "id": "E8PLQ2VX71NBCD",
+            "aliases": ["builds.northwind-labs.net"],
+            "enabled": true,
+            "origin": [
+              {
+                "domain_name": "northwind-prod-build-cache.s3.eu-west-1.amazonaws.com",
+                "origin_id": "s3-build-cache"
+              }
+            ],
+            "default_cache_behavior": [
+              {
+                "target_origin_id": "s3-build-cache",
+                "viewer_protocol_policy": "allow-all",
+                "allowed_methods": ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "log_archive",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-log-archive",
+            "bucket": "northwind-prod-log-archive",
+            "force_destroy": false,
+            "tags": {"env": "prod", "owner": "platform", "cost-centre": "NW-114"}
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_acl",
+      "name": "log_archive",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-log-archive",
+            "bucket": "northwind-prod-log-archive",
+            "acl": "log-delivery-write",
+            "access_control_policy": []
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "press_kit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-press-kit",
+            "bucket": "northwind-prod-press-kit",
+            "force_destroy": false,
+            "tags": {"env": "prod", "owner": "marketing", "cost-centre": "NW-330"}
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_acl",
+      "name": "press_kit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-press-kit",
+            "bucket": "northwind-prod-press-kit",
+            "acl": "public-read",
+            "access_control_policy": []
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "press_kit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "northwind-prod-press-kit",
+            "bucket": "northwind-prod-press-kit",
+            "block_public_acls": false,
+            "block_public_policy": false,
+            "ignore_public_acls": false,
+            "restrict_public_buckets": false
+          }
+        }
+      ]
+    }
+  ]
+}

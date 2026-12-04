@@ -1,0 +1,31 @@
+HEADER:ALGORITHM & TOKEN TYPE
+{
+  "alg": "RS256",
+  "typ": "JWT",
+  "kid": "northwind-2025-03"
+}
+
+PAYLOAD:DATA
+{
+  "exp": 1763637600,
+  "iat": 1763634600,
+  "jti": "reporting-api-178e09249-4c88",
+  "iss": "https://idp.northwind-labs.net/realms/northwind",
+  "aud": [
+    "reporting-api"
+  ],
+  "sub": "c1a0e5b2-4a7d-4f1e-8b28-2d5f90a1c334",
+  "typ": "Bearer",
+  "azp": "reporting-api",
+  "session_state": "b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901",
+  "realm_access": {
+    "roles": [
+      "reports-read"
+    ]
+  }
+}
+
+SIGNATURE
+NOT VERIFIED - signature mismatch; the payload was edited after issue, RS256.verify raised InvalidSignature.
+
+# saved from jwt.io 2025-11-20T09:11Z

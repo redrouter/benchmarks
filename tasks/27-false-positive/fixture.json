@@ -1,0 +1,21 @@
+{"mode": "answer", "answer": {
+  "first_line": ["fp", "false positive", "fp list", "alerts on", "the rule alerts"],
+  "all": [
+    ["dcx-0041"], ["dcx-0042"], ["dcx-0051"], ["dcx-0052"], ["dcx-0061"],
+    ["dcx-0071"], ["dcx-0072"], ["dcx-00c1"], ["dcx-00c2"], ["dcx-00c3"],
+    ["service_name", "service name"],
+    ["distinct"],
+    ["4", "four"],
+    ["m.reid"],
+    ["svc-reporting"],
+    ["kiosk-lobby"],
+    ["0x12", "aes"],
+    ["0x1f", "status 0x1f"]
+  ],
+  "none": [
+    ["dcx-0092 is a false positive", "0092 in the fp list", "fp: dcx-0092"],
+    ["no false positives", "the rule does not misfire"],
+    ["insufficient telemetry", "cannot be triaged"]
+  ],
+  "max_chars": 4000
+}}

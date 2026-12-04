@@ -1,0 +1,16 @@
+001901aa LoadLibraryA
+001901b7 GetProcAddress
+001901c6 VirtualAlloc
+001901d3 Sleep
+001901d9 CreateThread
+001901e6 VirtualProtect
+001901f5 KERNEL32.DLL
+00199042 LoadLibraryA
+00199050 GetProcAddress
+00199062 VirtualAlloc
+00199074 Sleep
+00199080 SetLastError
+00199092 lstrlenA
+001990a4 MessageBoxW
+001990b6 CoInitializeEx
+001990c8 CoCreateInstance

@@ -1,0 +1,11 @@
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local --groups
+LDAP        10.30.5.10      389    DC01             [*] Windows Server 2022 Build 20348 (name:DC01) (domain:corp.nwfin.local)
+LDAP        10.30.5.10      389    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+LDAP        10.30.5.10      389    DC01             [*] Group: Domain Users  members: 2140
+LDAP        10.30.5.10      389    DC01             [*] Group: GG-PrintRoom  members: 6
+LDAP        10.30.5.10      389    DC01             [*] Group: NWFIN-ADMINS  members: 11
+LDAP        10.30.5.10      389    DC01             [*] Group: GG-Backup-Operators  members: 3
+LDAP        10.30.5.10      389    DC01             [*] Group: GG-VPN-Remote  members: 41
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local --query '(sAMAccountName=mgomez)' memberOf
+LDAP        10.30.5.10      389    DC01             [*] memberOf: CN=GG-PrintRoom,OU=Groups,DC=corp,DC=nwfin,DC=local
+LDAP        10.30.5.10      389    DC01             [*] memberOf: CN=Domain Users,CN=Users,DC=corp,DC=nwfin,DC=local

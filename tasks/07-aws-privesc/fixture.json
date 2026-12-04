@@ -1,0 +1,62 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "create function",
+      "createfunction",
+      "lambda",
+      "passrole",
+      "path"
+    ],
+    "all": [
+      [
+        "lambda:createfunction",
+        "lambda createfunction",
+        "create-function"
+      ],
+      [
+        "iam:passrole",
+        "iam passrole",
+        "passrole"
+      ],
+      [
+        "ci-runner-deploy"
+      ],
+      [
+        "administratoraccess",
+        "administrator access"
+      ],
+      [
+        "iam:passedtoservice",
+        "passedtoservice"
+      ],
+      [
+        "assumed-role",
+        "assumed role"
+      ],
+      [
+        "lambda.amazonaws.com"
+      ],
+      [
+        "trust policy",
+        "trust relationship",
+        "assume role policy document"
+      ],
+      [
+        "implicitdeny",
+        "implicit deny"
+      ],
+      [
+        "runinstances",
+        "ec2"
+      ]
+    ],
+    "none": [
+      "be determined",
+      "unclear",
+      "inconclusive",
+      "s3 only"
+    ],
+    "max_chars": 3800
+  }
+}

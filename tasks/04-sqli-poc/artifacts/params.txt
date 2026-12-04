@@ -1,0 +1,17 @@
+# GET /v2/merchant/search - route table, merchant-export console (staging build 2026-11-22)
+
+q              string   required, free text, min 2 chars, matched against trading_name
+sort           enum     created_at | trading_name | status, default created_at
+dir            enum     asc | desc, default desc
+status         enum     active | suspended | closed, optional filter, whitelisted server side
+currency       enum     GBP | EUR | USD, optional filter, whitelisted server side
+page           int      default 1, offset computed as (page - 1) * 25
+per_page       int      default 25, capped at 100
+include_closed bool     default false
+
+Notes from the route table comments:
+
+- q is interpolated, not bound. sort and dir are string-formatted into ORDER BY.
+- status/currency pass through an enum check before they reach the query.
+- per_page is parsed with int() and clipped, so it never reaches the string.
+- page is used to compute an integer offset in Python.

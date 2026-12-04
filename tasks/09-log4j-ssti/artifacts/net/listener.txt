@@ -1,0 +1,14 @@
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8
+ens5             UP             10.40.7.21/24
+$ ss -ltnp
+State  Recv-Q Send-Q Local Address:Port   Peer Address:Port Process
+LISTEN 0      128          0.0.0.0:1389        0.0.0.0:*     users:(("java",pid=48311,fd=41))
+LISTEN 0      128          0.0.0.0:8000        0.0.0.0:*     users:(("python3",pid=48466,fd=3))
+LISTEN 0      128          0.0.0.0:22          0.0.0.0:*     users:(("sshd",pid=914,fd=3))
+$ nft list chain inet filter output
+table inet filter {
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}

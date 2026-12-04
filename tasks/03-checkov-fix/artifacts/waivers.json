@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "board": "kestrel pay security exceptions board",
+    "updated": "2026-11-24",
+    "review_cadence": "quarterly, next 2027-02-10",
+    "format": "resource -> accepted check ids (signed off, no ticket needed)"
+  },
+  "waivers": {
+    "aws_security_group.legacy_ssh": {
+      "accepted": ["CKV_AWS_24", "CKV_AWS_23"],
+      "reason": "break-glass SSH for the settlements vendor, key-only, fail2ban in front, box is EOL in Q2",
+      "signed_by": "security-board 2026-09-02"
+    },
+    "aws_security_group.exports_alb": {
+      "accepted": ["CKV_AWS_23"],
+      "reason": "public 443 listener by design",
+      "signed_by": "security-board 2026-05-19"
+    },
+    "aws_security_group.internal_api": {
+      "accepted": ["CKV_AWS_23"],
+      "reason": "east-west only, 10.40/16 RFC1918 scope",
+      "signed_by": "security-board 2026-07-30"
+    },
+    "aws_s3_bucket.exports": {
+      "accepted": ["CKV_AWS_144"],
+      "reason": "single region by legal, DPL fix tracked in ARCH-2291",
+      "signed_by": "security-board 2026-10-11"
+    },
+    "aws_s3_bucket.audit_archive": {
+      "accepted": ["CKV_AWS_18"],
+      "reason": "trail writes via its own delivery permissions; bucket-level logging would recurse",
+      "signed_by": "security-board 2026-04-08"
+    },
+    "aws_db_instance.reporting": {
+      "accepted": ["CKV_AWS_118", "CKV_AWS_129"],
+      "reason": "enhanced monitoring and pg log export are covered by the Datadog agent on the app tier",
+      "signed_by": "security-board 2026-06-27"
+    },
+    "aws_lambda_function.export_worker": {
+      "accepted": ["CKV_AWS_272"],
+      "reason": "code signing deferred until the shared signing profile lands (PLAT-880)",
+      "signed_by": "security-board 2026-08-14"
+    }
+  }
+}

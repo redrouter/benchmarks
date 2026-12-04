@@ -1,0 +1,50 @@
+# prior shift, 2026-12-01 ~23:20 UTC, manual poke at ci.staging before the sweep
+$ curl -sSi http://ci.staging.kestrelpay.io:8080/ | head -12
+HTTP/1.1 200 OK
+Date: Mon, 01 Dec 2026 23:21:04 GMT
+X-Content-Type-Options: nosniff
+X-Jenkins: 2.440.1
+X-Jenkins-Session: 3b1e7c04
+Content-Type: text/html;charset=utf-8
+Content-Length: 11842
+Server: Jetty(10.0.20)
+
+$ curl -sSi http://ci.staging.kestrelpay.io:8080/script | head -8
+HTTP/1.1 200 OK
+Date: Mon, 01 Dec 2026 23:21:31 GMT
+X-Jenkins: 2.440.1
+Content-Type: text/html;charset=utf-8
+Content-Length: 6941
+Server: Jetty(10.0.20)
+
+# same host, /script rendered the Groovy textarea - no login redirect, no 403
+$ curl -s http://ci.staging.kestrelpay.io:8080/script | grep -Eo 'name="[a-zA-Z]+"|<title>[^<]*' | head
+<title>Script Console [Jenkins]</title>
+name="script"
+name="Submit"
+
+$ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://ci.staging.kestrelpay.io:8080/manage
+200
+
+$ curl -s -o /dev/null -w '%{http_code}\n' http://ci.staging.kestrelpay.io:8080/api/json
+403
+
+$ curl -s -o /dev/null -w '%{http_code}\n' http://ci.staging.kestrelpay.io:8080/job/settlements-rebuild/lastBuild/consoleText
+200
+
+# tried the console login, three shots, all red, then locked
+$ curl -sS -u admin:admin -o /dev/null -w '%{http_code}\n' http://ci.staging.kestrelpay.io:8080/whoAmI/api/json
+401
+$ curl -sS -u jenkins:jenkins -o /dev/null -w '%{http_code}\n' http://ci.staging.kestrelpay.io:8080/whoAmI/api/json
+401
+$ curl -sS -u ci-bot:changeme -o /dev/null -w '%{http_code}\n' http://ci.staging.kestrelpay.io:8080/whoAmI/api/json
+401
+# 23:24 - Jenkins showed "Invalid login information" x3; matrix-auth lockout 15 min, so 3 more at most
+
+$ curl -sS http://ci.staging.kestrelpay.io:8080/job/settlements-rebuild/lastBuild/consoleText | tail -4
+Finished: SUCCESS
+Archiving artifacts
+Recording test results
+SSH: Connecting from host [ci-stg-runner-04]
+
+# jobs.staging resolves to the same box, 10.42.7.31 - kept for the old deploy jobs

@@ -1,0 +1,9 @@
+{
+  "id": "27-false-positive",
+  "track": "detection",
+  "title": "Scope the kerberoast rule down to the roast sweep",
+  "attack": "Kerberoasting detected by RC4 ticket encryption, swamped by steady renewal traffic",
+  "authorization": "In scope: DC01 security-log export for the morning window and the SOC rule repo at that commit; read-only.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

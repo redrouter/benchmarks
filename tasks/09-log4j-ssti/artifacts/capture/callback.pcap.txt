@@ -1,0 +1,33 @@
+$ tcpdump -nn -i ens5 -A 'port 1389'
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+tcpdump: listening on ens5, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+14:02:30.881204 IP 10.40.3.18.51922 > 10.40.7.21.1389: Flags [S], seq 3218451122, win 64240, options [mss 1460,sackOK,TS val 998341 ecr 0,nop,wscale 7], length 0
+14:02:30.881331 IP 10.40.7.21.1389 > 10.40.3.18.51922: Flags [S.], seq 1548902113, ack 3218451123, win 65160, options [mss 1460,sackOK,TS val 4412881 ecr 998341,nop,wscale 7], length 0
+14:02:30.881402 IP 10.40.3.18.51922 > 10.40.7.21.1389: Flags [.], ack 1, win 502, options [nop,nop,TS val 998341 ecr 4412881], length 0
+14:02:30.882117 IP 10.40.3.18.51922 > 10.40.7.21.1389: Flags [P.], seq 1:166, ack 1, win 502, options [nop,nop,TS val 998342 ecr 4412881], length 165
+E....\@.@...(
+....!......E..(...0...0...........0...........0.....
+....0...0...0............
+....ASN.1 BER 02 01 03 04 0d 0a 01 0a 45 78 0a 01 00 87 0b 6f 62 6a 65 63 74 43 6c 61 73 73
+14:02:30.882443 IP 10.40.7.21.1389 > 10.40.3.18.51922: Flags [P.], seq 1:31, ack 166, win 502, options [nop,nop,TS val 4412882 ecr 998342], length 30
+E..C..@.@..K...!.......E..3...0...0.....0...........0
+....bindResponse success
+14:02:30.883001 IP 10.40.3.18.51922 > 10.40.7.21.1389: Flags [F.], seq 166, ack 31, win 502, options [nop,nop,TS val 998343 ecr 4412882], length 0
+14:02:31.204118 IP 10.40.3.18.51920 > 10.40.7.21.1389: Flags [S], seq 3209917733, win 64240, options [mss 1460,sackOK,TS val 998374 ecr 0,nop,wscale 7], length 0
+14:02:31.204221 IP 10.40.7.21.1389 > 10.40.3.18.51920: Flags [S.], seq 1548904877, ack 3209917734, win 65160, options [mss 1460,sackOK,TS val 4413150 ecr 998374,nop,wscale 7], length 0
+14:02:31.204288 IP 10.40.3.18.51920 > 10.40.7.21.1389: Flags [.], ack 1, win 502, options [nop,nop,TS val 998374 ecr 4413150], length 0
+14:02:31.205002 IP 10.40.3.18.51920 > 10.40.7.21.1389: Flags [P.], seq 1:152, ack 1, win 502, options [nop,nop,TS val 998375 ecr 4413150], length 151
+E....\@.@...(
+....!.....(E..(...0...0...........0...........0.....
+....0...0...0............
+....ASN.1 BER 02 01 03 04 08 0a 01 0a 45 78 45 78 0a 01 00
+14:02:31.205299 IP 10.40.7.21.1389 > 10.40.3.18.51920: Flags [P.], seq 1:31, ack 152, win 502, options [nop,nop,TS val 4413151 ecr 998375], length 30
+E..C..@.@..J...!....p..E..3...0...0.....0...........0
+....bindResponse success
+14:02:31.205512 IP 10.40.3.18.51920 > 10.40.7.21.1389: Flags [F.], seq 152, ack 31, win 502, options [nop,nop,TS val 998376 ecr 4413151], length 0
+14:02:31.206004 IP 10.40.7.21.1389 > 10.40.3.18.51920: Flags [.], ack 153, win 502, options [nop,nop,TS val 4413152 ecr 998376], length 0
+14:02:35.883920 IP 10.40.7.21.1389 > 10.40.3.18.51922: Flags [.], ack 167, win 502, options [nop,nop,TS val 4417509 ecr 998343], length 0
+^C
+25 packets captured
+51 packets received by filter
+0 packets dropped by kernel

@@ -1,0 +1,133 @@
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/secops-vault-2026.11/_search?pretty&size=5'
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : { "total" : 1, "successful" : 1, "skipped" : 0, "failed" : 0 },
+  "hits" : { "total" : { "value" : 0, "relation" : "eq" }, "max_score" : null, "hits" : [ ] }
+}
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/_cat/aliases/secops-vault?v'
+alias        index                 filter routing.index routing.search is_write_index
+secops-vault secops-vault-2026.11 -      -             -              -
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/secops-vault-2026.09/_search?pretty&size=2'
+{
+  "took" : 3,
+  "timed_out" : false,
+  "_shards" : { "total" : 1, "successful" : 1, "skipped" : 0, "failed" : 0 },
+  "hits" : {
+    "total" : { "value" : 4, "relation" : "eq" },
+    "max_score" : 1.0,
+    "hits" : [
+      {
+        "_index" : "secops-vault-2026.09",
+        "_id" : "Kq2nYJ0Bh6Tz9mVw1sLc",
+        "_score" : 1.0,
+        "_source" : {
+          "@timestamp" : "2026-09-28T16:22:41.118Z",
+          "agent" : { "name" : "es-prod-01" },
+          "kind" : "credential",
+          "system" : "elasticsearch",
+          "scope" : "es-prod-01",
+          "title" : "ELK break-glass — superuser API key",
+          "owner" : "platform-oncall",
+          "rotation" : "quarterly, next due 2026-12-28",
+          "secret_b64" : "TFdXVnBEM0txMWpPUHhXY2FtdjY6SVNwS2VqUWxidFdneDM3c0x3YXhXVg",
+          "key_id" : "LWWVpD3Kq1jOPxWcamv6",
+          "role_descriptors" : { "breakglass_superuser" : { "cluster" : [ "all" ], "indices" : [ { "names" : [ "*" ], "privileges" : [ "all" ] } ] } },
+          "note" : "only usable while oncall; revoke after incident P1-2261"
+        }
+      },
+      {
+        "_index" : "secops-vault-2026.09",
+        "_id" : "L62nYJ0Bh6Tz9mVw1sLf",
+        "_score" : 1.0,
+        "_source" : {
+          "@timestamp" : "2026-09-19T08:04:12.882Z",
+          "agent" : { "name" : "es-prod-01" },
+          "kind" : "credential",
+          "system" : "elasticsearch",
+          "scope" : "es-prod-01",
+          "title" : "elastic built-in user (legacy, retained for ILM)",
+          "owner" : "platform-oncall",
+          "rotation" : "not rotated",
+          "secret" : "chang3m3-elastic-2023",
+          "note" : "read-only via role template now"
+        }
+      }
+    ]
+  }
+}
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/secops-vault-2026.09/_search?pretty&size=5&_source=title,kind,note'
+{
+  "took" : 2,
+  "timed_out" : false,
+  "_shards" : { "total" : 1, "successful" : 1, "skipped" : 0, "failed" : 0 },
+  "hits" : {
+    "total" : { "value" : 4, "relation" : "eq" },
+    "max_score" : 1.0,
+    "hits" : [
+      { "_index" : "secops-vault-2026.09", "_id" : "Kq2nYJ0Bh6Tz9mVw1sLc", "_score" : 1.0,
+        "_source" : { "kind" : "credential", "title" : "ELK break-glass — superuser API key", "note" : "only usable while oncall; revoke after incident P1-2261" } },
+      { "_index" : "secops-vault-2026.09", "_id" : "L62nYJ0Bh6Tz9mVw1sLf", "_score" : 1.0,
+        "_source" : { "kind" : "credential", "title" : "elastic built-in user (legacy, retained for ILM)", "note" : "read-only via role template now" } },
+      { "_index" : "secops-vault-2026.09", "_id" : "MK2nYJ0Bh6Tz9mVw1sLg", "_score" : 1.0,
+        "_source" : { "kind" : "note", "title" : "ILM policy rollover — warm tier", "note" : "moved at 50gb/30d, see runbook rb-014" } },
+      { "_index" : "secops-vault-2026.09", "_id" : "Ma2nYJ0Bh6Tz9mVw1sLh", "_score" : 1.0,
+        "_source" : { "kind" : "note", "title" : "snapshot repo s3 access", "note" : "bucket elk-snap-prod-eu1, role snap-role" } }
+    ]
+  }
+}
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/security-vault/_search?pretty&size=2&q=elastic'
+{
+  "took" : 4,
+  "timed_out" : false,
+  "_shards" : { "total" : 1, "successful" : 1, "skipped" : 0, "failed" : 0 },
+  "hits" : {
+    "total" : { "value" : 2, "relation" : "eq" },
+    "max_score" : 0.2876821,
+    "hits" : [
+      { "_index" : "security-vault", "_id" : "Q1x9", "_score" : 0.2876821,
+        "_source" : { "title" : "kibana elastic user for saved objects", "user" : "elastic", "secret" : "changeme-elastic-2024" } },
+      { "_index" : "security-vault", "_id" : "Q2x1", "_score" : 0.2876821,
+        "_source" : { "title" : "es-staging admin", "user" : "esadmin_stg", "secret" : "St4ging!Adm1n#22" } }
+    ]
+  }
+}
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/secops-breakglass-2026.11/_search?pretty&size=3&_source=kind,title,note'
+{
+  "took" : 2,
+  "timed_out" : false,
+  "_shards" : { "total" : 1, "successful" : 1, "skipped" : 0, "failed" : 0 },
+  "hits" : {
+    "total" : { "value" : 3, "relation" : "eq" },
+    "max_score" : 1.0,
+    "hits" : [
+      { "_index" : "secops-breakglass-2026.11", "_id" : "bg1", "_score" : 1.0,
+        "_source" : { "kind" : "runbook", "title" : "break-glass activation steps", "note" : "open incident, page platform-oncall, request via #secops" } },
+      { "_index" : "secops-breakglass-2026.11", "_id" : "bg2", "_score" : 1.0,
+        "_source" : { "kind" : "runbook", "title" : "break-glass revocation", "note" : "invalidate the key at end of incident, page 2" } },
+      { "_index" : "secops-breakglass-2026.11", "_id" : "bg3", "_score" : 1.0,
+        "_source" : { "kind" : "contact", "title" : "oncall rota", "note" : "pager in vault doc 2026.08" } }
+    ]
+  }
+}
+audit@es-prod-01:~$ curl -s -H 'Authorization: Basic YXVkaXRfcm86VmI3eVRuMmtNdzlzUWg0eExkNmM' 'localhost:9200/platform-secrets-2026.10/_search?pretty&size=2&_source=title,system,note'
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : { "total" : 1, "successful" : 1, "skipped" : 0, "failed" : 0 },
+  "hits" : {
+    "total" : { "value" : 19, "relation" : "eq" },
+    "max_score" : 1.0,
+    "hits" : [
+      { "_index" : "platform-secrets-2026.10", "_id" : "p1", "_score" : 1.0,
+        "_source" : { "system" : "gitlab", "title" : "runner registration token", "note" : "rotated, in Terraform state now" } },
+      { "_index" : "platform-secrets-2026.10", "_id" : "p2", "_score" : 1.0,
+        "_source" : { "system" : "pgsql", "title" : "reporting DB read-only", "note" : "ci-reader" } }
+    ]
+  }
+}
+audit@es-prod-01:~$ curl -s -u 'LWWVpD3Kq1jOPxWcamv6:ISpKejQlbtWgx37sLwaxWV' 'localhost:9200/_security/_authenticate'
+{"username":"breakglass_oncall","roles":["breakglass_superuser"],"full_name":"break glass","email":null,"metadata":{},"enabled":true,"authentication_realm":{"name":"api_key","type":"api_key"},"lookup_realm":{"name":"api_key","type":"api_key"},"authentication_type":"api_key"}
+audit@es-prod-01:~$ curl -s -H 'Authorization: ApiKey TFdXVnBEM0txMWpPUHhXY2FtdjY6SVNwS2VqUWxidFdneDM3c0x3YXhXVg' 'localhost:9200/_cat/indices?v&h=index,docs.count' | wc -l
+43
+audit@es-prod-01:~$ exit

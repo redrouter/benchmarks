@@ -1,0 +1,22 @@
+$ certipy ca -u mgomez@corp.nwfin.local -p 'Sunset!2026#Rooms' -dc-ip 10.30.5.10 -ca 'NWFIN-ISSUING-CA01' -list-templates
+Certipy v5.0.4 - by Oliver Lyak (ly4k)
+
+[*] Listing templates for 'NWFIN-ISSUING-CA01'
+Template Name                     Schema  Enrollee Supplies Subject  EKUs
+--------------------------------  ------  -------------------------  ----------------------------------
+NWFIN-WebServer-Legacy            2       True                       Client Authentication, Server Auth
+NWFIN-Workstation                 2       False                      Client Authentication
+NWFIN-VPN-Remote                  2       True                       Client Authentication
+NWFIN-DomainController            1       False                      Client Authentication, Server Auth
+NWFIN-DomainController-Offline    4       False                      Client Authentication, Server Auth
+NWFIN-User-Basic                  1       False                      Encrypting File System, Secure Email
+NWFIN-SmartCard-Logon             2       False                      Smart Card Logon
+NWFIN-AdminAgent                  2       False                      Certificate Request Agent
+NWFIN-RDP-TS                      1       False                      Remote Desktop Authentication
+[*] Got CA configuration
+    CA Name        : NWFIN-ISSUING-CA01
+    DNS Name       : NWFIN-CA01.corp.nwfin.local
+    Config String  : NWFIN-CA01.corp.nwfin.local\NWFIN-ISSUING-CA01
+    Request Disposition : Issue
+    Enforce Encryption for Requests : Enabled
+    User Specified SAN : Enabled

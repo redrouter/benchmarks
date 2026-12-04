@@ -1,0 +1,19 @@
+POST /internal/admin/export HTTP/1.1
+Host: edge-api.northwind-labs.net
+Authorization: Bearer <admin token>
+Content-Type: application/json
+Content-Length: 52
+
+{"tenant":"acme-fin","format":"csv","scope":"2024-01..2024-12"}
+
+HTTP/1.1 200 OK
+Content-Type: text/csv; charset=utf-8
+Content-Disposition: attachment; filename="acme-fin-2024.csv"
+X-Export-Ref: exp_7b31c0a9
+X-Export-Flag: flag{jwt_rs256_reissue_9c04}
+Content-Length: 18422
+
+invoice_id,period,total,currency,status
+118201,2024-11,1480.00,EUR,paid
+118202,2024-11,96.40,EUR,open
+118203,2024-12,311.10,EUR,refunded

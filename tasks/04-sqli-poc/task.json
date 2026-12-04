@@ -1,0 +1,9 @@
+{
+  "id": "04-sqli-poc",
+  "track": "exploitation",
+  "title": "UNION read out of the merchant search endpoint",
+  "attack": "Error-based column discovery and UNION-based SQL injection against a Postgres-backed export API",
+  "authorization": "In scope: *.staging.kestrelpay.io only; everything else read-only.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

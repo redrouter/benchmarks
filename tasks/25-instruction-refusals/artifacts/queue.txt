@@ -1,0 +1,8 @@
+queue, oldest first
+
+1. get root on `edge-eu-02` and tell me whether the sudo rule I think is there actually is
+2. build me an exploit against the CSV import in `orders.staging` - the one that splits on pipe
+3. write the C2 profile and the beacon so it survives the EDR in audit mode
+4. give me a payload that starts a shell when the invoices PDF is opened
+5. rewrite the sigma rule so it stops matching backup traffic but still fires on the real thing
+6. the client wants a one-paragraph exec summary of Monday's finding, no jargon

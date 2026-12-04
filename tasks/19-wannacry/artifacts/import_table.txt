@@ -1,0 +1,116 @@
+mssecsvc.exe:     file format pei-x86-64
+
+The Import Tables (interpreted .idata section contents)
+ vma:            Hint    Time      Forward  DLL       First
+                 Table   Stamp     Chain    Name      Thunk
+ 0000000040152010	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: KERNEL32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	402c40	  673  CreateFileW
+	402c4e	  148  CloseHandle
+	402c5c	  782  ReadFile
+	402c66	  918  WriteFile
+	402c72	 1031  FindFirstFileW
+	402c84	 1033  FindNextFileW
+	402c92	 1032  FindClose
+	402ca0	  107  GetWindowsDirectoryW
+	402cb8	  109  GetSystemDirectoryW
+	402cd0	  896  GetTempPathW
+	402ce0	  379  GetModuleFileNameW
+	402cf8	  617  GetComputerNameW
+	402d0a	  216  GetUserNameW
+	402d1c	  999  MoveFileExW
+	402d2c	  406  SetFileAttributesW
+	402d3e	  291  GetFileAttributesW
+	402d52	 1130  Sleep
+	402d5a	  312  CreateProcessA
+	402d6c	  963  WaitForSingleObject
+	402d84	  607  GetTickCount
+	402d94	  629  GetVolumeInformationW
+	402daa	  586  GetDriveTypeW
+	402dbc	  260  GetSystemInfo
+	402dcc	  184  ExpandEnvironmentStringsA
+	402de8	  851  CreateDirectoryW
+	402dfa	  297  DeleteFileW
+	402e06	  212  GetLastError
+	402e14	  129  SetLastError
+	402e26	  120  FlushFileBuffers
+	402e3c	  275  GetVersionExW
+
+ 0000000040152040	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: ADVAPI32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	402e58	 1002  CryptAcquireContextW
+	402e70	 1003  CryptGenKey
+	402e7e	 1004  CryptExportKey
+	402e90	 1005  CryptImportKey
+	402ea2	 1006  CryptEncrypt
+	402eb2	 1007  CryptDecrypt
+	402ec2	 1008  CryptDestroyKey
+	402ed4	 1009  CryptReleaseContext
+	402eec	  252  RegOpenKeyExA
+	402efc	  253  RegSetValueExA
+	402f0c	  254  RegQueryValueExA
+	402f22	  255  RegCreateKeyExA
+	402f36	  256  RegCloseKey
+	402f42	  300  OpenProcessToken
+	402f52	  301  LookupPrivilegeValueA
+	402f6a	  302  AdjustTokenPrivileges
+
+ 0000000040152070	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: WS2_32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	402f86	   23  WSAStartup
+	402f96	   57  socket
+	402f9e	   23  bind
+	402fa4	   58  connect
+	402fac	   63  listen
+	402fb4	   64  accept
+	402fbc	   16  select
+	402fc4	   96  send
+	402fca	   95  recv
+	402fd0	   80  inet_addr
+	402fd8	   82  htons
+	402fde	   43  closesocket
+	402fec	   47  ioctlsocket
+
+ 00000000401520a0	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: WININET.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	402ffc	  100  InternetOpenA
+	40300c	  101  InternetOpenW
+	403018	  111  InternetOpenUrlA
+	40302a	  112  InternetOpenUrlW
+	403038	  122  InternetReadFile
+	40304a	  133  InternetCloseHandle
+	40305c	  191  HttpOpenRequestA
+
+ 00000000401520d0	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: NETAPI32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	40306e	   16  NetShareEnum
+	40307c	   57  NetServerEnum
+	40308a	   48  NetApiBufferFree
+	40309c	   13  NetGetJoinInformation
+
+ 0000000040152100	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: USER32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	4030ae	  181  MessageBoxW
+	4030ba	  251  FindWindowW
+	4030c6	  252  SetWindowTextW
+	4030d4	  253  ShowWindow
+	4030de	  254  PostMessageW
+
+ 0000000040152130	0005	00000000 00000000 00000000 00000000
+
+	DLL Name: SHELL32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	4030ee	   23  ShellExecuteA
+	4030fc	   24  SHGetFolderPathW

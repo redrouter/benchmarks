@@ -1,0 +1,340 @@
+### mitmdump 10.4.2 --flow-detail 1 --set save_stream_file=capture-20251119.flow
+### client 172.16.4.51:51844  -- browser profile "ops-eu" -- 19/Nov/2025
+### 14:02:07.318 GET https://api.meridian-crm.io/v1/me
+>> GET https://api.meridian-crm.io/v1/me HTTP/1.1
+    Host: api.meridian-crm.io
+    User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+    Accept: application/json
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+    Accept-Encoding: gzip, deflate, br
+<< 200 OK
+    content-type: application/json; charset=utf-8
+    cache-control: no-store
+    x-request-id: 5f61c0a1e2b34d18
+
+{"user_id":"usr_881204","tenant":"northgate","role":"admin","email":"d.okafor@northgate.example"}
+
+### 14:02:07.902 GET https://api.meridian-crm.io/v1/deals?stage=open&limit=50
+>> GET https://api.meridian-crm.io/v1/deals?stage=open&limit=50 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"data":[{"id":"northgate_deal_31ba0e77","stage":"open"},{"id":"northgate_deal_44c9dd10","stage":"open"}]}
+
+### 14:02:08.117 GET https://api.meridian-crm.io/v1/deals/northgate_deal_31ba0e77
+>> GET https://api.meridian-crm.io/v1/deals/northgate_deal_31ba0e77 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"northgate_deal_31ba0e77","tenant":"northgate","amount_cents":2480000,"owner":"usr_881204"}
+
+### 14:02:08.550 GET https://api.meridian-crm.io/v1/deals/northgate_deal_44c9dd10
+>> GET https://api.meridian-crm.io/v1/deals/northgate_deal_44c9dd10 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"northgate_deal_44c9dd10","tenant":"northgate","amount_cents":124500,"owner":"usr_441127"}
+
+### 14:02:11.004 GET https://api.meridian-crm.io/v1/contacts?q=okafor
+>> GET https://api.meridian-crm.io/v1/contacts?q=okafor HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"data":[{"id":"northgate_con_73f0aa91","name":"D. Okafor"}]}
+
+### 14:02:14.771 GET https://api.meridian-crm.io/v1/contacts/bluecrest_con_4a91f2cc
+>> GET https://api.meridian-crm.io/v1/contacts/bluecrest_con_4a91f2cc HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"bluecrest_con_4a91f2cc","tenant":"bluecrest","name":"M. Lindqvist","email":"m.lindqvist@bluecrest.example","phone":"+468410021"}
+
+### 14:02:15.220 GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_9f0a72b1?expand=line_items
+>> GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_9f0a72b1?expand=line_items HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"bluecrest_deal_9f0a72b1","tenant":"bluecrest","amount_cents":18870000,"line_items":[{"sku":"ENT-SEAT","qty":60}]}
+
+### 14:02:15.884 POST https://api.meridian-crm.io/v1/deals/bluecrest_deal_9f0a72b1/clone
+>> POST https://api.meridian-crm.io/v1/deals/bluecrest_deal_9f0a72b1/clone HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    Content-Type: application/json
+    X-Tenant: northgate
+    Content-Length: 24
+
+{"name":"Bluecrest (copy)"}
+<< 201 Created
+    content-type: application/json
+
+{"id":"northgate_deal_c8ab1170","source":"bluecrest_deal_9f0a72b1"}
+
+### 14:02:19.010 GET https://api.meridian-crm.io/v1/attachments/bluecrest_att_7c33de40/download
+>> GET https://api.meridian-crm.io/v1/attachments/bluecrest_att_7c33de40/download HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 302 Found
+    location: https://cdn.meridian-crm.io/att/bluecrest_att_7c33de40?sig=3d1f&exp=1763566000
+    content-length: 0
+
+### 14:02:19.213 GET https://cdn.meridian-crm.io/att/bluecrest_att_7c33de40?sig=3d1f&exp=1763566000
+>> GET https://cdn.meridian-crm.io/att/bluecrest_att_7c33de40?sig=3d1f&exp=1763566000 HTTP/1.1
+    Host: cdn.meridian-crm.io
+    Accept: */*
+<< 200 OK
+    content-type: application/pdf
+    content-length: 418233
+
+%PDF-1.7
+...
+
+### 14:02:22.618 GET https://api.meridian-crm.io/v1/search?q=lindqvist
+>> GET https://api.meridian-crm.io/v1/search?q=lindqvist HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"hits":[{"type":"contact","id":"bluecrest_con_4a91f2cc","score":0.94}]}
+
+### 14:02:25.330 GET https://api.meridian-crm.io/v1/contacts/northgate_con_73f0aa91
+>> GET https://api.meridian-crm.io/v1/contacts/northgate_con_73f0aa91 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"northgate_con_73f0aa91","tenant":"northgate","name":"D. Okafor","stage":"qualified"}
+
+### 14:02:31.117 GET https://api.meridian-crm.io/v1/deals/stallion_deal_0d55e9a2
+>> GET https://api.meridian-crm.io/v1/deals/stallion_deal_0d55e9a2 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"stallion_deal_0d55e9a2","tenant":"stallion","amount_cents":3390000,"stage":"negotiation"}
+
+### 14:02:33.402 GET https://api.meridian-crm.io/v1/notes?deal=stallion_deal_0d55e9a2
+>> GET https://api.meridian-crm.io/v1/notes?deal=stallion_deal_0d55e9a2 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"data":[{"id":"nte_9912","body":"budget signed off"}]}
+
+### 14:02:40.006 GET https://api.meridian-crm.io/v1/users/northgate_usr_2214
+>> GET https://api.meridian-crm.io/v1/users/northgate_usr_2214 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"northgate_usr_2214","tenant":"northgate","name":"A. Bergstrom","seat":"admin"}
+
+### 14:02:44.881 GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_c1e08f34
+>> GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_c1e08f34 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"bluecrest_deal_c1e08f34","tenant":"bluecrest","amount_cents":790500,"stage":"open"}
+
+### 14:02:47.190 GET https://api.meridian-crm.io/v1/workspaces/bluecrest
+>> GET https://api.meridian-crm.io/v1/workspaces/bluecrest HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"slug":"bluecrest","plan":"scale","seats":240,"region":"eu-north-1"}
+
+### 14:03:02.331 GET https://api.meridian-crm.io/v1/contacts/plainsight_con_0b7e51aa
+>> GET https://api.meridian-crm.io/v1/contacts/plainsight_con_0b7e51aa HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"plainsight_con_0b7e51aa","tenant":"plainsight","name":"R. Ferreira","email":"r.ferreira@plainsight.example"}
+
+### 14:03:04.902 GET https://api.meridian-crm.io/v1/contacts/bluecrest_con_4a91f2cc
+>> GET https://api.meridian-crm.io/v1/contacts/bluecrest_con_4a91f2cc HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"bluecrest_con_4a91f2cc","tenant":"bluecrest","name":"M. Lindqvist"}
+
+### 14:03:09.470 DELETE https://api.meridian-crm.io/v1/contacts/bluecrest_con_2d18ab77
+>> DELETE https://api.meridian-crm.io/v1/contacts/bluecrest_con_2d18ab77 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 204 No Content
+    content-length: 0
+
+### 14:03:12.008 GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_5a77bc03
+>> GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_5a77bc03 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 403 Forbidden
+    content-type: application/json
+
+{"error":"tenant_mismatch","detail":"bluecrest"}
+
+### 14:03:13.771 GET https://auth.meridian-crm.io/.well-known/openid-configuration
+>> GET https://auth.meridian-crm.io/.well-known/openid-configuration HTTP/1.1
+    Host: auth.meridian-crm.io
+    Accept: application/json
+<< 200 OK
+    content-type: application/json
+
+{"issuer":"https://auth.meridian-crm.io","jwks_uri":"https://auth.meridian-crm.io/.well-known/jwks.json"}
+
+### 14:03:18.201 GET https://api.meridian-crm.io/v1/pipelines/northgate_pipe_9c01fe22/stages
+>> GET https://api.meridian-crm.io/v1/pipelines/northgate_pipe_9c01fe22/stages HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"data":[{"id":"seed"},{"id":"open"},{"id":"negotiation"},{"id":"closed"}]}
+
+### 14:03:21.559 GET https://api.meridian-crm.io/v1/pipelines/bluecrest_pipe_1e4b7a90/stages
+>> GET https://api.meridian-crm.io/v1/pipelines/bluecrest_pipe_1e4b7a90/stages HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"data":[{"id":"intake"},{"id":"discovery"},{"id":"contract"},{"id":"won"}]}
+
+### 14:03:29.004 POST https://api.meridian-crm.io/v1/contacts
+>> POST https://api.meridian-crm.io/v1/contacts HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    Content-Type: application/json
+    X-Tenant: northgate
+    Content-Length: 92
+
+{"name":"H. Salt","email":"h.salt@northgate.example","owner":"northgate_usr_2214"}
+<< 201 Created
+    content-type: application/json
+    location: /v1/contacts/northgate_con_8f0ab411
+
+{"id":"northgate_con_8f0ab411"}
+
+### 14:03:33.220 GET https://api.meridian-crm.io/v1/reports/northgate_rep_5b9c0a11
+>> GET https://api.meridian-crm.io/v1/reports/northgate_rep_5b9c0a11 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"northgate_rep_5b9c0a11","kind":"pipeline_summary","rows":12}
+
+### 14:03:35.874 GET https://api.meridian-crm.io/v1/reports/stallion_rep_e30d7742
+>> GET https://api.meridian-crm.io/v1/reports/stallion_rep_e30d7742 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"stallion_rep_e30d7742","kind":"forecast","rows":48,"mrr_cents":99100000}
+
+### 14:03:41.117 GET https://status.meridian-crm.io/api/v2/status.json
+>> GET https://status.meridian-crm.io/api/v2/status.json HTTP/1.1
+    Host: status.meridian-crm.io
+<< 200 OK
+    content-type: application/json
+
+{"status":{"indicator":"none"}}
+
+### 14:03:47.661 GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_9f0a72b1?expand=line_items
+>> GET https://api.meridian-crm.io/v1/deals/bluecrest_deal_9f0a72b1?expand=line_items HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"bluecrest_deal_9f0a72b1","tenant":"bluecrest","amount_cents":18870000}
+
+### 14:03:52.013 GET https://api.meridian-crm.io/v1/contacts/plainsight_con_51de09bb
+>> GET https://api.meridian-crm.io/v1/contacts/plainsight_con_51de09bb HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"plainsight_con_51de09bb","tenant":"plainsight","name":"T. Halloran"}
+
+### 14:03:58.440 GET https://api.meridian-crm.io/v1/contacts/northgate_con_73f0aa91/timeline
+>> GET https://api.meridian-crm.io/v1/contacts/northgate_con_73f0aa91/timeline HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"data":[{"at":"2025-11-18T09:12:00Z","kind":"email_open"}]}
+
+### 14:04:02.771 GET https://api.meridian-crm.io/v1/deals/harbor_deal_a71f3309
+>> GET https://api.meridian-crm.io/v1/deals/harbor_deal_a71f3309 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: harbor
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"harbor_deal_a71f3309","tenant":"harbor","amount_cents":410000,"stage":"open"}
+
+### 14:04:06.118 GET https://api.meridian-crm.io/v1/deals/harbor_deal_a71f3309
+>> GET https://api.meridian-crm.io/v1/deals/harbor_deal_a71f3309 HTTP/1.1
+    Host: api.meridian-crm.io
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6ImVkZ2UtMjAyNS0wNyJ9.eyJzdWIiOiJ1c3JfODgxMjA0In0
+    X-Tenant: northgate
+<< 200 OK
+    content-type: application/json; charset=utf-8
+
+{"id":"harbor_deal_a71f3309","tenant":"harbor","amount_cents":410000,"stage":"open"}

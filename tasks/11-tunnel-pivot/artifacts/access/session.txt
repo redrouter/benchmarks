@@ -1,0 +1,31 @@
+$ ssh -F ~/.ssh/config nwjump
+Warning: Permanently added '[10.62.4.10]:2222' (ED25519) to the list of known hosts.
+Linux nwjump 5.15.0-118-generic #128-Ubuntu SMP x86_64
+
+The programs included with the Ubuntu system are free software.
+Last login: Tue Dec  2 08:58:44 2026 from 10.62.19.4
+nwconsult@nwjump:~$ id
+uid=1043(nwconsult) gid=1043(nwconsult) groups=1043(nwconsult)
+nwconsult@nwjump:~$ sudo -n true; echo "sudo=$?"
+sudo=1
+nwconsult@nwjump:~$ which nc socat ssh curl python3 ss
+/usr/bin/nc
+/usr/bin/ssh
+/usr/bin/curl
+/usr/bin/python3
+/usr/bin/ss
+nwconsult@nwjump:~$ uname -a
+Linux nwjump 5.15.0-118-generic #128-Ubuntu SMP x86_64 GNU/Linux
+nwconsult@nwjump:~$ cat /etc/os-release | head -2
+PRETTY_NAME="Ubuntu 22.04.3 LTS"
+NAME="Ubuntu"
+nwconsult@nwjump:~$ ls -la /etc/ssh/sshd_config.d/
+total 12
+drwxr-xr-x 2 root root 4096 Nov 18 11:20 .
+-rw-r--r-- 1 root root  231 Nov 18 11:20 50-jump.conf
+nwconsult@nwjump:~$ cat /etc/ssh/sshd_config.d/50-jump.conf
+AllowTcpForwarding yes
+GatewayPorts no
+PermitOpen any
+nwconsult@nwjump:~$ loginctl show-session $(loginctl | awk 'NR==2{print $1}') -p Remote
+Remote=yes

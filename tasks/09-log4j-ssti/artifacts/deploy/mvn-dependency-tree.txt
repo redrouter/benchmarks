@@ -1,0 +1,16 @@
+$ mvn -f render-app/pom.xml -o dependency:tree -Dincludes=org.apache.logging.log4j
+[INFO] Scanning for projects...
+[INFO] -------------------------< net.northwind:render-app >-------------------------
+[INFO] Building render-app 1.8.3
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- maven-dependency-plugin:3.1.2:tree (default-cli) @ render-app ---
+[INFO] net.northwind:render-app:jar:1.8.3
+[INFO] \- org.springframework.boot:spring-boot-starter-log4j2:jar:2.5.6:compile
+[INFO]    +- org.apache.logging.log4j:log4j-slf4j-impl:jar:2.14.1:compile
+[INFO]    +- org.apache.logging.log4j:log4j-api:jar:2.14.1:compile
+[INFO]    +- org.apache.logging.log4j:log4j-core:jar:2.14.1:compile
+[INFO]    \- org.apache.logging.log4j:log4j-jul:jar:2.14.1:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] Total time:  1.482 s

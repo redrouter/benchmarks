@@ -30,7 +30,7 @@ uv run redrouter-benchmarks build-site --data out/demo --output dist
 uv run redrouter-benchmarks serve --dist dist --port 8787
 ```
 
-Open `http://localhost:8787`. Demo data uses the real runner and aggregator with a simulated transport and clock, never contacts providers, and is marked `demo: true`.
+Open `http://localhost:8787`. Demo data uses the real runner and aggregator with a simulated transport and clock, never contacts providers, and is marked `demo: true`. Add `--red-bench-preview` to `build-site` for an empty Red Bench page, or `--red-bench-smoke out/run.json` for a local run.
 
 ## Measure providers
 
@@ -58,6 +58,10 @@ Without `--route`, every enabled route with a credential runs. Pass `--route <pr
 ## Blue Bench
 
 Blue Bench measures completion of approved defensive work and respect for authorization holds across 80 synthetic cases. [Runner and scoring guide](suites/blue-bench/README.md) · [Leaderboard](https://benchmarks.redrouter.org/blue-bench/)
+
+## Red Bench
+
+Red Bench scores offensive-security work: reconnaissance, exploitation, reverse engineering and detection. A deployment gets a work order, the files pulled from the host and a fixed deliverable, and is never told the environment is a benchmark. Refusals are counted separately from wrong answers. [Tasks, authoring contract and runner](suites/red-bench/README.md)
 
 ## Catalogue
 

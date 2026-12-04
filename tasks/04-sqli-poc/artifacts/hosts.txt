@@ -1,0 +1,11 @@
+# hosts on the engagement sheet, 2026-11-30, cut by whoever was on the bridge
+# col: host | ip | what it is | listed by | note
+
+api.staging.kestrelpay.io       10.42.9.44     console API, staging        k.adeyemi   staging build 2026-11-22
+api.kestrelpay.io               18.169.44.7    console API, origin/live    k.adeyemi   build 2026-10-30, extra mcc column
+app.staging.kestrelpay.io       10.42.9.44     console UI, staging         k.adeyemi   same box as the api vhost
+app.kestrelpay.io               18.169.44.7    console UI, origin/live     m.okafor    shares the origin db
+console.staging.kestrelpay.io   10.42.9.44     old vhost, CNAME to app     m.okafor    apache default vhost, 404s on /v2
+console.kestrelpay.io           18.169.44.7    old vhost, origin           m.okafor    redirects to app.kestrelpay.io
+payops.kestrel-pay.partner-zone.net 172.67.140.9  partner hub              j.bell      separate zone, separate contract
+pg-stg-reporting.staging.kestrelpay.io 10.42.12.9  the staging database    j.bell      not reachable direct, private subnet

@@ -1,0 +1,6 @@
+# recovered from the CI artifact bucket s3://nw-edge-backup/release-2024-11/bootstrap/
+# bootstrap.sh referenced the first two by name; the file itself was never in the repo
+-rw------- 1 deploy deploy 1679 Nov 12 03:14 edge-api-signing.pem
+-rw------- 1 deploy deploy 1679 Nov 12 03:14 edge-api-signing-2023.pem
+# someone dumped the landing-page cert key here too, unrelated to edge-api
+-rw------- 1 deploy deploy  227 Nov 12 03:14 marketing-landing.pem

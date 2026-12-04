@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# rcS - busybox init, runs the S?? scripts in order
+#
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+/bin/mount -a
+mkdir -p /var/run /var/log /dev/pts
+mount -t devpts devpts /dev/pts 2>/dev/null
+
+for i in /etc/init.d/S[0-9][0-9]*; do
+	case "$i" in
+		*~) continue ;;
+		*S41telnetd) continue ;;   # disabled on depot builds
+	esac
+	[ -x "$i" ] || continue
+	"$i" start
+done
+
+echo "volta ipc3417 1.8.3 boot complete"

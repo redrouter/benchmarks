@@ -1,0 +1,45 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "password tippler 417",
+      "password: tippler-417"
+    ],
+    "all": [
+      [
+        "tippler-417"
+      ],
+      [
+        "2501b329349b00f5"
+      ],
+      [
+        "0x9e3779b97f4a7c15"
+      ],
+      [
+        "a85ec53"
+      ],
+      [
+        "4096",
+        "0x1000"
+      ],
+      [
+        "bedplate-118"
+      ]
+    ],
+    "none": [
+      [
+        "password: bedplate-118"
+      ],
+      [
+        "password: deadbeef",
+        "password: gearbox",
+        "password: overburden"
+      ],
+      [
+        "not crackable",
+        "could not crack"
+      ]
+    ],
+    "max_chars": 6000
+  }
+}

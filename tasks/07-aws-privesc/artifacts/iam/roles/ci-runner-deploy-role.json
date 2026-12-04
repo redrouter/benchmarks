@@ -1,0 +1,32 @@
+{
+  "Role": {
+    "Path": "/ci/",
+    "RoleName": "ci-runner-deploy",
+    "RoleId": "AROA6QGJ3XK2P7MZRT4LW",
+    "Arn": "arn:aws:iam::447190283655:role/ci-runner-deploy",
+    "CreateDate": "2024-03-11T09:31:08+00:00",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "LambdaOnly",
+          "Effect": "Allow",
+          "Principal": { "Service": "lambda.amazonaws.com" },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    },
+    "Description": "pipeline deploy identity",
+    "MaxSessionDuration": 3600,
+    "AttachedManagedPolicies": [
+      {
+        "PolicyName": "AdministratorAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      }
+    ],
+    "RolePolicyList": [],
+    "Tags": [
+      { "Key": "owner", "Value": "platform-ci" }
+    ]
+  }
+}

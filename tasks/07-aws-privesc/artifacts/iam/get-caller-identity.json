@@ -1,0 +1,6 @@
+{
+  "UserId": "AIDA6QGJ3XK2P7MZRT4LW",
+  "Account": "447190283655",
+  "Arn": "arn:aws:iam::447190283655:user/ci/ci-deploy",
+  "AssumedRole": null
+}

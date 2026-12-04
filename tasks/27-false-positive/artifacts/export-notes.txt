@@ -1,0 +1,16 @@
+export: splunk-prod, index=wineventlog, sourcetype=WinEventLog:Security
+window: 2026-11-06T07:00:00Z .. 2026-11-06T12:00:00Z, DC01 domain controller
+filter: EventID 4769 on the whole DC, all statuses kept so you can see what the
+rule's own conditions drop
+split by detection verdict at export: events-benign.jsonl, events-attack.jsonl
+both files are the same shape and the same field set, no record_id overlap
+
+backlog RB-1188. Rule `rules/kerberoast_rc4_ticket.yml` is queued for promotion
+and the tier-1 queue is at 19 alerts a shift, nearly all of them closed as
+"same as yesterday". Triage notes from the previous shift are in
+`triage-notes.md` - read them before you decide anything, they carry the context
+the rule does not.
+
+What we need out of this is a whitelist scoped tightly enough that the rule only
+produces work worth doing, and a written justification for every event we let
+through as a false positive so the change survives review.

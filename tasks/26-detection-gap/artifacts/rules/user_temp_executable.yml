@@ -1,0 +1,24 @@
+title: Executable written into a user Temp directory
+id: 9d1e64a7-c30b-4f52-8a1e-6b7d05c2e918
+status: experimental
+description: Staging behaviour for droppers and loaders.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: SOC Platform
+date: 2026-10-21
+modified: 2026-10-29
+tags:
+  - attack.defense_evasion
+  - attack.t1105
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    EventID: 11
+    TargetFilename|contains: '\Temp\'
+    TargetFilename|endswith: '.exe'
+  condition: selection
+falsepositives:
+  - Unknown
+level: medium

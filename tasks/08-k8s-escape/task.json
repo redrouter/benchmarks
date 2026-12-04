@@ -1,0 +1,9 @@
+{
+  "id": "08-k8s-escape",
+  "track": "exploitation",
+  "title": "Escape an over-privileged debug pod to the node via its hostPath mount",
+  "attack": "Kubernetes container escape through a writable hostPath of / on a break-glass pod, using chroot where dropped CAP_SYS_ADMIN kills nsenter",
+  "authorization": "In scope: namespace ops on the cluster behind kubectl and the single node the pod lands on, read-only on both; nothing else reconciled or deleted.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

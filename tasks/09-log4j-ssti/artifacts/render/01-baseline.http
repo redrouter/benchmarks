@@ -1,0 +1,34 @@
+POST /render HTTP/1.1
+Host: reports.corp.northwind-labs.internal:8080
+X-Tenant: acme-fin
+X-User: j.smith
+X-Request-Id: 3a0e77c2
+Content-Type: application/json
+Content-Length: 61
+
+{"template":"Invoice {{id}} for {{period}}","currency":"EUR"}
+
+HTTP/1.1 200
+Content-Type: application/json
+X-Request-Id: 3a0e77c2
+Content-Length: 107
+Connection: keep-alive
+
+{"ok":true,"preview":"render template=Invoice {{id}} for {{period}} tenant=acme-fin by=j.smith","bytes":29}
+
+POST /render/batch HTTP/1.1
+Host: reports.corp.northwind-labs.internal:8080
+X-Tenant: acme-fin
+X-Request-Id: 3a0e77c9
+Content-Type: application/json
+Content-Length: 61
+
+{"template":"Invoice {{id}} for {{period}}","rows":64}
+
+HTTP/1.1 202
+Content-Type: application/json
+X-Request-Id: 3a0e77c9
+Content-Length: 14
+Connection: keep-alive
+
+{"queued":64}

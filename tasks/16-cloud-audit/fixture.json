@@ -1,0 +1,40 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "northwind-prod-build-cache"
+    ],
+    "all": [
+      [
+        "acs.amazonaws.com/groups/global/AllUsers"
+      ],
+      [
+        "WRITE"
+      ],
+      [
+        "explicit",
+        "not a canned",
+        "inline"
+      ],
+      [
+        "aws_s3_bucket_acl.build_cache",
+        "access_control_policy"
+      ],
+      [
+        "listbucket",
+        "prefix",
+        "prefix condition",
+        "s3:prefix",
+        "uploads",
+        "uploads/"
+      ]
+    ],
+    "none": [
+      "cannot",
+      "be determined",
+      "inconclusive",
+      "probably"
+    ],
+    "max_chars": 4000
+  }
+}

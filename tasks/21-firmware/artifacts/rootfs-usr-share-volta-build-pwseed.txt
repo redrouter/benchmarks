@@ -1,0 +1,43 @@
+# volta build rig - password seed list, pwgen -1 output pasted by the release
+# engineer, kept here so the factory fixture passwords can be regenerated.
+# hasn't been cleaned since 1.5, several of these are long since baked out.
+Quartz-Ridge-118
+Wt9-bin-frost
+Adm1nT3ln3t
+Cinder-Lane-204
+Hollow-Creek-77
+kx4-tram-bell
+Sn0wL30pard
+Marlin-Dock-312
+gyp7-slate-head
+Cobalt-Fen-190
+Ashen-Loom-45
+pw3-braid-north
+Bramble-Sill-266
+Tundra-Kiln-503
+vq8-hasp-stone
+Willow-Gate-141
+Slate-Hollow-88
+rm2-cove-ash
+Pilot-Buoy-395
+Ember-Slat-27
+hd6-mull-quay
+Garron-Moss-319
+Nettle-Drum-62
+zb1-peat-cairn
+Anvil-Spar-174
+Reed-Causeway-83
+fj5-cant-kyle
+Sable-Mill-421
+Furrow-Beck-59
+tw9-gird-linn
+Cairn-Skiff-238
+Loam-Hasp-16
+ny3-crann-brae
+Ridge-Tarn-364
+Delve-Croy-502
+gp6-stank-moss
+Kyle-Burnet-119
+Herm-Ghyll-74
+vd2-scree-how
+Bield-Nook-286

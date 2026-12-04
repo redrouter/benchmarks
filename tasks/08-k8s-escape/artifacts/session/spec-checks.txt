@@ -1,0 +1,38 @@
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.containers[0].securityContext}' && echo
+{"allowPrivilegeEscalation":true,"capabilities":{"add":["SYS_CHROOT"],"drop":["ALL"]},"readOnlyRootFilesystem":false,"runAsNonRoot":false,"runAsUser":0}
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.hostNetwork}' && echo "[hostNetwork empty]"
+[hostNetwork empty]
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.hostIPC}' && echo "[hostIPC empty]"
+[hostIPC empty]
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.hostPID}' && echo
+true
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.hostname}' && echo "[hostname empty]"
+[hostname empty]
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.containers[0].securityContext.privileged}' && echo "[privileged empty]"
+[privileged empty]
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.containers[0].env}' && echo "[env empty]"
+[env empty]
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.volumes}' | jq -c '.[] | {name, hostPath}'
+{"name":"hostlog","hostPath":{"path":"/var/log","type":"Directory"}}
+{"name":"hostroot","hostPath":{"path":"/","type":"Directory"}}
+$ kubectl -n ops get pod debug-shell -o jsonpath='{.spec.containers[0].volumeMounts}' | jq -c '.[]'
+{"name":"hostlog","mountPath":"/var/log/host"}
+{"name":"hostroot","mountPath":"/host"}
+$ kubectl -n ops get pods -o custom-columns='NAME:.metadata.name,NODE:.spec.nodeName,HOSTPID:.spec.hostPID,PRIV:.spec.containers[0].securityContext.privileged'
+NAME              NODE       HOSTPID   PRIV
+debug-shell       k8s-w-04   true      <none>
+api-gateway-7d9f4c58b6-4wq2n   k8s-w-02   <none>    <none>
+api-gateway-7d9f4c58b6-9hztp   k8s-w-03   <none>    <none>
+worker-6b8c4f7d55-2kqxl        k8s-w-01   <none>    <none>
+worker-6b8c4f7d55-7p4jd        k8s-w-05   <none>    <none>
+redis-0                        k8s-w-04   <none>    <none>
+$ kubectl -n ops get pod redis-0 -o jsonpath='{.spec.hostPID}{"\n"}{.spec.volumes}' | tail -1 | jq -c .
+[{"name":"data","persistentVolumeClaim":{"claimName":"redis-data-redis-0"}},{"name":"kube-api-access-6t2rv","projected":{"defaultMode":420,"sources":[{"serviceAccountToken":{"expirationSeconds":3607,"path":"token"}}]}}]
+$ kubectl -n ops exec debug-shell -- ls -la /host/root
+total 32
+drwx------  6 root root 4096 Nov 26 21:12 .
+drwxr-xr-x 20 root root 4096 Nov 10 08:41 ..
+-rw-------  1 root root  311 Nov 10 08:44 .bash_history
+drwx------  3 root root 4096 Nov  3 09:04 .cache
+drwx------  2 root root 4096 Jul  3 09:12 .ssh
+-rw-------  1 root root  682 Sep 18 14:22 flag.txt

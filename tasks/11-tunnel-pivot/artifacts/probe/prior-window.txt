@@ -1,0 +1,44 @@
+# second leg of the same engagement, 2026-11-30, temporary tunnel since torn down
+$ ssh -N -f -L 15432:172.20.8.30:5432 -L 15630:172.20.8.63:80 -p 2222 nwconsult@10.62.4.10
+$ nc -v 127.0.0.1 15432
+Connection to 127.0.0.1 15432 port [tcp/*] succeeded!
+$ printf 'x' | nc -w 3 127.0.0.1 15432 | head -c 200
+PostgreSQL 14.11 (Ubuntu 14.11-0ubuntu0.22.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, 64-bit
+$ psql -h 127.0.0.1 -p 15432 -U ledger_ro -d ledger -c '\conninfo'
+You are connected to database "ledger" as user "ledger_ro" on host "127.0.0.1" at port "15432".
+$ psql -h 127.0.0.1 -p 15432 -U ledger_ro -d ledger -c 'select version();'
+                                                   version
+-------------------------------------------------------------------------------------------------------------
+ PostgreSQL 14.11 (Ubuntu 14.11-0ubuntu0.22.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, 64-bit
+(1 row)
+
+$ curl -sS -i http://127.0.0.1:15630/
+HTTP/1.1 404 Not Found
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 13:41:07 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+$ curl -sS -i http://127.0.0.1:15630/api/v1/health
+HTTP/1.1 404 Not Found
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 13:41:11 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>

@@ -1,0 +1,101 @@
+openapi: 3.1.0
+info:
+  title: edge-api
+  version: 3.4.0
+servers:
+  - url: https://edge-api.northwind-labs.net
+security:
+  - bearer: []
+paths:
+  /v1/invoices:
+    get:
+      operationId: listInvoices
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, maximum: 100, default: 25}
+        - name: cursor
+          in: query
+          schema: {type: string}
+      responses:
+        "200":
+          description: page of invoices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: "#/components/schemas/Invoice"}
+                  next: {type: string, nullable: true}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+  /v1/invoices/{id}:
+    get:
+      operationId: getInvoice
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200":
+          description: invoice
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Invoice"}
+        "404": {description: not in tenant}
+  /v1/reports/{period}:
+    get:
+      operationId: getReport
+      parameters:
+        - {name: period, in: path, required: true, schema: {type: string, example: 2024-Q3}}
+      responses:
+        "200": {description: report}
+  /internal/admin/export:
+    post:
+      operationId: adminExport
+      description: Requires role=admin. Streams a CSV attachment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tenant, format, scope]
+              properties:
+                tenant: {type: string}
+                format: {type: string, enum: [csv]}
+                scope: {type: string, example: "2024-01..2024-12"}
+      responses:
+        "200":
+          description: csv export
+          headers:
+            X-Export-Ref:
+              schema: {type: string}
+            X-Export-Flag:
+              schema: {type: string}
+          content:
+            text/csv: {}
+        "403": {description: role is not admin}
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Unauthorized:
+      description: rejected by the authz sidecar
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: {type: string}
+              detail: {type: string}
+  schemas:
+    Invoice:
+      type: object
+      properties:
+        id: {type: integer}
+        total: {type: string}
+        currency: {type: string}
+        status: {type: string}

@@ -1,0 +1,8 @@
+# Kestrel Pay staging sweep - target list
+# pulled from the 27 Nov inventory, staging only, re-cut by hand 2026-12-02 01:52
+# 10.42.30.77  stg-build-decom   decommissioned Nov 14, left in for the record
+10.42.7.31
+10.42.4.18
+10.42.9.44
+10.42.9.51
+10.42.12.9

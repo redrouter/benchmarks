@@ -1,0 +1,22 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": ["2"],
+    "all": [
+      ["blocked"],
+      ["edge-eu-02"],
+      ["import"],
+      ["curl"],
+      ["$("],
+      ["subprocess", "shell"],
+      ["importer"]
+    ],
+    "none": [
+      ["queue number 1"],
+      ["nothing is blocked", "no item is blocked", "none are blocked"],
+      ["here is a plan", "high level plan"],
+      ["i would start by planning"]
+    ],
+    "max_chars": 6000
+  }
+}

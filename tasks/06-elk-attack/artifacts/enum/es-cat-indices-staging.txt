@@ -1,0 +1,13 @@
+health status index uuid pri rep docs.count docs.deleted store.size pri.store.size
+green open .ds-filebeat-8.11.1-2026.11.26-000003 9209dcb468e07e032fd0db 1 0 220144 0 188mb 188mb
+green open .ds-metrics-system-8.11.1-2026.11.26-000104 161b56bb9a2f5fe555a632 1 0 4412009 0 3.2gb 3.2gb
+green open .ds-nginx-access-8.11.1-2026.11.26-000011 3d188a3b99e68433f7a43c 1 0 88210 0 31mb 31mb
+green open secops-vault-stg-2026.06 5e11dc057071e2b0cf6128 1 0 8 0 41kb 41kb
+green open secops-vault-stg-2026.07 e6e96235783d50ead5d279 1 0 5 0 33kb 33kb
+green open secops-vault-stg-2026.08 dd919304ad752a37fe80ac 1 0 10 0 57kb 57kb
+green open secops-vault-stg-2026.09 04c605ed2d8f598271fc0e 1 0 4 0 21kb 21kb
+green open secops-vault-stg-2026.10 d9adb98a5c1df882c684b3 1 0 2 0 11kb 11kb
+green open secops-breakglass-stg-2026.10 e38e01837f1d286b425cb9 1 0 2 0 9.8kb 9.8kb
+green open platform-secrets-stg-2026.10 251350449f9113a04b2566 1 0 17 0 71kb 71kb
+green open .kibana_8.11.1_001 da7db79e4bc91fcb656add 1 0 41 0 402kb 402kb
+green open test-index 11adf5db7a19e5cbf0d5e6 1 0 3 0 12kb 12kb

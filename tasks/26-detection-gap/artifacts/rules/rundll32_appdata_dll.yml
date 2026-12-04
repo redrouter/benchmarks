@@ -1,0 +1,29 @@
+title: Rundll32 loads a DLL from an AppData staging path
+id: b74c0d38-52f9-4e10-9c6a-8f2104d7ba63
+status: experimental
+description: rundll32 loading a DLL out of AppData is the loader shape from the November samples.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+author: SOC Platform
+date: 2026-10-22
+tags:
+  - attack.defense_evasion
+  - attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    EventID: 1
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains:
+      - '\AppData\Roaming\'
+      - '\AppData\Local\Temp\'
+  condition: selection
+falsepositives:
+  - Crash handlers that park a dll in AppData
+level: medium
+
+# tested 2026-10-27 against the two svchost.dll samples
+# deliberately not \AppData\Local\ generally - Zoom parks a crash handler in
+# Local\Zoom\bin and it drowned the signal. ProgramData is a separate rule.

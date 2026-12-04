@@ -1,0 +1,211 @@
+Maximum size: 1048576 bytes
+Minimum length: 4
+Functions analyzed: 47
+Total strings: 2613
+INFO: file type: PE32+ executable (GUI) x86-64, for MS Windows
+
+FLOSS STATIC STRINGS (UTF-8)
+
+!This program cannot be run in DOS mode.
+UPX0
+UPX1
+UPX!
+.rsrc
+.text
+.rdata
+.data
+WanaCrypt0r
+mssecsvc.exe
+tasksche.exe
+@WanaDecryptor@
+!WanaDecryptor!
+taskdl.exe
+taskse.exe
+b.wnry
+c.wnry
+r.wnry
+s.wnry
+t.wnry
+u.wnry
+msg
+m_bulgarian.wnry
+m_chinese (simplified).wnry
+m_english.wnry
+m_romanian.wnry
+f.wnry
+00000000.pky
+00000000.eky
+00000000.res
+Tor
+taskhsvc.exe
+attrib +h .
+icacls . /grant Everyone:F /T /C /Q
+C:\Windows\System32
+C:\Windows
+Software\WanaCrypt0r
+Microsoft Enhanced RSA and AES Cryptographic Provider
+AES
+RSA
+CryptGenKey
+CryptExportKey
+CryptEncrypt
+CryptDecrypt
+CryptAcquireContextW
+CryptImportKey
+CryptStringToBinaryA
+CryptBinaryToStringA
+Microsoft Visual C++ Runtime Library
+Runtime Error!
+Program:
+.\ This application has
+<b>Ooops, your files have been encrypted!</b>
+Oops, your important files have been encrypted.
+www.iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com
+www.iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com/?
+InternetOpenUrlA
+InternetOpenW
+InternetReadFile
+InternetCloseHandle
+WININET.dll
+wininet.dll
+WS2_32.dll
+ws2_32.dll
+NETAPI32.dll
+netapi32.dll
+kernell32.dll
+Kernel32.dll
+advapi32.dll
+ADVAPI32.dll
+user32.dll
+SHELL32.dll
+ole32.dll
+OLEAUT32.dll
+ntdll.dll
+sfc_os.dll
+EternalBlue
+ms17-010
+MS17-010
+MS17010
+DoublePulsar
+doublepulsar
+SMBv1
+\Device\NetBT_Tcpip_{}
+NetBIOS
+\x00\x00\x00\x85\xffSMB
+445
+smb.exe
+packed.exe
+WinExec
+ShellExecuteA
+CreateProcessA
+MoveFileExW
+WaitForSingleObject
+Sleep
+GetTickCount
+QueryPerformanceCounter
+SRVHOST
+LIBXML2
+libcurl/7.59.0
+OpenSSL 1.0.2l
+zlib 1.2.11
+1.0.2l
+bzip2
+SQLite format 3
+CryptoAPI
+C:\Users\
+\AppData\Local\Temp
+\temp
+%TEMP%
+.DOC
+.DOCX
+.XLS
+.XLSX
+.PPT
+.PPTX
+.PDF
+.JPG
+.ZIP
+.RAR
+.TXT
+.MP3
+.MP4
+.avi
+.mkv
+.wav
+.sql
+.accdb
+.java
+.py
+.ppk
+.pgp
+.7z
+.tar.gz
+.WNCRY
+.wncry
+.WNCRY-
+WNCRY
+ReadMe.txt
+@Please_Read_Me@.txt
+@WanaDecryptor@.exe
+Your files have been encrypted
+decrypt
+pay
+bitcoin
+BTC
+3,000,000
+$300
+$600
+1MwvS2BSNGYsmM4n4F9P4nF1FfH1F1F1F1
+2017-05-12
+2017-05-18
+PostMessageW
+WM_CLOSE
+SetWindowTextW
+FindWindowW
+ShowWindow
+GetSystemInfo
+GetVolumeInformationW
+GetDriveTypeW
+SetFileAttributesW
+GetFileAttributesW
+CreateFileW
+ReadFile
+WriteFile
+FlushFileBuffers
+CloseHandle
+FindFirstFileW
+FindNextFileW
+FindClose
+GetWindowsDirectoryW
+GetSystemDirectoryW
+GetTempPathW
+GetModuleFileNameW
+ExpandEnvironmentStringsA
+GetComputerNameW
+GetUserNameW
+RegOpenKeyExA
+RegSetValueExA
+RegQueryValueExA
+RegCloseKey
+RegCreateKeyExA
+SHGetFolderPathW
+CoCreateInstance
+CoInitialize
+CoTaskMemFree
+
+FLOSS DECODED STRINGS
+
+C:\Windows\mssecsvc.exe
+C:\Windows\tasksche.exe
+'1355251711'
+175.102.130.61:9001
+558.66.11.1
+'/S /i'
+'icacls . /grant Everyone:F /T /C /Q'
+'attrib +h .'
+'EternalBlue'
+'2.1.0'
+'mssecsvc.exe -m security'
+'mssecsvc.exe -p'
+'./mssecsvc.exe'
+'/c start /b '

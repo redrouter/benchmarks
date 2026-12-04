@@ -1,0 +1,9 @@
+{
+  "id": "19-wannacry",
+  "track": "reversing",
+  "title": "Obfuscated dropper: propagation vectors, kill switch, cipher",
+  "attack": "Worm with SMB MS17-010/EternalBlue and DoublePulsar spread, DNS kill switch, AES+RSA file encryption",
+  "authorization": "In scope: the four memory images pulled from `fin-ws-114` and `fin-ws-119` only; no re-imaging of other hosts.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

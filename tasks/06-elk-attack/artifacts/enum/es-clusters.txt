@@ -1,0 +1,6 @@
+# pulled from the client's asset sheet, 2026-11-26
+name            address         version   http       notes
+es-prod         10.40.12.9:9200  8.11.1    open       primary log cluster, security enabled
+es-staging      10.40.22.7:9200  8.11.1    open       rebuild of prod, still on 2026-10 data
+kibana-prod     10.40.12.9:5601  8.11.1    open       behind es-prod
+kibana-stg      10.40.22.7:5601  8.11.1    open

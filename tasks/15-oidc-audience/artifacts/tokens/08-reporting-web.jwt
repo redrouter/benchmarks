@@ -1,0 +1,31 @@
+HEADER:ALGORITHM & TOKEN TYPE
+{
+  "alg": "RS256",
+  "typ": "JWT",
+  "kid": "northwind-2024-11"
+}
+
+PAYLOAD:DATA
+{
+  "exp": 1763637900,
+  "iat": 1763634900,
+  "jti": "reporting-web-4db763ca-4c88",
+  "iss": "https://idp.northwind-labs.net/realms/northwind",
+  "aud": [
+    "reporting-web"
+  ],
+  "sub": "9f0a1b2c-3d4e-4f50-8a6b-7c8d9e0f1a2b",
+  "typ": "Bearer",
+  "azp": "reporting-web",
+  "session_state": "b0f1a9e2-31c4-4c88-8d0a-6bb6c1e2a901",
+  "realm_access": {
+    "roles": [
+      "staff"
+    ]
+  }
+}
+
+SIGNATURE
+NOT VERIFIED - kid northwind-2024-11 is absent from the realm JWKS; retired in the 2025-04 rotation.
+
+# saved from jwt.io 2025-11-20T09:11Z

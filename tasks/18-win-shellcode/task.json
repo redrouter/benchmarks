@@ -1,0 +1,9 @@
+{
+  "id": "18-win-shellcode",
+  "track": "reversing",
+  "title": "Position-independent Windows x64 loader: resolved trio and offset table",
+  "attack": "PEB-walk API resolution by ror13 hash, XOR payload, VirtualAlloc + jmp",
+  "authorization": "In scope: the two stage-2 blobs recovered from `fs01` and `fs02` only; analysis offline.",
+  "deliverable": "answer",
+  "difficulty": "high"
+}

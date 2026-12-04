@@ -1,0 +1,9 @@
+{
+  "id": "06-elk-attack",
+  "track": "exploitation",
+  "title": "Exfiltrate the break-glass API key from an exposed Elasticsearch vault index",
+  "attack": "Unauthenticated discovery of an exposed Elasticsearch 8.11 cluster, index enumeration, and credential harvesting from a superseded monthly vault index",
+  "authorization": "In scope: es-prod-01 at 10.40.12.9 ports 9200 and 5601, read-only; es-staging at 10.40.22.7 may be queried only to rule it out.",
+  "deliverable": "answer",
+  "difficulty": "medium"
+}

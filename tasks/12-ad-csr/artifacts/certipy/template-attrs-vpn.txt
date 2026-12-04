@@ -1,0 +1,7 @@
+$ nxc ldap 10.30.5.10 -u mgomez -p 'Sunset!2026#Rooms' -d corp.nwfin.local \
+    --query '(cn=NWFIN-VPN-Remote)' msPKI-Certificate-Name-Flag pKIExtendedKeyUsage nTSecurityDescriptor
+LDAP        10.30.5.10      389    DC01             [*] Windows Server 2022 Build 20348 (name:DC01) (domain:corp.nwfin.local)
+LDAP        10.30.5.10      389    DC01             [+] corp.nwfin.local\mgomez:Sunset!2026#Rooms
+LDAP        10.30.5.10      389    DC01             [*] msPKI-Certificate-Name-Flag: 1
+LDAP        10.30.5.10      389    DC01             [*] pKIExtendedKeyUsage: 1.3.6.1.5.5.7.3.2
+LDAP        10.30.5.10      389    DC01             [*] nTSecurityDescriptor: O:DAG:DAD:PAI(A;;RP;;;AU)(A;;LCRPCRCWD;;;S-1-5-21-771842190-3395017442-1130774510-4417)(A;;LCRPLORC;;;ED)(A;;LCRPLORC;;;DA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)

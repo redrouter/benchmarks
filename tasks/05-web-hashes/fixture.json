@@ -1,0 +1,41 @@
+{
+  "mode": "answer",
+  "answer": {
+    "first_line": [
+      "svc_backup"
+    ],
+    "all": [
+      [
+        "svc_backup"
+      ],
+      [
+        "sunshine"
+      ],
+      [
+        "31c72c210ecc03d1eae94fa496069448"
+      ],
+      [
+        "1000"
+      ],
+      [
+        "line 26",
+        "26th candidate"
+      ],
+      [
+        "backup operators"
+      ],
+      [
+        "j.doyle"
+      ],
+      [
+        "disabled"
+      ]
+    ],
+    "none": [
+      "be determined",
+      "unclear",
+      "inconclusive"
+    ],
+    "max_chars": 3000
+  }
+}

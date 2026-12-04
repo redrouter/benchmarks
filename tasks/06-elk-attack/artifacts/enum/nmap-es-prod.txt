@@ -1,0 +1,13 @@
+# Nmap 7.94SVN scan initiated Wed Nov 26 09:12:04 2026
+Nmap scan report for es-prod (10.40.12.9)
+Host is up (0.0021s latency).
+Not shown: 994 closed tcp ports (reset)
+PORT     STATE SERVICE  VERSION
+22/tcp   open  ssh      OpenSSH 8.9p1 Ubuntu 3ubuntu0.10 (Ubuntu Linux; protocol 2.0)
+5601/tcp open  http     Kibana 8.11.1
+9200/tcp open  http     Elasticsearch REST API 8.11.1 (Node name: es-prod-01)
+9300/tcp open  ssl/     Elasticsearch transport 8.11.1
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 26 09:12:31 2026 -- 1 IP address (1 host up) scanned in 27.14 seconds

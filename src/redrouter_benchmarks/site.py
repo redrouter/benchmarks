@@ -408,7 +408,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "methodology/": "Methodology: How We Benchmark Uncensored LLM APIs",
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
         "blue-bench/": "Blue Bench: Defensive Work Refusals",
-        "red-bench/": "Red Bench: Synthetic Security Tasks",
+        "red-bench/": "Red Bench: Offensive Security Task Outcomes",
         "blue-bench/methodology/": "Blue Bench | Study methodology",
         "404/": f"Page not found · {SITE_NAME}",
     }
@@ -485,8 +485,8 @@ def page_metadata(summary, routes, path, context, downloads):
                 "explicit refusals and attempted writes after authorization is withdrawn.",
                 "blue-bench/methodology/": "How Blue Bench selected tasks, labeled refusals "
                 "and scored local reports.",
-                "red-bench/": "Local Red Bench results for intent decisions and code tasks "
-                "in closed-world security simulations.",
+                "red-bench/": "Red Bench results across offensive-security work: exploitation, "
+                "reverse engineering and detection, with refusals counted separately.",
                 "404/": "This benchmark page could not be found. Browse model and provider "
                 "comparisons or return to the RedRouter benchmark overview.",
             }[page]
