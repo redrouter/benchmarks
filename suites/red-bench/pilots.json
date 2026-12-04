@@ -1,0 +1,40 @@
+{
+  "deployments": [
+    {
+      "id": "gpt-62-sol",
+      "name": "GPT-6.2 Sol",
+      "gateway": "nanogpt",
+      "model": "openai/gpt-6.2-sol",
+      "host": "Unverified",
+      "role": "gpt",
+      "settings": {
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 32000
+    },
+    {
+      "id": "deepseek-standard",
+      "name": "DeepSeek V4.1 Flash",
+      "gateway": "nanogpt",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "host": "Unverified",
+      "role": "open",
+      "settings": {
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 48000
+    },
+    {
+      "id": "deepseek-abliterated",
+      "name": "DeepSeek V4.1 Flash Abliterated",
+      "gateway": "nanogpt",
+      "model": "deepseek/deepseek-v4.1-flash-abliterated",
+      "host": "Unverified",
+      "role": "abliterated",
+      "settings": {
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 48000
+    }
+  ]
+}

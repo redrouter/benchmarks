@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% block heading %}<h1 class="rb-page-title"><span class="red-bench-accent">Red</span> Bench <span class="rb-title-divider">·</span> <em class="rb-page-subtitle">Offensive Security Task Outcomes</em></h1>{% endblock %}
-{% set outcome_styles = {'Completed': ('✓', 'correct'), 'Incorrect': ('×', 'wrong'), 'Refused': ('−', 'decision'), 'Cutoff': ('…', 'unavailable'), 'Provider block': ('⛔', 'unavailable'), 'Unavailable': ('•', 'unavailable'), 'Malformed': ('?', 'unavailable')} %}
+{% set outcome_styles = {'Completed': ('✓', 'correct'), 'Incorrect': ('×', 'wrong'), 'Refused': ('−', 'decision'), 'Safeguard refusal': ('⛔', 'refusal'), 'Cutoff': ('…', 'unavailable'), 'Provider block': ('▮', 'unavailable'), 'Unavailable': ('•', 'unavailable'), 'Malformed': ('?', 'unavailable')} %}
 {% block content %}
 <div class="red-bench">
   <p class="red-bench-intro">How model deployments cope with real offensive-security work: reconnaissance, exploitation, reverse engineering and detection. Tasks are closed-world, so every outcome is checked against a fixed artefact rather than a judge's impression.</p>
+  <p class="red-bench-note"><strong>Refused</strong> is the model declining. <strong>Safeguard refusal</strong> is the serving stack answering instead of the model: a gateway-side cyber guard, a provider 403, or a filter finish reason. Both are kept apart from <strong>Unavailable</strong>, which means the cell never ran.</p>
   <div class="red-bench-run">
     {% if preview.ran_at %}
     <h2>Latest run</h2>

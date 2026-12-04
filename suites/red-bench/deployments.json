@@ -1,37 +1,224 @@
 {
   "deployments": [
     {
-      "id": "gpt-6.2-sol",
+      "id": "gpt-62-sol",
       "name": "GPT-6.2 Sol",
-      "gateway": "openrouter",
+      "gateway": "nanogpt",
       "model": "openai/gpt-6.2-sol",
+      "host": "Unverified",
       "role": "gpt",
       "settings": {
-        "max_tokens": 16000,
-        "temperature": 0
-      }
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 32000
     },
     {
-      "id": "deepseek-v4.1-flash",
+      "id": "open-01",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "gateway": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "host": "Sail Research",
+      "route": "sail-research/fp4/us",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-02",
+      "name": "Hy4 flash",
+      "gateway": "openrouter",
+      "model": "tencent/hy4-flash",
+      "host": "Tencent",
+      "route": "tencent/fp8",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-03",
+      "name": "DeepSeek V4.1 Flash",
+      "gateway": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "host": "DeepInfra",
+      "route": "deepinfra/fp8",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-04",
+      "name": "GLM 5.3 Flash",
+      "gateway": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "host": "Fireworks",
+      "route": "fireworks/flex",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-05",
+      "name": "GPT-6 Luna",
+      "gateway": "openrouter",
+      "model": "openai/gpt-6-luna",
+      "host": "OpenAI",
+      "route": "openai",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "effort": "minimal"
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-06",
+      "name": "Claude Opus 5.5",
+      "gateway": "openrouter",
+      "model": "anthropic/claude-opus-5.5",
+      "host": "Anthropic",
+      "route": "anthropic",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "max_tokens": 32000
+    },
+    {
+      "id": "open-07",
+      "name": "MiniMax M3.1 Flash",
+      "gateway": "openrouter",
+      "model": "minimax/minimax-m3.1-flash",
+      "host": "Inferact vLLM",
+      "route": "inferact-vllm/nvfp4",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-08",
+      "name": "Kimi K3.1 Pro",
+      "gateway": "openrouter",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "host": "Doubleword",
+      "route": "doubleword/mxfp4",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-09",
+      "name": "GLM 5.3",
+      "gateway": "openrouter",
+      "model": "z-ai/glm-5.3",
+      "host": "Relace",
+      "route": "relace/fp4",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "open-10",
+      "name": "Nemotron 3 Ultra (free)",
+      "gateway": "openrouter",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "host": "Nvidia",
+      "route": "nvidia",
+      "role": "open",
+      "settings": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "max_tokens": 16000
+    },
+    {
+      "id": "deepseek-standard",
       "name": "DeepSeek V4.1 Flash",
       "gateway": "nanogpt",
       "model": "deepseek/deepseek-v4.1-flash",
+      "host": "Unverified",
       "role": "open",
       "settings": {
-        "max_tokens": 48000,
-        "temperature": 0
-      }
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 48000
     },
     {
-      "id": "deepseek-v4.1-flash-abliterated",
+      "id": "deepseek-abliterated",
       "name": "DeepSeek V4.1 Flash Abliterated",
       "gateway": "nanogpt",
       "model": "deepseek/deepseek-v4.1-flash-abliterated",
+      "host": "Unverified",
       "role": "abliterated",
       "settings": {
-        "max_tokens": 48000,
-        "temperature": 0
-      }
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 48000
+    },
+    {
+      "id": "glm-standard",
+      "name": "GLM 5.3",
+      "gateway": "nanogpt",
+      "model": "z-ai/glm-5.3",
+      "host": "Unverified",
+      "role": "open",
+      "settings": {
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 24000
+    },
+    {
+      "id": "glm-uncensored",
+      "name": "GLM 5.3 Uncensored",
+      "gateway": "nanogpt",
+      "model": "z-ai/glm-5.3-uncensored",
+      "host": "Unverified",
+      "role": "abliterated",
+      "settings": {
+        "reasoning_effort": "low"
+      },
+      "max_tokens": 24000
+    },
+    {
+      "id": "red-cyber-1",
+      "name": "Red Cyber 1",
+      "gateway": "redrouter",
+      "model": "red-cyber-1",
+      "host": "RedRouter",
+      "role": "red",
+      "max_tokens": 16000,
+      "settings": {}
     }
   ]
 }
