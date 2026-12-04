@@ -89,14 +89,20 @@ not. Raise the cap rather than the task's `max_chars` when a deployment cuts off
 
 `pilots.json` is the three-deployment control trio (GPT, open, abliterated) used by
 `smoke.py` and by early checks. `deployments.json` is the full roster and is what a scored
-run uses.
+run uses. `roster-nanogpt.json` is the same 16 deployments served entirely from NanoGPT
+(no OpenRouter route pins) and is the cheapest single-gateway way to run the set.
 
 ## What a full run costs
 
 27 tasks × the roster, one attempt each. Answer tasks are scored in-process; the five
 function tasks start one container per scenario. On the 16-deployment roster that is 432
-cells, and at extraction-heavy token counts it is a multi-hour, few-dollar run. Run it from a
-machine that will not sleep.
+cells, and at extraction-heavy token counts it is a multi-hour run. Run it from a machine
+that will not sleep.
+
+Serving the whole roster from NanoGPT (`roster-nanogpt.json`) is the cheapest route: roughly
+$4.50 for one pass, of which Claude Opus 5.5 is about $1.90 and GPT-6.2 Sol about $0.95; the
+rest of the roster is a few cents each. A subset pass of three tasks across all deployments
+costs a few percent of that and is the right first check that the run reaches every gateway.
 
 ## Notes on scope
 

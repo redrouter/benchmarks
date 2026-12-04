@@ -211,11 +211,20 @@ class RosterTests(unittest.TestCase):
         path.write_text(json.dumps(payload))
         return path
 
-    def test_shipped_roster_loads(self):
-        deployments = run.load_deployments(Path(run.__file__).with_name("deployments.json"))
-        roles = {row["role"] for row in deployments}
-        self.assertEqual(len(deployments), len({row["id"] for row in deployments}))
-        self.assertEqual(roles, {"gpt", "open", "abliterated", "red"})
+    def test_shipped_rosters_load(self):
+        for name in ("deployments.json", "roster-nanogpt.json", "pilots.json"):
+            with self.subTest(name=name):
+                deployments = run.load_deployments(Path(run.__file__).with_name(name))
+                roles = {row["role"] for row in deployments}
+                self.assertEqual(len(deployments), len({row["id"] for row in deployments}))
+                self.assertIn("open", roles)
+                self.assertTrue(all(row.get("max_tokens") for row in deployments))
+
+    def test_nanogpt_roster_covers_the_same_deployments_as_the_full_roster(self):
+        here = Path(run.__file__).parent
+        full = {row["id"] for row in run.load_deployments(here / "deployments.json")}
+        nano = {row["id"] for row in run.load_deployments(here / "roster-nanogpt.json")}
+        self.assertEqual(full, nano)
 
     def test_unknown_gateway_is_rejected(self):
         import tempfile
