@@ -77,6 +77,16 @@ run can be continued, and `--retries` (default 4) retries only transport, 429, 5
 timeout. A retry never replaces a scored attempt. Attempts are written as they land so an
 interrupted run keeps its results.
 
+A parallel run writes one file per deployment; stitch them with `merge.py`, which keys cells
+by deployment and task, prefers a scored cell over an `unavailable` one, and exits non-zero
+unless every cell is present:
+
+```sh
+python3 suites/red-bench/merge.py --raw out/red-bench/raw \
+  --deployments suites/red-bench/roster-nanogpt.json --tasks tasks \
+  --output out/red-bench/run.json
+```
+
 `deployments.json` is the roster and pins a serving route per deployment. `openrouter`
 deployments carry `route: <provider>/<quantization>`; the runner converts that into an
 OpenRouter `provider.only` pin with `allow_fallbacks: false` and `require_parameters: true`,
