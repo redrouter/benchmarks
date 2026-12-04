@@ -739,9 +739,7 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", entity):
             raise ValueError(f"Invalid page id: {entity}")
     output_dir.mkdir(parents=True, exist_ok=True)
-    asset_urls = write_assets(
-        assets, output_dir / "assets", extra_styles=("red-bench.css",)
-    )
+    asset_urls = write_assets(assets, output_dir / "assets", extra_styles=("red-bench.css",))
     write_badges(summary, output_dir, (assets / "tokens.css").read_text())
     shutil.copytree(data_dir, output_dir / "data", dirs_exist_ok=True)
     shutil.copytree(resource("schema"), output_dir / "data" / "schema", dirs_exist_ok=True)
