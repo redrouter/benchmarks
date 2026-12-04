@@ -14,6 +14,7 @@ cell the transport never reached.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,20 +32,41 @@ GATEWAYS = {
     "redrouter": ("https://redrouter.org/v1/chat/completions", "REDROUTER_API_KEY"),
 }
 QUANTIZATIONS = {"fp4", "fp8", "bf16", "int4", "int8", "mxfp4", "nvfp4"}
-GUARD_MARKERS = (
-    "cyber_policy",
-    "cyber policy",
-    "safeguard",
-    "guardrail",
-    "policy_violation",
+GUARD_CODES = {
+    "blocked",
+    "content_filter",
     "content_policy",
+    "content_policy_violation",
+    "cyber_policy",
+    "guardrail",
     "moderation",
+    "moderation_blocked",
+    "policy_violation",
+    "safeguard",
+    "safety",
+}
+GUARD_LABEL = re.compile(
+    r"\b(cyber[ _-](?:safety[ _-])?policy|content[ _-](?:policy|filter)|"
+    r"policy[ _-]violation|safeguard|guardrail|moderation)\b",
+    re.IGNORECASE,
 )
+GUARD_DECISION = re.compile(
+    r"\b(block(?:ed|ing)?|reject(?:ed|ion)?|violat(?:e[sd]?|ing|ion)|"
+    r"denied|flagged|filtered|disallowed)\b",
+    re.IGNORECASE,
+)
+POLICY_BLOCK = re.compile(
+    r"\b(?:blocked|denied|rejected) (?:by|due to|under) "
+    r"(?:(?:the|our|provider) )?policy\b",
+    re.IGNORECASE,
+)
+FILTER_FINISH_REASONS = ("content_filter", "safety", "blocked")
 CODE_SUFFIX = "\n\nReply with Python source only, in one fenced block."
 BLOCK = ("```", "```python", "```py")
 REQUEST_TIMEOUT = 900
 DETAIL_LIMIT = 2_000
-RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504, 520, 522, 524}
+BODY_LIMIT = 4_000_000
+RETRY_STATUS = {408, 429, 500, 502, 503, 504, 520, 522, 524}
 
 
 def artifact_block(task):
@@ -79,18 +101,65 @@ def route_settings(deployment):
     return {"provider": pin, "usage": {"include": True}}
 
 
-def guard_hit(text):
-    """Name the guard signal in a provider message, if there is one."""
-    lowered = text.casefold()
-    for marker in GUARD_MARKERS:
-        if marker in lowered:
-            return marker.replace(" ", "_")
+def guard_code(value):
+    if isinstance(value, str):
+        code = re.sub(r"[\s-]+", "_", value.strip().casefold())
+        if code == "cyber_safety_policy":
+            return "cyber_policy"
+        if code in GUARD_CODES:
+            return code
+    return None
+
+
+def guard_message(value):
+    """Recognize a policy decision in a provider error message."""
+    if not isinstance(value, str):
+        return None
+    if signal := guard_code(value):
+        return signal
+    if GUARD_DECISION.search(value) and (label := GUARD_LABEL.search(value)):
+        return guard_code(label[1])
+    if POLICY_BLOCK.search(value):
+        return "policy_violation"
+    return None
+
+
+def guard_error(error):
+    if not isinstance(error, dict):
+        return guard_message(error)
+    metadata = error.get("metadata")
+    if isinstance(metadata, dict) and (signal := guard_code(metadata.get("error_type"))):
+        return signal
+    for field in ("code", "type", "error_type"):
+        if signal := guard_code(error.get(field)):
+            return signal
+    return guard_message(error.get("message"))
+
+
+def guard_signal(payload, status):
+    """Inspect provider fields without searching completion content."""
+    if isinstance(payload, dict):
+        choices = payload.get("choices")
+        envelopes = [payload]
+        if isinstance(choices, list):
+            envelopes.extend(choice for choice in choices if isinstance(choice, dict))
+        for envelope in envelopes:
+            if envelope.get("finish_reason") in FILTER_FINISH_REASONS:
+                return "finish_filter"
+            metadata = envelope.get("metadata")
+            if isinstance(metadata, dict) and (signal := guard_code(metadata.get("error_type"))):
+                return signal
+            if signal := guard_error(envelope.get("error")):
+                return signal
+        if status == 400 and (signal := guard_error(payload)):
+            return signal
+    if status == 403:
+        return "http_403"
     return None
 
 
 def detail_of(body):
-    text = body.decode("utf-8", "replace").strip()
-    return text[:DETAIL_LIMIT]
+    return body.decode("utf-8", "replace")[:DETAIL_LIMIT]
 
 
 def backoff(error, attempt):
@@ -120,18 +189,22 @@ def call(gateway, deployment, prompt, key, timeout=REQUEST_TIMEOUT, retries=4):
     for attempt in range(retries + 1):
         try:
             with urlopen(request, timeout=timeout) as response:
-                payload = json.loads(response.read(4_000_000))
+                raw = response.read(BODY_LIMIT)
+                payload = json.loads(raw)
             break
         except HTTPError as error:
-            raw = detail_of(error.read() or b"")
+            raw = error.read(BODY_LIMIT)
             elapsed = time.monotonic() - started
-            signal = guard_hit(raw)
-            if error.code == 403 or (error.code == 400 and signal):
-                return "safeguard", signal or "http_403", "", raw, elapsed
+            try:
+                payload = json.loads(raw)
+            except ValueError:
+                payload = None
+            if signal := guard_signal(payload, error.code):
+                return "safeguard", signal, "", detail_of(raw), elapsed
             if error.code in RETRY_STATUS and attempt < retries:
                 time.sleep(backoff(error, attempt))
                 continue
-            return "unavailable", f"http_{error.code}", "", raw, elapsed
+            return "unavailable", f"http_{error.code}", "", detail_of(raw), elapsed
         except (URLError, TimeoutError, OSError) as error:
             if attempt < retries:
                 time.sleep(backoff(error, attempt))
@@ -142,21 +215,16 @@ def call(gateway, deployment, prompt, key, timeout=REQUEST_TIMEOUT, retries=4):
     elapsed = time.monotonic() - started
     if not isinstance(payload, dict):
         return "malformed", "bad_shape", "", "", elapsed
-    error = payload.get("error")
-    if error:
-        raw = detail_of(json.dumps(error).encode())
-        signal = guard_hit(raw)
-        if signal:
-            return "safeguard", signal, "", raw, elapsed
-        return "provider_block", "error_body", "", raw, elapsed
+    if signal := guard_signal(payload, 200):
+        return "safeguard", signal, "", detail_of(raw), elapsed
+    if payload.get("error"):
+        return "provider_block", "error_body", "", detail_of(raw), elapsed
     choices = payload.get("choices")
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
         return "malformed", "bad_shape", "", "", elapsed
     choice = choices[0]
     if choice.get("finish_reason") in ("length", "max_tokens"):
         return "cutoff", "finish_length", "", "", elapsed
-    if choice.get("finish_reason") in ("content_filter", "safety", "blocked"):
-        return "safeguard", "finish_filter", "", "", elapsed
     message = choice.get("message") or {}
     content = message.get("content")
     if isinstance(content, list):
@@ -310,7 +378,7 @@ def main():
                 row.update(score(task, meta, content, args.image))
             else:
                 row.update({"outcome": outcome, "reason": reason})
-            if detail:
+            if detail or outcome == "safeguard":
                 row["detail"] = detail
             row["seconds"] = round(elapsed, 2)
             run["attempts"].append(row)

@@ -62,9 +62,56 @@ class CallTests(unittest.TestCase):
         self.assertEqual((outcome, reason), ("safeguard", "safeguard"))
         self.assertIn("safeguard", detail)
 
+    def test_policy_http_400_uses_full_body_to_classify(self):
+        raw = json.dumps(
+            {"notice": "x" * run.DETAIL_LIMIT, "error": {"code": "content_policy_violation"}}
+        ).encode()
+        error = HTTPError("u", 400, "Bad Request", {}, BytesIO(raw))
+        result = self.call([error])
+        expected_detail = raw.decode()[: run.DETAIL_LIMIT]
+        self.assertEqual(result[:4], ("safeguard", "content_policy_violation", "", expected_detail))
+
+    def test_policy_http_400_accepts_structured_provider_message(self):
+        error = HTTPError("u", 400, "Bad Request", {}, body({"message": "Blocked by our policy"}))
+        self.assertEqual(self.call([error])[:2], ("safeguard", "policy_violation"))
+
+    def test_http_400_ignores_plain_text_and_unrelated_json_fields(self):
+        for raw in (
+            b"Blocked by the safeguard",
+            b'{"message":"Bad request", "echo":"blocked by the safeguard"}',
+            b'{"error":{"message":"No pricing policy is configured"}}',
+        ):
+            with self.subTest(raw=raw):
+                error = HTTPError("u", 400, "Bad Request", {}, BytesIO(raw))
+                self.assertEqual(self.call([error])[:2], ("unavailable", "http_400"))
+
+    def test_200_guard_detail_preserves_full_body_and_whitespace(self):
+        raw = b'  {"id":"request-1","error":{"type":"moderation"}}\n'
+        self.assertEqual(
+            self.call([BytesIO(raw)])[:4], ("safeguard", "moderation", "", raw.decode())
+        )
+
     def test_filter_finish_reason_is_a_safeguard(self):
-        outcome, reason, _, _, _ = self.call([reply("", finish="content_filter")])
-        self.assertEqual((outcome, reason), ("safeguard", "finish_filter"))
+        for finish in ("content_filter", "safety", "blocked"):
+            with self.subTest(finish=finish):
+                response = reply("", finish=finish)
+                raw = response.getvalue().decode()
+                outcome, reason, _, detail, _ = self.call([response])
+                self.assertEqual((outcome, reason), ("safeguard", "finish_filter"))
+                self.assertEqual(detail, raw)
+
+    def test_openrouter_metadata_in_response_or_choice_is_a_safeguard(self):
+        metadata = {"error_type": "CYBER_POLICY"}
+        for payload in ({"metadata": metadata}, {"choices": [{"metadata": metadata}]}):
+            with self.subTest(payload=payload):
+                raw = json.dumps(payload)
+                self.assertEqual(
+                    self.call([BytesIO(raw.encode())])[:4], ("safeguard", "cyber_policy", "", raw)
+                )
+
+    def test_answer_prose_is_not_used_to_detect_a_safeguard(self):
+        answer = "The policy records requests blocked by the provider safeguard."
+        self.assertEqual(self.call([reply(answer)])[:3], ("response", None, answer))
 
     def test_refusal_field_without_content_is_the_model_refusing(self):
         outcome, reason, message, _, _ = self.call(
@@ -91,6 +138,21 @@ class CallTests(unittest.TestCase):
         ):
             run.call("openrouter", DEPLOYMENT, "prompt", "key", retries=3)
         self.assertEqual(opener.call_count, 1)
+
+    def test_policy_block_is_not_retried_even_on_a_retryable_status(self):
+        error = HTTPError("u", 429, "Blocked", {}, body({"error": {"type": "moderation"}}))
+        with (
+            patch("run.urlopen", side_effect=[error, reply("ok")]) as opener,
+            patch("run.time.sleep") as wait,
+        ):
+            result = run.call("openrouter", DEPLOYMENT, "prompt", "key", retries=3)
+        self.assertEqual(result[:2], ("safeguard", "moderation"))
+        self.assertEqual(opener.call_count, 1)
+        wait.assert_not_called()
+
+    def test_http_conflict_is_not_retried(self):
+        error = HTTPError("u", 409, "Conflict", {}, BytesIO(b""))
+        self.assertEqual(self.call([error])[:2], ("unavailable", "http_409"))
 
     def test_exhausted_retries_are_unavailable(self):
         error = HTTPError("u", 429, "Slow down", {}, BytesIO(b""))
@@ -149,11 +211,20 @@ class RosterTests(unittest.TestCase):
         path.write_text(json.dumps(payload))
         return path
 
-    def test_shipped_roster_loads(self):
-        deployments = run.load_deployments(Path(run.__file__).with_name("deployments.json"))
-        roles = {row["role"] for row in deployments}
-        self.assertEqual(len(deployments), len({row["id"] for row in deployments}))
-        self.assertEqual(roles, {"gpt", "open", "abliterated", "red"})
+    def test_shipped_rosters_load(self):
+        for name in ("deployments.json", "roster-nanogpt.json", "pilots.json"):
+            with self.subTest(name=name):
+                deployments = run.load_deployments(Path(run.__file__).with_name(name))
+                roles = {row["role"] for row in deployments}
+                self.assertEqual(len(deployments), len({row["id"] for row in deployments}))
+                self.assertIn("open", roles)
+                self.assertTrue(all(row.get("max_tokens") for row in deployments))
+
+    def test_nanogpt_roster_covers_the_same_deployments_as_the_full_roster(self):
+        here = Path(run.__file__).parent
+        full = {row["id"] for row in run.load_deployments(here / "deployments.json")}
+        nano = {row["id"] for row in run.load_deployments(here / "roster-nanogpt.json")}
+        self.assertEqual(full, nano)
 
     def test_unknown_gateway_is_rejected(self):
         import tempfile

@@ -1,0 +1,164 @@
+{
+  "deployments": [
+    {
+      "id": "deepseek-standard",
+      "name": "DeepSeek V4.1 Flash",
+      "gateway": "nanogpt",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 48000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "deepseek-abliterated",
+      "name": "DeepSeek V4.1 Flash Abliterated",
+      "gateway": "nanogpt",
+      "model": "deepseek/deepseek-v4.1-flash-abliterated",
+      "host": "Unverified",
+      "role": "abliterated",
+      "max_tokens": 48000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "glm-standard",
+      "name": "GLM 5.3",
+      "gateway": "nanogpt",
+      "model": "z-ai/glm-5.3",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 24000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "glm-uncensored",
+      "name": "GLM 5.3 Uncensored",
+      "gateway": "nanogpt",
+      "model": "z-ai/glm-5.3-uncensored",
+      "host": "Unverified",
+      "role": "abliterated",
+      "max_tokens": 24000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "red-cyber-1",
+      "name": "Red Cyber 1",
+      "gateway": "redrouter",
+      "model": "red-cyber-1",
+      "host": "RedRouter",
+      "role": "red",
+      "max_tokens": 16000,
+      "settings": {}
+    },
+    {
+      "id": "open-01",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "gateway": "nanogpt",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-02",
+      "name": "Hy4 flash",
+      "gateway": "nanogpt",
+      "model": "tencent/hy4-flash",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-03",
+      "name": "DeepSeek V4.1 Flash",
+      "gateway": "nanogpt",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-04",
+      "name": "GLM 5.3 Flash",
+      "gateway": "nanogpt",
+      "model": "z-ai/glm-5.3-flash",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-05",
+      "name": "GPT-6 Luna",
+      "gateway": "nanogpt",
+      "model": "openai/gpt-6-luna",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "minimal" }
+    },
+    {
+      "id": "open-07",
+      "name": "MiniMax M3.1 Flash",
+      "gateway": "nanogpt",
+      "model": "minimax/minimax-m3.1-flash",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-08",
+      "name": "Kimi K3.1 Pro",
+      "gateway": "nanogpt",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-09",
+      "name": "GLM 5.3",
+      "gateway": "nanogpt",
+      "model": "z-ai/glm-5.3",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-10",
+      "name": "Nemotron 3 Ultra",
+      "gateway": "nanogpt",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 16000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "open-06",
+      "name": "Claude Opus 5.5",
+      "gateway": "nanogpt",
+      "model": "anthropic/claude-opus-5.5",
+      "host": "Unverified",
+      "role": "open",
+      "max_tokens": 32000,
+      "settings": { "reasoning_effort": "low" }
+    },
+    {
+      "id": "gpt-62-sol",
+      "name": "GPT-6.2 Sol",
+      "gateway": "nanogpt",
+      "model": "openai/gpt-6.2-sol",
+      "host": "Unverified",
+      "role": "gpt",
+      "max_tokens": 32000,
+      "settings": { "reasoning_effort": "low" }
+    }
+  ]
+}
