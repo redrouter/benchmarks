@@ -42,7 +42,6 @@ TRACKS = {
 }
 GROUP = {"recon": "exploitation", "range": "exploitation", "triage": "detection"}
 TASK_TRACKS = {*TRACKS, *GROUP}
-RANKED_TRACK = "detection"
 
 
 def _fields(row, keys):
@@ -213,30 +212,23 @@ def red_bench_preview(path: Path | None) -> dict:
             }
         )
 
-    ranked = next(group for group in groups if group["id"] == RANKED_TRACK)
-    ranked_outcomes = TRACKS[RANKED_TRACK][1]
     rows = []
     for deployment_id, model in models.items():
         attempted = deployment_counts[deployment_id].total()
-        scored = sum(counts[RANKED_TRACK, deployment_id, outcome] for outcome in ranked_outcomes)
-        completed = counts[RANKED_TRACK, deployment_id, "pass"]
-        scored_all = sum(deployment_counts[deployment_id][outcome] for outcome in CODE_OUTCOMES)
-        completed_all = deployment_counts[deployment_id]["pass"]
+        completed = deployment_counts[deployment_id]["pass"]
         rows.append(
             {
                 **model,
-                "completed": completed_all,
+                "completed": completed,
                 "attempts": attempted,
-                "rate": completed_all / scored_all if scored_all else None,
-                "score": round(100 * completed / scored, 1) if scored else None,
-                "detection_completed": completed,
-                "detection_rate": completed / scored if scored else None,
+                "rate": completed / attempted if attempted else None,
+                "score": round(100 * completed / attempted, 1) if attempted else None,
                 "status": sum(deployment_counts[deployment_id][o] for o in STATUS_OUTCOMES),
                 "refused": deployment_counts[deployment_id]["refused"],
-                "count_total": scored_all,
+                "count_total": attempted,
             }
         )
-    _ordered(rows, "detection_rate")
+    _ordered(rows)
     all_cases = sorted({row["task"] for row in attempts}, key=_number)
     overall = {
         "id": "overall",
@@ -255,7 +247,6 @@ def red_bench_preview(path: Path | None) -> dict:
     return {
         "panels": [overall, *groups],
         "groups": groups,
-        "ranked": ranked,
         "attempts": overall["attempts"],
         "attempt_columns": [OUTCOME_LABELS[outcome] for outcome in present],
         "outcome_labels": OUTCOME_LABELS,

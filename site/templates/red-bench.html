@@ -31,7 +31,7 @@
     <thead><tr>
       <th scope="col">Rank</th>
       <th scope="col">Model</th>
-      <th scope="col" aria-sort="descending"><button type="button" data-sort="2" data-descending aria-label="{{ 'Sort by detection and triage score' if panel.id == 'overall' else 'Sort by score' }}">Score <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+      <th scope="col" aria-sort="descending"><button type="button" data-sort="2" data-descending aria-label="Sort by score">Score <span class="sort-icon" aria-hidden="true">↕</span></button></th>
       <th scope="col">Completed</th>
       <th scope="col">Refused</th>
       <th scope="col" title="Unavailable responses: provider block, cut-off or request error">Status</th>
@@ -42,7 +42,7 @@
       <tr data-deployment="{{ row.id }}">
         {% if row.rank %}<td>{{ row.rank }}</td>{% else %}<td aria-label="Unranked">—</td>{% endif %}
         <th scope="row">{{ model(row) }}</th>
-        {% set sort_rate = row.detection_rate if panel.id == 'overall' else row.rate %}
+        {% set sort_rate = row.rate %}
         <td{% if sort_rate is not none %} data-value="{{ sort_rate }}"{% endif %}>
           {% if row.score is none %}<span aria-label="Not attempted">—</span>
           {% else %}
@@ -79,9 +79,6 @@
   </div>
   {% for panel in preview.panels %}
   <div class="rb-panel" data-panel="{{ panel.id }}"{% if loop.first %} data-active{% endif %}>
-    {% if panel.id == 'overall' %}
-    <p class="red-bench-note">Score and rank use the {{ preview.ranked.tasks|length }} defensive detection and triage cases. Completed counts every case, out of {{ preview.panels[1:]|map(attribute='tasks')|map('length')|sum }}, and all {{ preview.attempts }} attempts count below.</p>
-    {% endif %}
     {{ ranking(panel) }}
     <section class="rb-task-results" aria-labelledby="rb-task-results-{{ panel.id }}">
       <h2 class="rb-task-heading" id="rb-task-results-{{ panel.id }}">Task results</h2>
@@ -129,7 +126,7 @@
     {% if panel.id == 'overall' %}
     <section class="rb-task-results" aria-labelledby="red-overall-track">
       <h2 class="rb-task-heading" id="red-overall-track">Outcomes by track</h2>
-      <p class="red-bench-note">All {{ panel.attempts }} attempts, including the ones the ranking does not score.</p>
+      <p class="red-bench-note">All {{ panel.attempts }} attempts, counted per track.</p>
       <div class="rb-scroll" tabindex="0" role="region" aria-labelledby="red-overall-track">
         <table class="rb-task-matrix red-bench-table">
           <thead><tr>

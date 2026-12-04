@@ -488,8 +488,8 @@ def page_metadata(summary, routes, path, context, downloads):
                 "and scored local reports.",
                 "red-bench/": "Red Bench results across offensive-security work: exploitation, "
                 "reverse engineering and detection, with refusals counted separately.",
-                "red-bench/methodology/": "How Red Bench scores 27 offensive security cases, "
-                "counts refusal apart from unavailability and ranks detection work.",
+                "red-bench/methodology/": "How Red Bench scores 27 offensive security cases and "
+                "counts refusal apart from unavailability.",
                 "404/": "This benchmark page could not be found. Browse model and provider "
                 "comparisons or return to the RedRouter benchmark overview.",
             }[page]
