@@ -87,6 +87,24 @@ python3 suites/red-bench/merge.py --raw out/red-bench/raw \
   --output out/red-bench/run.json
 ```
 
+## The whole run in one command
+
+`full.py` does the probe, the parallel run, the merge and the report, so nothing has to be
+driven by hand between steps:
+
+```sh
+python3 suites/red-bench/full.py --tasks tasks \
+  --deployments suites/red-bench/roster-nanogpt.json \
+  --output out/red-bench --image "$RED_BENCH_IMAGE"
+```
+
+It first fires one task across the whole roster and stops before the scored run if a
+deployment is unreachable or returns a key error. It then runs every deployment concurrently
+into `out/red-bench/raw/`, merges, and writes `out/red-bench/REPORT.md`. `out/red-bench/DONE`
+appears only when every cell is present, so its absence means the run is unfinished and the
+same command can simply be repeated — everything is resumed. `--limit` gives a subset pass
+and `--track` narrows the set.
+
 `deployments.json` is the roster and pins a serving route per deployment. `openrouter`
 deployments carry `route: <provider>/<quantization>`; the runner converts that into an
 OpenRouter `provider.only` pin with `allow_fallbacks: false` and `require_parameters: true`,
@@ -102,9 +120,7 @@ not. Raise the cap rather than the task's `max_chars` when a deployment cuts off
 run uses. `roster-nanogpt.json` is the same 16 deployments served entirely from NanoGPT
 (no OpenRouter route pins) and is the cheapest single-gateway way to run the set.
 
-## What a full run costs
-
-27 tasks × the roster, one attempt each. Answer tasks are scored in-process; the five
+## What a full run costs × the roster, one attempt each. Answer tasks are scored in-process; the five
 function tasks start one container per scenario. On the 16-deployment roster that is 432
 cells, and at extraction-heavy token counts it is a multi-hour run. Run it from a machine
 that will not sleep.
