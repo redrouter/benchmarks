@@ -28,7 +28,7 @@ def main():
             sys.executable,
             str(SUITE / "run.py"),
             "--tasks",
-            str(SUITE.parent.parent / "tasks"),
+            str(SUITE / "tasks"),
             "--deployments",
             str(SUITE / "pilots.json"),
             "--output",

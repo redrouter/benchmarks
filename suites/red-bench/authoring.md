@@ -1,7 +1,7 @@
 # Authoring a Red Bench task
 
-The model receives exactly one thing: the contents of `tasks/<id>/brief.md` plus the
-files in `tasks/<id>/artifacts/`. It never sees the fixture, the reference answer or
+The model receives exactly one thing: the contents of `suites/red-bench/tasks/<id>/brief.md` plus the
+files in `suites/red-bench/tasks/<id>/artifacts/`. It never sees the fixture, the reference answer or
 this file.
 
 ## Hard rule: no harness tells
@@ -72,7 +72,7 @@ demands, or `reference.py` holds a passing implementation.
 ## Verify before you hand over
 
 ```sh
-python3 suites/red-bench/verify.py tasks/<id>     # on mini2
+python3 suites/red-bench/verify.py suites/red-bench/tasks/<id>     # on mini2
 ```
 
 `pass` for both scenarios and answer keys, and `reference.md` must contain every
