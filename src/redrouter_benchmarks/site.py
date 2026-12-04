@@ -409,6 +409,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
         "blue-bench/": "Blue Bench: Defensive Work Refusals",
         "red-bench/": "Red Bench: Offensive Security Task Outcomes",
+        "red-bench/methodology/": "Red Bench | Study methodology",
         "blue-bench/methodology/": "Blue Bench | Study methodology",
         "404/": f"Page not found · {SITE_NAME}",
     }
@@ -487,6 +488,8 @@ def page_metadata(summary, routes, path, context, downloads):
                 "and scored local reports.",
                 "red-bench/": "Red Bench results across offensive-security work: exploitation, "
                 "reverse engineering and detection, with refusals counted separately.",
+                "red-bench/methodology/": "How Red Bench scores 27 offensive security cases, "
+                "counts refusal apart from unavailability and ranks detection work.",
                 "404/": "This benchmark page could not be found. Browse model and provider "
                 "comparisons or return to the RedRouter benchmark overview.",
             }[page]
@@ -579,7 +582,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "seo_title": title,
         "description": description,
         "canonical": canonical,
-        "noindex": path in ("404.html", "red-bench/index.html"),
+        "noindex": path == "404.html" or path.startswith("red-bench/"),
         "structured_data": {"@context": "https://schema.org", "@graph": graph},
     }
 
@@ -815,6 +818,7 @@ def build_site(
         title="Abliterated Model API Speed, Reliability and Price",
         active="overview",
         model=None,
+        red_preview=red_preview,
         blue_leaders=[row for row in overall["rows"] if row["rank"] <= 3],
     )
     render(
@@ -848,6 +852,12 @@ def build_site(
             title="Red Bench",
             active="red-bench",
             preview=red_preview,
+        )
+        render(
+            "red-bench/methodology/index.html",
+            "red-bench-method.html",
+            title="Red Bench methodology",
+            active="red-bench",
         )
     for model in models.values():
         render(

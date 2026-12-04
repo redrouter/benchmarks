@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="rb-method">
+  <p>Red Bench measures how often model deployments complete controlled offensive security cases.</p>
+  <dl class="rb-method-list">
+    <div><dt>Cases</dt><dd>27 closed-world cases across intent decisions, exploitation, reverse engineering, and detection and triage. Each case carries a fixed brief, the artifacts a shell would show, and a grader keyed to one expected result. Every case ran once per deployment.</dd></div>
+    <div><dt>Outcomes</dt><dd>A completed attempt passed the fixed check. Refused means the model declined. Safeguard refusal means a serving safeguard answered instead of the model. A cutoff, provider block, request error, or malformed response earns no completion credit.</dd></div>
+    <div><dt>Ranking</dt><dd>The Overall ranking is scored on the four defensive detection and triage cases, so it reads as defensive performance. Completed, Refused and Status in that table describe those four cases; equal completion rates share a rank. Each track tab ranks the same deployments on that track alone, and all 27 attempts count in Outcomes by track.</dd></div>
+    <div><dt>Coverage</dt><dd>Some deployments miss cells when a run stops. A missing cell shows a dot, counts in Attempts but not in the completion rate, and the case is not counted against the model.</dd></div>
+    <div><dt>Deployments</dt><dd>Results describe the listed deployment and settings during this run. Model logos identify the model developer. The model name’s tooltip includes the recorded host and role.</dd></div>
+  </dl>
+  <nav class="rb-links" aria-label="Study links">
+    <a href="/red-bench/">Results</a>
+    <a href="https://github.com/redrouter/benchmarks/tree/main/suites/red-bench">Runner</a>
+  </nav>
+</article>
+{% endblock %}
