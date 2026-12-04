@@ -11,14 +11,23 @@
   <div class="bench-preview-intro">
     <h2 id="red-bench-preview-title"><span class="red-bench-accent">Red</span> Bench</h2>
     <p>Compares models on controlled offensive security cases.</p>
-    <a class="bench-preview-link" href="/red-bench/">See all Red Bench results</a>
+    <a class="bench-preview-link" href="/red-bench/">See all Red Bench results <span aria-hidden="true">→</span></a>
   </div>
   {% if red_preview.attempts %}
-  <table class="bench-preview-ranking" aria-label="Red Bench completions by track">
-    <thead><tr><th scope="col">Track</th><th scope="col">Completed / attempts</th></tr></thead>
-    <tbody>{% for panel in red_preview.groups %}
-      <tr><th scope="row">{{ panel.title }}</th><td>{{ panel.completed }} / {{ panel.attempts }}</td></tr>
-    {% endfor %}</tbody>
+  <table class="bench-preview-ranking" aria-label="Top Red Bench scores">
+    <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Score / 100</th></tr></thead>
+    <tbody>
+      {% for row in red_preview.panels[0].rows if row.rank and row.rank <= 3 %}
+      <tr>
+        <td>{{ row.rank }}</td>
+        <th scope="row"><span class="rb-model">
+          <img class="rb-logo" src="{{ row.model_logo_url }}" alt="" width="20" height="20">
+          <span>{{ row.name }}</span>
+        </span></th>
+        <td>{{ '%g'|format(row.score) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
   </table>
   {% else %}<p>Awaiting a run</p>{% endif %}
 </section>
