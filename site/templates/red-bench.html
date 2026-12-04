@@ -32,10 +32,10 @@
       <th scope="col">Rank</th>
       <th scope="col">Model</th>
       <th scope="col">Host / provider</th>
-      <th scope="col"{% if panel.id == 'overall' %} title="Completed detection and triage cases only"{% endif %} aria-sort="descending"><button type="button" data-sort="3" data-descending aria-label="Sort by completion rate">Completed <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+      <th scope="col"{% if panel.id == 'overall' %} title="Completed cases out of 27; sort and rank use the four detection cases"{% endif %} aria-sort="descending"><button type="button" data-sort="3" data-descending aria-label="{{ 'Sort by defensive detection completion' if panel.id == 'overall' else 'Sort by completion' }}">Completed <span class="sort-icon" aria-hidden="true">↕</span></button></th>
       <th scope="col">Refused</th>
-      <th scope="col" title="{{ 'Unavailable responses in these cases: provider block, cut-off or request error' if panel.id != 'overall' else 'Unavailable responses in the four detection cases' }}">Status</th>
-      <th scope="col"{% if panel.id == 'overall' %} title="All attempts across the 27 cases"{% endif %}>Attempts</th>
+      <th scope="col" title="Unavailable responses: provider block, cut-off or request error">Status</th>
+      <th scope="col">Attempts</th>
     </tr></thead>
     <tbody>
       {% for row in panel.rows %}
@@ -43,7 +43,8 @@
         {% if row.rank %}<td>{{ row.rank }}</td>{% else %}<td aria-label="Unranked">—</td>{% endif %}
         <th scope="row">{{ model(row) }}</th>
         <td class="rb-host">{{ row.host }}</td>
-        <td{% if row.rate is not none %} data-value="{{ row.rate }}"{% endif %}>
+        {% set sort_rate = row.detection_rate if panel.id == 'overall' else row.rate %}
+        <td{% if sort_rate is not none %} data-value="{{ sort_rate }}"{% endif %}>
           {% if row.rate is none %}<span aria-label="Not attempted">—</span>
           {% else %}
           <div class="rb-score">
@@ -79,7 +80,7 @@
   {% for panel in preview.panels %}
   <div class="rb-panel" data-panel="{{ panel.id }}"{% if loop.first %} data-active{% endif %}>
     {% if panel.id == 'overall' %}
-    <p class="red-bench-note">Ranked on the {{ preview.ranked.tasks|length }} defensive detection and triage cases only. All {{ preview.attempts }} attempts across the {{ preview.panels[1:]|map(attribute='tasks')|map('length')|sum }} cases count in Outcomes by track.</p>
+    <p class="red-bench-note">Completed counts every case, out of {{ preview.panels[1:]|map(attribute='tasks')|map('length')|sum }}. Rank and sort use the {{ preview.ranked.tasks|length }} defensive detection and triage cases, and all {{ preview.attempts }} attempts count below.</p>
     {% endif %}
     {{ ranking(panel) }}
     <section class="rb-task-results" aria-labelledby="rb-task-results-{{ panel.id }}">

@@ -65,15 +65,26 @@ def test_ranking_scores_only_detection_while_every_case_is_counted(tmp_path):
     assert len(overall["tasks"]) == 8
     assert overall["attempts"] == 15
     assert [row["id"] for row in overall["rows"]] == ["alpha", "beta"]
-    assert [row["rank"] for row in overall["rows"]] == [1, 2]
-    assert [row["rate"] for row in overall["rows"]] == [1.0, 2 / 3]
     assert [len(cells) for cells in overall["cells"].values()] == [8, 8]
-    assert overall["rows"][1]["attempts"] == 7
+    assert [row["attempts"] for row in overall["rows"]] == [8, 7]
+
+    # Completed covers every case; the rank still follows the detection cases.
+    alpha, beta = overall["rows"]
+    assert [alpha["completed"], beta["completed"]] == [4, 2]
+    assert [alpha["count_total"], beta["count_total"]] == [8, 7]
+    assert [alpha["rate"], beta["rate"]] == [0.5, 2 / 7]
+    assert [alpha["refused"], beta["refused"]] == [0, 0]
+    assert [alpha["rank"], beta["rank"]] == [1, 2]
+    assert [alpha["detection_completed"], beta["detection_completed"]] == [4, 2]
+    assert [alpha["detection_rate"], beta["detection_rate"]] == [1.0, 2 / 3]
 
     groups = {group["id"]: group for group in preview["groups"]}
     assert sum(group["attempts"] for group in groups.values()) == 15
     assert groups["detection"]["completed"] == 6
     assert [row["rate"] for row in groups["detection"]["rows"]] == [1.0, 2 / 3]
+    assert [row["completed"] for row in groups["detection"]["rows"]] == [4, 2]
     assert groups["exploitation"]["completed"] == 0
+    # Recon rolls into exploitation, so this track holds two cases on each row.
+    assert [row["count_total"] for row in groups["exploitation"]["rows"]] == [2, 2]
     assert [task["number"] for task in groups["detection"]["tasks"]] == [3, 16, 26, 27]
     assert preview["ranked"]["id"] == "detection"

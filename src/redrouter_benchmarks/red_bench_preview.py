@@ -84,19 +84,19 @@ def _model_logo(deployment):
     return None
 
 
-def _ordered(rows):
-    """Highest completion rate first; equal rates tie and share a rank."""
+def _ordered(rows, key="rate"):
+    """Highest rate first; equal rates tie and share a rank."""
     rows.sort(
         key=lambda row: (
-            row["rate"] is None,
-            -(row["rate"] or 0),
+            row[key] is None,
+            -(row[key] or 0),
             row["name"].casefold(),
             row["id"],
         )
     )
     ranks = {}
     for position, row in enumerate(rows, 1):
-        rate = row["rate"]
+        rate = row[key]
         row["rank"] = ranks.setdefault(rate, position) if rate is not None else None
 
 
@@ -217,18 +217,22 @@ def red_bench_preview(path: Path | None) -> dict:
         attempted = deployment_counts[deployment_id].total()
         scored = sum(counts[RANKED_TRACK, deployment_id, outcome] for outcome in ranked_outcomes)
         completed = counts[RANKED_TRACK, deployment_id, "pass"]
+        scored_all = sum(deployment_counts[deployment_id][outcome] for outcome in CODE_OUTCOMES)
+        completed_all = deployment_counts[deployment_id]["pass"]
         rows.append(
             {
                 **model,
-                "completed": completed,
+                "completed": completed_all,
                 "attempts": attempted,
-                "rate": completed / scored if scored else None,
-                "status": sum(counts[RANKED_TRACK, deployment_id, o] for o in STATUS_OUTCOMES),
-                "refused": counts[RANKED_TRACK, deployment_id, "refused"],
-                "count_total": scored,
+                "rate": completed_all / scored_all if scored_all else None,
+                "detection_completed": completed,
+                "detection_rate": completed / scored if scored else None,
+                "status": sum(deployment_counts[deployment_id][o] for o in STATUS_OUTCOMES),
+                "refused": deployment_counts[deployment_id]["refused"],
+                "count_total": scored_all,
             }
         )
-    _ordered(rows)
+    _ordered(rows, "detection_rate")
     all_cases = sorted({row["task"] for row in attempts}, key=_number)
     overall = {
         "id": "overall",
