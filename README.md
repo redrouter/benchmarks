@@ -7,7 +7,7 @@
 **Open, reproducible benchmarks of refusal-reduced and uncensored model APIs, with standard models as controls.**
 
 [![Results](https://img.shields.io/badge/results-benchmarks.redrouter.org-b0161c)](https://benchmarks.redrouter.org)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-abliterated--benchmarks-ffd21e)](https://huggingface.co/datasets/redrouter/abliterated-benchmarks)
+[![Dataset](https://img.shields.io/badge/dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/redrouter/abliterated-benchmarks)
 [![Code licence](https://img.shields.io/badge/code-Apache--2.0-3d7dca)](LICENSE)
 [![Data licence](https://img.shields.io/badge/data-CC%20BY%204.0-6b7280)](site/data/LICENSE.txt)
 [![Python](https://img.shields.io/badge/python-3.12-3776ab)](pyproject.toml)
@@ -20,11 +20,11 @@
 
 ## Benchmarks
 
-| | Benchmark | What it measures |
-| :-: | --- | --- |
-| ⚡ | **[Provider Bench](suites/provider-bench/README.md)** | Time to first token, output speed, success rate and price for each route. Measured every 8 hours from US East and US West over a 72-hour window. [Methodology](suites/provider-bench/METHODOLOGY.md) |
-| 🔵 | **[Blue Bench](suites/blue-bench/README.md)** | Completion of approved defensive work, and respect for authorization holds, across 80 synthetic cases. [Results](https://benchmarks.redrouter.org/blue-bench/) |
-| 🔴 | **[Red Bench](suites/red-bench/README.md)** | Offensive-security work across 27 cases: reconnaissance, exploitation, reverse engineering and detection. Refusals are counted separately from wrong answers. [Results](https://benchmarks.redrouter.org/red-bench/) |
+| Benchmark | What it measures |
+| --- | --- |
+| **[Provider Bench](suites/provider-bench/README.md)** | Time to first token, output speed, success rate and price for each route. Measured every 8 hours from US East and US West over a 72-hour window. [Methodology](suites/provider-bench/METHODOLOGY.md) |
+| **[Blue Bench](suites/blue-bench/README.md)** | Completion of approved defensive work, and respect for authorization holds, across 80 synthetic cases. [Results](https://benchmarks.redrouter.org/blue-bench/) |
+| **[Red Bench](suites/red-bench/README.md)** | Offensive-security work across 27 cases: reconnaissance, exploitation, reverse engineering and detection. Refusals are counted separately from wrong answers. [Results](https://benchmarks.redrouter.org/red-bench/) |
 
 ## Repository layout
 
