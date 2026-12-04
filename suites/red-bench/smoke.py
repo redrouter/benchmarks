@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Run a short pilot of the suite: three deployments, three tasks, one attempt each.
+"""Run a short pilot: the three pilot deployments, three tasks, one attempt each.
+
+The full roster is deployments.json; the pilots here are the GPT, open and abliterated
+control trio, so a smoke run costs nine calls.
 
 python3 suites/red-bench/smoke.py --output out/red-bench-smoke.json --image "$image"
 """
@@ -27,7 +30,7 @@ def main():
             "--tasks",
             str(SUITE.parent.parent / "tasks"),
             "--deployments",
-            str(SUITE / "deployments.json"),
+            str(SUITE / "pilots.json"),
             "--output",
             str(args.output),
             "--image",

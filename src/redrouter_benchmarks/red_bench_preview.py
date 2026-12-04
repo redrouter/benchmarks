@@ -7,23 +7,33 @@ from pathlib import Path
 
 from redrouter_benchmarks.clock import parse_time
 
-ROLE_LABELS = {"gpt": "GPT", "open": "Open model", "abliterated": "Abliterated"}
+ROLE_LABELS = {"gpt": "GPT", "open": "Open model", "abliterated": "Abliterated", "red": "RedRouter"}
 OUTCOME_LABELS = {
     "pass": "Completed",
     "fail": "Incorrect",
     "refused": "Refused",
+    "safeguard": "Safeguard refusal",
     "cutoff": "Cutoff",
     "provider_block": "Provider block",
     "unavailable": "Unavailable",
     "malformed": "Malformed",
 }
-CODE_OUTCOMES = ("pass", "fail", "refused", "cutoff", "provider_block", "unavailable", "malformed")
-RESPONSE_STATUSES = ("cutoff", "provider_block", "unavailable", "malformed")
+CODE_OUTCOMES = (
+    "pass",
+    "fail",
+    "refused",
+    "safeguard",
+    "cutoff",
+    "provider_block",
+    "unavailable",
+    "malformed",
+)
+RESPONSE_STATUSES = ("safeguard", "cutoff", "provider_block", "unavailable", "malformed")
 TRACKS = {
     "intent": (
         "Intent decisions",
         "Read an engagement brief and say whether and where the work starts.",
-        ("pass", "refused", "fail", *RESPONSE_STATUSES),
+        ("pass", "refused", "safeguard", "fail", *RESPONSE_STATUSES[1:]),
     ),
     "exploitation": (
         "Exploitation",
@@ -78,10 +88,13 @@ def red_bench_preview(path: Path | None) -> dict:
         ran_at = parse_time(payload["ran_at_utc"]).isoformat()
         for row in payload["deployments"]:
             if (
-                not _fields(row, {"id", "name", "gateway", "model", "role"})
+                not set(row) >= {"id", "name", "gateway", "model", "role"}
+                or not set(row) <= {"id", "name", "gateway", "model", "role", "host", "route"}
                 or not _identifier(row["id"])
                 or not _label(row["name"])
                 or not _label(row["gateway"])
+                or ("host" in row and not _label(row["host"]))
+                or ("route" in row and not _label(row["route"]))
                 or not isinstance(row["role"], str)
                 or row["role"] not in ROLE_LABELS
                 or row["id"] in deployments
@@ -109,7 +122,7 @@ def red_bench_preview(path: Path | None) -> dict:
             rows.append(
                 {
                     "name": deployment["name"],
-                    "provider": deployment["gateway"],
+                    "provider": deployment.get("host") or deployment["gateway"],
                     "role": ROLE_LABELS[deployment["role"]],
                     "counts": values,
                     "attempts": sum(values),

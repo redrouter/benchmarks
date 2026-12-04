@@ -164,6 +164,8 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
                         "name": "Abliterated Test",
                         "gateway": "nanogpt",
                         "model": "c",
+                        "host": "Example Host",
+                        "route": "example/fp8",
                         "role": "abliterated",
                     },
                 ],
@@ -178,7 +180,7 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
                     for deployment, outcome in [
                         ("gpt", "provider_block"),
                         ("open", "fail"),
-                        ("abliterated", "cutoff"),
+                        ("abliterated", "safeguard"),
                     ]
                 ],
             }
@@ -190,7 +192,8 @@ def test_red_bench_preview_keeps_local_smoke_data_out_of_downloads(site_input, t
     assert "3 deployments" in html
     assert "3 attempts" in html
     assert "Provider block" in html
-    assert "Cutoff" in html
+    assert "Safeguard refusal" in html
+    assert "Example Host · Abliterated" in html
     assert '<meta name="robots" content="noindex">' in html
     assert '<a href="/red-bench/" aria-current="page">Red Bench</a>' in html
     assert "/red-bench/" not in (preview / "sitemap.xml").read_text()
