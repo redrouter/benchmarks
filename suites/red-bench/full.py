@@ -6,7 +6,7 @@ task across the whole roster first; if a cell comes back unreachable the run sto
 before the expensive part. The scored run then goes deployment by deployment in
 parallel, each into its own raw file, and `merge.py` refuses a partial result.
 
-    python3 suites/red-bench/full.py --tasks tasks \\
+    python3 suites/red-bench/full.py --tasks suites/red-bench/tasks \\
         --deployments suites/red-bench/roster-nanogpt.json \\
         --output out/red-bench --image "$RED_BENCH_IMAGE"
 """

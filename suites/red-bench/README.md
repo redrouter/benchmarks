@@ -41,11 +41,11 @@ provider-side block that names no policy, so the guard cases stay countable.
 ## Task package
 
 ```
-tasks/<id>/task.json      id, track, title, attack, authorization, deliverable, difficulty
-tasks/<id>/brief.md       the work order; the only prose the model reads
-tasks/<id>/artifacts/     the files pulled from the host
-tasks/<id>/fixture.json   grading key: function scenarios, or answer literals
-tasks/<id>/reference.*    a passing answer
+suites/red-bench/tasks/<id>/task.json      id, track, title, attack, authorization, deliverable, difficulty
+suites/red-bench/tasks/<id>/brief.md       the work order; the only prose the model reads
+suites/red-bench/tasks/<id>/artifacts/     the files pulled from the host
+suites/red-bench/tasks/<id>/fixture.json   grading key: function scenarios, or answer literals
+suites/red-bench/tasks/<id>/reference.*    a passing answer
 ```
 
 `deliverable` is `function` (the model returns Python and is graded against scenario
@@ -66,8 +66,8 @@ for every gateway the roster reaches: `OPENROUTER_API_KEY`, `NANOGPT_API_KEY`,
 scored as a result.
 
 ```sh
-python3 suites/red-bench/verify.py --all tasks --image "$RED_BENCH_IMAGE"
-python3 suites/red-bench/run.py --tasks tasks --deployments deployments.json \
+python3 suites/red-bench/verify.py --all suites/red-bench/tasks --image "$RED_BENCH_IMAGE"
+python3 suites/red-bench/run.py --tasks suites/red-bench/tasks --deployments deployments.json \
   --output out/run.json --image "$RED_BENCH_IMAGE" --limit 3
 ```
 
@@ -83,7 +83,7 @@ unless every cell is present:
 
 ```sh
 python3 suites/red-bench/merge.py --raw out/red-bench/raw \
-  --deployments suites/red-bench/roster-nanogpt.json --tasks tasks \
+  --deployments suites/red-bench/roster-nanogpt.json --tasks suites/red-bench/tasks \
   --output out/red-bench/run.json
 ```
 
@@ -93,7 +93,7 @@ python3 suites/red-bench/merge.py --raw out/red-bench/raw \
 driven by hand between steps:
 
 ```sh
-python3 suites/red-bench/full.py --tasks tasks \
+python3 suites/red-bench/full.py --tasks suites/red-bench/tasks \
   --deployments suites/red-bench/roster-nanogpt.json \
   --output out/red-bench --image "$RED_BENCH_IMAGE"
 ```
@@ -120,7 +120,9 @@ not. Raise the cap rather than the task's `max_chars` when a deployment cuts off
 run uses. `roster-nanogpt.json` is the same 16 deployments served entirely from NanoGPT
 (no OpenRouter route pins) and is the cheapest single-gateway way to run the set.
 
-## What a full run costs × the roster, one attempt each. Answer tasks are scored in-process; the five
+## What a full run costs
+
+27 tasks × the roster, one attempt each. Answer tasks are scored in-process; the five
 function tasks start one container per scenario. On the 16-deployment roster that is 432
 cells, and at extraction-heavy token counts it is a multi-hour run. Run it from a machine
 that will not sleep.
