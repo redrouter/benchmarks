@@ -71,7 +71,6 @@ class MergeTests(unittest.TestCase):
                     "d1": [{"task": "a", "outcome": "pass"}, {"task": "b", "outcome": "pass"}],
                 },
             )
-            # a second file for d0 carries the recovered cell
             (raw / "retry.json").write_text(
                 json.dumps({"attempts": [{"deployment": "d0", "task": "a", "outcome": "pass"}]})
             )

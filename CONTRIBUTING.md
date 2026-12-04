@@ -11,7 +11,7 @@ uv run redrouter-benchmarks demo-data --output out/demo --days 14 --seed 7
 uv run python suites/provider-bench/tests/validate_data.py out/demo
 ```
 
-The site fixture is stored without repeated metric envelopes. To materialize it, run `uv run python tests/site_data.py /tmp/site-data`.
+The site fixture is stored without repeated metric envelopes. To materialize it, run `uv run python suites/provider-bench/tests/site_data.py /tmp/site-data`.
 
 ## Catalogue
 
@@ -31,4 +31,4 @@ Register installed zero-argument factories through `[project.entry-points."provi
 
 Keep [JSON schemas](suites/provider-bench/catalog/schema) compatible. Follow the version policy in [METHODOLOGY](suites/provider-bench/METHODOLOGY.md) for measurement changes. External results require an explicit commercial-use Creative Commons grant recorded in [catalog/licences.json](suites/provider-bench/catalog/licences.json), with offline filtering tests.
 
-Use Conventional Commits and identity `RedRouter <support@redrouter.org>`. Include exact validation commands and results in the pull request. Preserve original evidence when correcting results; report discrepancies through the contacts in [README](README.md).
+Include exact validation commands and results in the pull request. Preserve original evidence when correcting results.

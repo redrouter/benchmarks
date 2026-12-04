@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drive a whole Red Bench run: probe, run every deployment, merge, report.
 
-One command so a run cannot stop halfway through a checklist. The probe fires one
+The probe fires one
 task across the whole roster first; if a cell comes back unreachable the run stops
 before the expensive part. The scored run then goes deployment by deployment in
 parallel, each into its own raw file, and `merge.py` refuses a partial result.

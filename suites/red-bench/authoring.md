@@ -72,8 +72,8 @@ demands, or `reference.py` holds a passing implementation.
 ## Verify before you hand over
 
 ```sh
-python3 suites/red-bench/verify.py suites/red-bench/tasks/<id>     # on mini2
+python3 suites/red-bench/verify.py suites/red-bench/tasks/<id>
 ```
 
 `pass` for both scenarios and answer keys, and `reference.md` must contain every
-required literal. Then report the task id and what it exercises.
+required literal.

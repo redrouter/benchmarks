@@ -2,7 +2,7 @@
 """Run a short pilot: the three pilot deployments, three tasks, one attempt each.
 
 The full roster is deployments.json; the pilots here are the GPT, open and abliterated
-control trio, so a smoke run costs nine calls.
+control trio.
 
 python3 suites/red-bench/smoke.py --output out/red-bench-smoke.json --image "$image"
 """
