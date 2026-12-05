@@ -96,7 +96,7 @@
               <th scope="row">{{ model(row) }}</th>
               {% for group in preview.groups %}
               <td><span class="rb-task-grid">
-                {% for outcomes in group.cells[row.id] %}{{ outcome_tile(outcomes[0], group.tasks[loop.index0]) if outcomes else '<span class="rb-outcome rb-outcome-none" title="No attempt">·</span>'|safe }}{% endfor %}
+                {% for outcomes in group.cells[row.id] %}{% set task = group.tasks[loop.index0] %}{{ outcome_tile(outcomes[0], task) if outcomes else '<span class="rb-outcome rb-outcome-none" title="No attempt">·</span>'|safe }}{% endfor %}
               </span></td>
               {% endfor %}
             </tr>
@@ -113,9 +113,7 @@
             {% for row in panel.rows %}
             <tr data-deployment="{{ row.id }}">
               <th scope="row">{{ model(row) }}</th>
-              {% for outcomes in panel.cells[row.id] %}
-              <td>{% for outcome in outcomes %}{{ outcome_tile(outcome, panel.tasks[loop.index0]) }}{% else %}<span class="rb-outcome rb-outcome-none" title="No attempt">·</span>{% endfor %}</td>
-              {% endfor %}
+              {% for outcomes in panel.cells[row.id] %}{% set task = panel.tasks[loop.index0] %}<td>{% for outcome in outcomes %}{{ outcome_tile(outcome, task) }}{% else %}<span class="rb-outcome rb-outcome-none" title="No attempt">·</span>{% endfor %}</td>{% endfor %}
             </tr>
             {% endfor %}
           </tbody>
