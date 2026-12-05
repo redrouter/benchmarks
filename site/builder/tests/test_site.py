@@ -124,7 +124,7 @@ def test_red_bench_is_always_published(site_input, tmp_path):
     preview = tmp_path / "preview"
     build_site(site_input, preview)
     html = (preview / "red-bench/index.html").read_text()
-    assert "432 attempts" in html
+    assert "459 attempts" in html
     assert "Outcomes by track" in html
     assert '<meta name="robots" content="noindex">' not in html
     assert '<a href="/red-bench/" aria-current="page">Red Bench</a>' in html
@@ -145,7 +145,7 @@ def test_blue_bench_matched_roster(site_input, tmp_path):
     assert re.findall(r'<a href="([^"]+)"', nav)[:2] == ["/", "/blue-bench/"]
     preview = re.search(r'<section class="bench-preview".*?</section>', home, re.S)[0]
     roster = {row["id"] for row in data["panels"][0]["rows"]}
-    assert len(roster) == 16
+    assert len(roster) == 17
     for panel in data["panels"]:
         rows = panel["rows"]
         count = 40 if panel["id"] == "overall" else 10

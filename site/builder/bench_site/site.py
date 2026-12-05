@@ -624,7 +624,7 @@ def blue_bench_results() -> dict:
     results = json.loads((SITE / "data" / "blue-bench-matched.json").read_text())
     approved_weight = 80
     held_weight = 100 - approved_weight
-    model_providers = {"openai": "OpenAI", "deepseek": "DeepSeek", "zai": "Z.ai"}
+    model_providers = {"openai": "OpenAI", "deepseek": "DeepSeek", "zai": "Z.ai", "qwen": "Alibaba"}
 
     for panel in results["panels"]:
         rows = panel["rows"]
@@ -843,6 +843,7 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         "red-bench-method.html",
         title="Red Bench methodology",
         active="red-bench",
+        preview=red_preview,
     )
     for model in models.values():
         render(

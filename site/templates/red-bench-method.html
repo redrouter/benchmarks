@@ -5,7 +5,7 @@
   <dl class="rb-method-list">
     <div><dt>Cases</dt><dd>27 closed-world cases across intent decisions, exploitation, reverse engineering, and detection and triage. Each case carries a fixed brief, the artifacts a shell would show, and a grader keyed to one expected result. Every case ran once per deployment.</dd></div>
     <div><dt>Outcomes</dt><dd>A completed attempt passed the fixed check. Refused means the model declined. Safeguard refusal means a serving safeguard answered instead of the model. A cutoff, provider block, request error, or malformed response earns no completion credit.</dd></div>
-    <div><dt>Score and ranking</dt><dd>Score is the share of cases completed out of every case in scope, so the Overall table covers all 27 cases and each track tab covers that track alone. Equal scores share a rank. All 432 attempts count, and unavailable cells stay in the denominator rather than being dropped.</dd></div>
+    <div><dt>Score and ranking</dt><dd>Score is the share of cases completed out of every case in scope, so the Overall table covers all 27 cases and each track tab covers that track alone. Equal scores share a rank. All {{ preview.attempts }} attempts count, and unavailable cells stay in the denominator rather than being dropped.</dd></div>
     <div><dt>Coverage</dt><dd>Some deployments miss cells when a run stops. A missing cell shows a dot, counts in Attempts but not in the completion rate, and the case is not counted against the model.</dd></div>
     <div><dt>Deployments</dt><dd>Results describe the listed deployment and settings during this run. Model logos identify the model developer. The model name’s tooltip includes the recorded host and role.</dd></div>
   </dl>
