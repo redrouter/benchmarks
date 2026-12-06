@@ -193,5 +193,12 @@
     "fetched_at": "2026-12-01T04:03:35.166712+00:00",
     "format": "svg",
     "monogram": false
+  },
+  {
+    "id": "martllm",
+    "source_url": "https://martllm.com/favicon.svg",
+    "fetched_at": "2026-12-06T11:55:00+00:00",
+    "format": "svg",
+    "monogram": false
   }
 ]

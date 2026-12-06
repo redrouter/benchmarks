@@ -184,6 +184,12 @@
       "url": "https://heabsy.com/models/uncensored",
       "http_status": 200,
       "result": "Heabsy describes qwen38-unc as its NVFP4 quantization of huihui-ai/Huihui-Qwen3.8-27B-abliterated and mimo-v26-flash-abl as a MorinoNushi Heretic-method build. Gateway route IDs retain the NanoGPT advertised uncensored/abliterated labels. These direct supplier claims do not independently verify the gateway deployment or make other Qwen hosts equivalent."
+    },
+    {
+      "url": "https://api.martllm.com/v1/models",
+      "http_status": 200,
+      "result": "Unauthenticated public GET: base URL, both model IDs, context and current per-model prices (cheapest offer, price_basis offers_now) confirmed; public metadata is not a serving test.",
+      "checked_at": "2026-12-06"
     }
   ]
 }

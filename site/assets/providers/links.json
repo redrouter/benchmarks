@@ -40,5 +40,8 @@
   },
   "sable": {
     "terms": "https://sableapi.com/terms"
+  },
+  "martllm": {
+    "terms": "https://martllm.com/terms"
   }
 }
