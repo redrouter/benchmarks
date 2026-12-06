@@ -27,6 +27,14 @@ base_url = "https://larprouter.com/v1"
 api_key_env = "LARPROUTER_API_KEY"
 terms_url = "https://larprouter.com/terms"
 
+[providers.martllm]
+name = "MartLLM"
+url = "https://martllm.com"
+logo = "martllm.svg"
+base_url = "https://api.martllm.com/v1"
+api_key_env = "MARTLLM_API_KEY"
+terms_url = "https://martllm.com/terms"
+
 [providers.nanogpt-abliteration]
 name = "abliteration.ai via NanoGPT"
 url = "https://nano-gpt.com/provider/abliteration"
@@ -153,6 +161,22 @@ enabled = false
 include_usage = true
 context_tokens = 1000000
 price = { input_usd_per_mtok = 0.12, output_usd_per_mtok = 0.5, source_url = "https://larprouter.com/pricing", checked_at = "2026-11-05" }
+
+[routes."martllm/deepseek-v4.1-flash-1017/uncensored"]
+provider_model = "deepseek/deepseek-v4-1-flash-1017-uncensored"
+enabled = true
+include_usage = true
+context_tokens = 1000000
+price = { input_usd_per_mtok = 0.27324, output_usd_per_mtok = 1.09296, source_url = "https://api.martllm.com/v1/models", checked_at = "2026-12-06", cached_input_usd_per_mtok = 0.006832 }
+extra_body = { reasoning_effort = "none" }
+
+[routes."martllm/glm-5.3-flash/uncensored"]
+provider_model = "z-ai/glm-5.3-flash-uncensored"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.1584, output_usd_per_mtok = 0.528, source_url = "https://api.martllm.com/v1/models", checked_at = "2026-12-06", cached_input_usd_per_mtok = 0.03168 }
+extra_body = { reasoning_effort = "low" }
 
 [routes."nanogpt-abliteration/deepseek-v4.1-flash/abliterated"]
 provider_model = "abliteration-ai/abliterated-model-large-flash"
