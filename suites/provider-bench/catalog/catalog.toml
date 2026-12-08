@@ -215,7 +215,7 @@ extra_body = { reasoning_effort = "low", provider = { only = ["heabsy"], allow_f
 
 [routes."nanogpt-orcarouter/deepseek-v4.1-flash-1017/uncensored"]
 provider_model = "deepseek/deepseek-v4.1-flash-1017-uncensored"
-enabled = true
+enabled = false
 include_usage = true
 upstream = "orcarouter"
 context_tokens = 1000000
@@ -224,7 +224,7 @@ extra_body = { reasoning_effort = "none", provider = { only = ["orcarouter"], al
 
 [routes."nanogpt-orcarouter/glm-5.3-flash/uncensored"]
 provider_model = "z-ai/glm-5.3-flash-uncensored"
-enabled = true
+enabled = false
 include_usage = true
 upstream = "orcarouter"
 context_tokens = 1000000
