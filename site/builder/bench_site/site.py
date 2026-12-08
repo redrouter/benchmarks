@@ -349,7 +349,7 @@ def llms_text(summary, routes, data_files):
         "## Data",
         "- [Hugging Face dataset]"
         "(https://huggingface.co/datasets/redrouter/abliterated-benchmarks): "
-        "Summary and history CSVs, updated every 8 hours.",
+        f"Summary and history CSVs, updated every {CADENCE_HOURS} hours.",
     ]
     for path in data_files:
         description = (

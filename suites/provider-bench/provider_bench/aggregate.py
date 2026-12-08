@@ -13,7 +13,7 @@ from provider_bench.clock import iso, parse_time
 from provider_bench.runner import ERRORS, sample_metrics
 
 WINDOW_HOURS = 72
-CADENCE_HOURS = 8
+CADENCE_HOURS = 24
 STALE_AFTER = timedelta(hours=3 * CADENCE_HOURS)
 RECENT_SUCCESS = timedelta(hours=2 * CADENCE_HOURS)
 REGIONS = {"us-east-1": "US East (N. Virginia)", "us-west-2": "US West (Oregon)"}

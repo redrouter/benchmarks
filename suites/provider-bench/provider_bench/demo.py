@@ -114,7 +114,10 @@ async def demo_data(output: Path, days: int = 14, seed: int = 7) -> dict:
                 selected = [
                     r
                     for r in routes
-                    if not (r["id"] == STALE_ROUTE and scheduled >= DEMO_NOW - timedelta(hours=48))
+                    if not (
+                        r["id"] == STALE_ROUTE
+                        and scheduled >= DEMO_NOW - timedelta(hours=3 * CADENCE_HOURS)
+                    )
                 ]
                 run_seed = seed * 1_000_003 + run * 2 + region_index
                 await run_suite(
