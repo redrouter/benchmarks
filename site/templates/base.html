@@ -35,7 +35,7 @@
 <main id="main"{% if active in ("blue-bench", "red-bench") %} class="rb-page"{% endif %}>
 {% if active != 'overview' %}<div class="page-heading"><div class="heading-row">{% block heading %}<h1>{{ title }}</h1>{% endblock %}{% block status %}{% endblock %}</div></div>{% endif %}
 {% block content %}{% endblock %}
-{% if active not in ('blue-bench', 'red-bench') %}{% include 'further-reading.html' %}{% endif %}{% block after_content %}{% endblock %}
+{% if active not in ('blue-bench', 'red-bench', 'methodology') %}{% include 'further-reading.html' %}{% endif %}{% block after_content %}{% endblock %}
 </main>
 <footer><div><p>Published by RedRouter, an inference provider.</p><p><a href="/methodology/">Methodology</a><a href="https://redrouter.org/blog">Blog</a><a href="https://huggingface.co/datasets/redrouter/abliterated-benchmarks">Dataset</a><a href="/what-is-abliteration/">What is abliteration?</a><a href="https://redrouter.org/?utm_source=benchmarks&amp;utm_medium=referral&amp;utm_campaign=benchmarks">RedRouter</a></p></div></footer>
 <div id="tooltip" role="tooltip" hidden></div>

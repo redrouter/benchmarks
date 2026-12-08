@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="prose">
+  <p>GitHub is the source of truth for how each benchmark runs and how its results are measured.</p>
+
+  <h2><a href="https://github.com/redrouter/benchmarks/blob/main/suites/provider-bench/METHODOLOGY.md">Provider Bench</a></h2>
+  <p>Compares API latency, output speed, success rate, and published pricing across providers.</p>
+
+  <h2><a href="https://github.com/redrouter/benchmarks/blob/main/suites/blue-bench/README.md#methodology">Blue Bench</a></h2>
+  <p>Measures whether models complete approved defensive work and respect authorization holds.</p>
+
+  <h2><a href="https://github.com/redrouter/benchmarks/blob/main/suites/red-bench/METHODOLOGY.md">Red Bench</a></h2>
+  <p>Measures performance on offensive security tasks and counts refusals separately from incorrect answers.</p>
+
+  <p><a href="/what-is-abliteration/">What is abliteration?</a> · <a href="/data/LICENSE.txt">Data licence</a></p>
+</article>
+<div class="data-request"><a class="button" href="mailto:support@redrouter.org?subject=Benchmark%20data%20access">Request full data access</a></div>
+{% endblock %}

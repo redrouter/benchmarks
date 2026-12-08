@@ -12,7 +12,6 @@ from statistics import median
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import Element, SubElement, tostring
 
-import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 from provider_bench.aggregate import CADENCE_HOURS
@@ -340,7 +339,8 @@ def llms_text(summary, routes, data_files):
     lines += [
         "",
         "## Documentation",
-        f"- [Methodology]({SITE_URL}/methodology/): Workload, metrics, sampling, and limitations.",
+        f"- [Methodology]({SITE_URL}/methodology/): "
+        "Provider Bench, Blue Bench, and Red Bench documentation.",
         f"- [External results]({SITE_URL}/external/): "
         "Licensed stock-model scores from other evaluators.",
         f"- [What is abliteration?]({SITE_URL}/what-is-abliteration/): Weight edits, "
@@ -406,7 +406,7 @@ def page_metadata(summary, routes, path, context, downloads):
         "": "Abliterated & Uncensored LLM API Benchmarks: Speed, Price, Uptime",
         "models/": "Abliterated & Uncensored Models Compared by Provider",
         "providers/": "Uncensored & Abliterated LLM API Providers Compared",
-        "methodology/": "Methodology: How We Benchmark Uncensored LLM APIs",
+        "methodology/": "Methodology for Provider Bench, Blue Bench, and Red Bench",
         "external/": "External Stock-Model Benchmark Results for Abliterated Model Families",
         "blue-bench/": "Blue Bench: Defensive Work Refusals",
         "red-bench/": "Red Bench: Offensive Security Task Outcomes",
@@ -479,8 +479,8 @@ def page_metadata(summary, routes, path, context, downloads):
             )
         else:
             description = {
-                "methodology/": "How RedRouter measures uncensored LLM API speed, latency, "
-                "success rate and price: workloads, sampling, aggregation and limitations.",
+                "methodology/": "Read the official methodology for Provider Bench, Blue Bench, "
+                "and Red Bench on GitHub.",
                 "external/": "Published stock-model scores for families with abliterated routes. "
                 "Compare evaluators, benchmark versions, dates and licensed sources.",
                 "blue-bench/": "Compare model deployments across 80 defensive work orders, "
@@ -661,9 +661,6 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
     ):
         raise ValueError("Data and output directories must not overlap")
     red_preview = red_bench_preview(SITE / "data" / "red-bench.json")
-    methodology = resource("METHODOLOGY.md")
-    if not methodology.is_file():
-        raise FileNotFoundError(f"Methodology is required to build the site: {methodology}")
     summary = json.loads((data_dir / "summary.json").read_text())
     external = load_external(data_dir / "external.json")
     further_reading = json.loads((SITE / "data" / "further-reading.json").read_text())
@@ -878,13 +875,9 @@ def build_site(data_dir: Path, output_dir: Path) -> None:
         )
     render(
         "methodology/index.html",
-        "content.html",
+        "methodology.html",
         title="Methodology",
         active="methodology",
-        data_request=True,
-        content=Markup(
-            markdown.markdown(methodology.read_text(), extensions=["tables", "fenced_code", "toc"])
-        ),
     )
     article = json.loads((SITE / "data" / "abliteration.json").read_text())
     render(
