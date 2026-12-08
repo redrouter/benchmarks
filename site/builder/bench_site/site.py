@@ -541,7 +541,8 @@ def page_metadata(summary, routes, path, context, downloads):
                 "isAccessibleForFree": True,
                 "dateModified": generated,
                 "temporalCoverage": f"{start.isoformat()}/{generated}",
-                "measurementTechnique": f"Serial streaming API requests every {CADENCE_HOURS} "
+                "measurementTechnique": "Streaming API requests, serial per provider, "
+                f"every {CADENCE_HOURS} "
                 "hours from US East and West; pooled request-level p50 over the trailing "
                 f"{window} hours, success rate including failures, "
                 "declared 3:1 input/output price.",

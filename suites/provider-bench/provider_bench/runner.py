@@ -1,8 +1,9 @@
+import asyncio
 import json
 import os
 import random
 import uuid
-from collections import defaultdict, deque
+from collections import defaultdict
 from pathlib import Path
 
 import httpx
@@ -39,6 +40,7 @@ HEADER_ALLOWLIST = {
 }
 TOTAL_TIMEOUT = 180.0
 STALL_TIMEOUT = 60.0
+GATEWAY_CONCURRENCY = 3
 
 
 def classify_status(status: int) -> str | None:
@@ -228,24 +230,22 @@ async def measure(
     return record
 
 
-def schedule(catalog: Catalog, routes: list[dict], rng: random.Random) -> list[tuple[dict, str]]:
-    groups = defaultdict(list)
+def schedule(routes: list[dict], rng: random.Random) -> list[list[tuple[dict, str, float, str]]]:
+    lanes = defaultdict(list)
     for route in routes:
-        p = catalog.providers[route["provider_id"]]
-        groups[(p["base_url"], p["api_key_env"])].extend((route, stratum) for stratum in STRATA)
-    queues = {}
-    for key, tasks in sorted(groups.items()):
-        rng.shuffle(tasks)
-        queues[key] = deque(tasks)
+        lanes[route["provider_id"]].extend((route, stratum) for stratum in STRATA)
     result = []
-    while queues:
-        keys = sorted(queues)
-        rng.shuffle(keys)
-        for key in keys:
-            result.append(queues[key].popleft())
-            if not queues[key]:
-                del queues[key]
-    return result
+    for _, tasks in sorted(lanes.items()):
+        rng.shuffle(tasks)
+        result.append(tasks)
+    rng.shuffle(result)
+    return [
+        [
+            (route, stratum, rng.uniform(0, 2), f"{rng.getrandbits(128):032x}")
+            for route, stratum in lane
+        ]
+        for lane in result
+    ]
 
 
 async def run_suite(
@@ -283,21 +283,30 @@ async def run_suite(
         trust_env=False,
     ) as client:
         with destination.open("x") as handle:
-            for route, stratum in schedule(catalog, routes, rng):
-                await clock.sleep(rng.uniform(0, 2))
-                record = await measure(
-                    client,
-                    catalog.providers[route["provider_id"]],
-                    route,
-                    stratum,
-                    clock=clock,
-                    run_id=run_id,
-                    region=region,
-                    seed=seed,
-                    nonce=f"{rng.getrandbits(128):032x}",
-                    api_key=keys[route["provider_id"]],
-                    demo=demo,
-                )
-                handle.write(json.dumps(record, sort_keys=True, allow_nan=False) + "\n")
-                handle.flush()
+            gateways = defaultdict(lambda: asyncio.Semaphore(GATEWAY_CONCURRENCY))
+
+            async def lane(tasks):
+                for route, stratum, jitter, nonce in tasks:
+                    provider = catalog.providers[route["provider_id"]]
+                    await clock.sleep(jitter)
+                    async with gateways[(provider["base_url"], provider["api_key_env"])]:
+                        record = await measure(
+                            client,
+                            provider,
+                            route,
+                            stratum,
+                            clock=clock,
+                            run_id=run_id,
+                            region=region,
+                            seed=seed,
+                            nonce=nonce,
+                            api_key=keys[route["provider_id"]],
+                            demo=demo,
+                        )
+                    handle.write(json.dumps(record, sort_keys=True, allow_nan=False) + "\n")
+                    handle.flush()
+
+            async with asyncio.TaskGroup() as group:
+                for tasks in schedule(routes, rng):
+                    group.create_task(lane(tasks))
     return destination

@@ -25,7 +25,7 @@
 
 <h2>What a hosted API actually serves</h2>
 <p>Record the gateway, API model identifier, declared modification, and pinned supplier when available. Ask the host for the checkpoint and modification documentation. RedRouter's <a href="/methodology/">Methodology</a> treats different modifications and uncertain aliases as distinct products, and treats precision and upstream identity as provider declarations. A route name is useful evidence for reproducing a request, but these measurements do not verify deployed weight hashes.</p>
-<p>The same <a href="/methodology/">Methodology</a> defines serial streaming requests, a trailing 72-hour summary, and the minimum samples for speed and latency percentiles. It measures customer-observed API performance and declared prices, not refusal rate or answer correctness. Compare the available routes on {% for model in models.values() %}<a href="/models/{{ model.id }}/">{{ model.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Use those pages to choose serving performance, then evaluate behavior separately.</p>
+<p>The same <a href="/methodology/">Methodology</a> defines streaming requests that are serial per provider, a trailing 72-hour summary, and the minimum samples for speed and latency percentiles. It measures customer-observed API performance and declared prices, not refusal rate or answer correctness. Compare the available routes on {% for model in models.values() %}<a href="/models/{{ model.id }}/">{{ model.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Use those pages to choose serving performance, then evaluate behavior separately.</p>
 
 <h2>Frequently asked questions</h2>
 {% for item in article.faq %}<h3>{{ item.question }}</h3>

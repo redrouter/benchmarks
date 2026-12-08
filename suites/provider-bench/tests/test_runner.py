@@ -10,6 +10,7 @@ from provider_bench.adapters.base import Content, Done, Finish, Usage
 from provider_bench.clock import SimulatedClock
 from provider_bench.demo import DEMO_NOW, sse
 from provider_bench.runner import (
+    GATEWAY_CONCURRENCY,
     STRATA,
     cost_usd,
     measure,
@@ -170,18 +171,58 @@ def test_cache_and_reasoning_cost_use_reported_completion_total():
     assert cost_usd({**usage, "completion": None}, price) is None
 
 
-def test_scheduler_is_seeded_interleaves_gateways_and_has_four_strata(catalog):
+def test_scheduler_is_seeded_with_one_serial_lane_per_provider(catalog):
     routes = [r for r in catalog.routes.values() if r["enabled"]]
-    tasks = schedule(catalog, routes, random.Random(7))
-    assert tasks == schedule(catalog, routes, random.Random(7))
-    assert tasks != schedule(catalog, routes, random.Random(8))
+    lanes = schedule(routes, random.Random(7))
+    assert lanes == schedule(routes, random.Random(7))
+    assert lanes != schedule(routes, random.Random(8))
+    assert len(lanes) == len({r["provider_id"] for r in routes})
+    assert all(len({r["provider_id"] for r, *_ in lane}) == 1 for lane in lanes)
+    tasks = [task for lane in lanes for task in lane]
     assert len(tasks) == 4 * len(routes)
     for route in routes:
-        assert {s for r, s in tasks if r["id"] == route["id"]} == set(STRATA)
-    gateways = {catalog.providers[r["provider_id"]]["base_url"] for r in routes}
-    assert len(
-        {catalog.providers[r["provider_id"]]["base_url"] for r, _ in tasks[: len(gateways)]}
-    ) == len(gateways)
+        assert {s for r, s, *_ in tasks if r["id"] == route["id"]} == set(STRATA)
+    assert all(0 <= jitter <= 2 for _, _, jitter, _ in tasks)
+    assert len({nonce for *_, nonce in tasks}) == len(tasks)
+
+
+def test_suite_caps_concurrency_per_gateway(catalog, tmp_path):
+    routes = [r for r in catalog.routes.values() if r["enabled"]]
+
+    def gateway(route):
+        return catalog.providers[route["provider_id"]]["base_url"]
+
+    active, peak = {}, {}
+
+    async def handler(request):
+        url = str(request.url)
+        key = next(g for g in {gateway(r) for r in routes} if url.startswith(g))
+        active[key] = active.get(key, 0) + 1
+        peak[key] = max(peak.get(key, 0), active[key])
+        await asyncio.sleep(0.001)
+        active[key] -= 1
+        return httpx.Response(503)
+
+    destination = asyncio.run(
+        run_suite(
+            catalog,
+            region="us-east-1",
+            output=tmp_path,
+            routes=routes,
+            seed=7,
+            clock=SimulatedClock(DEMO_NOW),
+            demo=True,
+            transport=httpx.MockTransport(handler),
+        )
+    )
+    records = [json.loads(line) for line in destination.read_text().splitlines()]
+    assert len(records) == 4 * len(routes)
+    lanes = {}
+    for route in routes:
+        lanes.setdefault(gateway(route), set()).add(route["provider_id"])
+    for key, providers in lanes.items():
+        assert peak[key] <= min(GATEWAY_CONCURRENCY, len(providers))
+    assert max(peak.values()) > 1
 
 
 def test_suite_has_no_retries_and_writes_failures(catalog, route, tmp_path):
