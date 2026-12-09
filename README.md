@@ -22,7 +22,7 @@
 
 | Benchmark | What it measures |
 | --- | --- |
-| **[Provider Bench](suites/provider-bench/README.md)** | Time to first token, output speed, success rate and price for each route. Measured every 8 hours from US East and US West over a 72-hour window. [Methodology](suites/provider-bench/METHODOLOGY.md) |
+| **[Provider Bench](suites/provider-bench/README.md)** | Time to first token, output speed, success rate and price for each route. Measured every 24 hours from US East and US West over a 72-hour window. [Methodology](suites/provider-bench/METHODOLOGY.md) |
 | **[Blue Bench](suites/blue-bench/README.md)** | Completion of approved defensive work, and respect for authorization holds, across 80 synthetic cases. [Results](https://benchmarks.redrouter.org/blue-bench/) |
 | **[Red Bench](suites/red-bench/README.md)** | Offensive-security work across 27 cases: reconnaissance, exploitation, reverse engineering and detection. Refusals are counted separately from wrong answers. [Results](https://benchmarks.redrouter.org/red-bench/) |
 

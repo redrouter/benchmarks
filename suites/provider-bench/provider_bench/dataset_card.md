@@ -63,7 +63,7 @@ History contains the chart's rolling-window p50 values only, ending at the earli
 
 ## Methodology and updates
 
-Measurements run every 8 hours from two US client regions: `us-east-1` (N. Virginia) and `us-west-2` (Oregon). Data is refreshed after each site update. Each run attempts four streaming requests per route across prose/code and approximately 1,000/8,000 input tokens, with a 512-token output cap, no retries and no warm-up calls. Percentiles pool successful requests over the trailing {{ summary.window_hours }} hours and require at least eight successful and eight usable samples per metric. Failures remain in the success-rate denominator. Prices are dated catalogue declarations rather than billing receipts. See the [methodology](https://benchmarks.redrouter.org/methodology/) for formulas, limitations and reproduction details.
+Measurements run every 24 hours from two US client regions: `us-east-1` (N. Virginia) and `us-west-2` (Oregon). Data is refreshed after each site update. Each run attempts four streaming requests per route across prose/code and approximately 1,000/8,000 input tokens, with a 512-token output cap, no retries and no warm-up calls. Percentiles pool successful requests over the trailing {{ summary.window_hours }} hours and require at least eight successful and eight usable samples per metric. Failures remain in the success-rate denominator. Prices are dated catalogue declarations rather than billing receipts. See the [methodology](https://benchmarks.redrouter.org/methodology/) for formulas, limitations and reproduction details.
 
 ## Licence and attribution
 

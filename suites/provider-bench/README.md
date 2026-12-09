@@ -1,6 +1,6 @@
 # Provider Bench
 
-Measures inference APIs for refusal-reduced and uncensored models: time to first token, output speed, success rate and price for each route. Runs every 8 hours from US East and US West; the site reports a 72-hour window.
+Measures inference APIs for refusal-reduced and uncensored models: time to first token, output speed, success rate and price for each route. Runs every 24 hours from US East and US West; the site reports a 72-hour window.
 
 | Path | Contents |
 | --- | --- |
