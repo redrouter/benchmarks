@@ -399,6 +399,24 @@ base_url = "https://nano-gpt.com/api/v1"
 api_key_env = "NANOGPT_API_KEY"
 terms_url = "https://nano-gpt.com/legal/terms-of-service"
 
+[providers.nanogpt-entrim]
+name = "Entrim via NanoGPT"
+url = "https://nano-gpt.com/provider/entrim"
+logo = "entrim.svg"
+gateway_logo = "nanogpt.png"
+base_url = "https://nano-gpt.com/api/v1"
+api_key_env = "NANOGPT_API_KEY"
+terms_url = "https://nano-gpt.com/legal/terms-of-service"
+
+[providers.nanogpt-astorias]
+name = "Astorias via NanoGPT"
+url = "https://nano-gpt.com/provider/astorias"
+logo = "astorias.png"
+gateway_logo = "nanogpt.png"
+base_url = "https://nano-gpt.com/api/v1"
+api_key_env = "NANOGPT_API_KEY"
+terms_url = "https://nano-gpt.com/legal/terms-of-service"
+
 [[models]]
 id = "qwen3.8-27b"
 name = "Qwen 3.8 27B"
@@ -560,3 +578,43 @@ declared_precision = "FP8"
 context_tokens = 524288
 price = { input_usd_per_mtok = 0.28, output_usd_per_mtok = 1.1, cached_input_usd_per_mtok = 0.056, source_url = "https://openrouter.ai/api/v1/models/minimax/minimax-m3/endpoints", checked_at = "2026-11-18" }
 extra_body = { provider = { order = ["deepinfra/fp8"], allow_fallbacks = false } }
+
+[routes."nanogpt-entrim/glm-5.3-flash/uncensored"]
+provider_model = "z-ai/glm-5.3-flash-uncensored"
+enabled = true
+include_usage = true
+upstream = "entrim"
+declared_precision = "NVFP4"
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.02625, output_usd_per_mtok = 0.11025, cached_input_usd_per_mtok = 0.0105, source_url = "https://nano-gpt.com/api/models/z-ai%2Fglm-5.3-flash-uncensored/providers", checked_at = "2026-12-09" }
+extra_body = { reasoning_effort = "low", provider = { only = ["entrim"], allow_fallbacks = false } }
+
+[routes."nanogpt-entrim/deepseek-v4.1-flash-1017/uncensored"]
+provider_model = "deepseek/deepseek-v4.1-flash-1017-uncensored"
+enabled = true
+include_usage = true
+upstream = "entrim"
+declared_precision = "FP8"
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.21, output_usd_per_mtok = 0.63, cached_input_usd_per_mtok = 0.01008, source_url = "https://nano-gpt.com/api/models/deepseek%2Fdeepseek-v4.1-flash-1017-uncensored/providers", checked_at = "2026-12-09" }
+extra_body = { reasoning_effort = "none", provider = { only = ["entrim"], allow_fallbacks = false } }
+
+[routes."nanogpt-astorias/glm-5.3-flash/uncensored"]
+provider_model = "z-ai/glm-5.3-flash-uncensored"
+enabled = true
+include_usage = true
+upstream = "astorias"
+declared_precision = "NVFP4"
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.04725, output_usd_per_mtok = 0.294, cached_input_usd_per_mtok = 0.0231, source_url = "https://nano-gpt.com/api/models/z-ai%2Fglm-5.3-flash-uncensored/providers", checked_at = "2026-12-09" }
+extra_body = { reasoning_effort = "low", provider = { only = ["astorias"], allow_fallbacks = false } }
+
+[routes."nanogpt-venice/glm-5.3-flash/uncensored"]
+provider_model = "z-ai/glm-5.3-flash-uncensored"
+enabled = true
+include_usage = true
+upstream = "venice"
+declared_precision = "FP8"
+context_tokens = 1000000
+price = { input_usd_per_mtok = 0.17325, output_usd_per_mtok = 0.5775, cached_input_usd_per_mtok = 0.03465, source_url = "https://nano-gpt.com/api/models/z-ai%2Fglm-5.3-flash-uncensored/providers", checked_at = "2026-12-09" }
+extra_body = { reasoning_effort = "low", provider = { only = ["venice"], allow_fallbacks = false } }
