@@ -220,6 +220,32 @@
         "nanogpt-venice/glm-5.3-flash/uncensored"
       ],
       "result": "Public provider-selection metadata lists this supplier as available. Prices are the supplier-specific pin prices (per 1K multiplied by 1,000), including the gateway markup; not default or direct prices. Precision and context are supplier-declared. No inference or deployed weight verification."
+    },
+    {
+      "checked_at": "2026-12-18",
+      "url": "https://redrouter.org/v1/models",
+      "http_status": 200,
+      "routes": [
+        "redrouter/red-cyber-1/uncensored",
+        "redrouter/glm-5.3-flash/uncensored",
+        "redrouter/glm-5.3/uncensored",
+        "redrouter/qwen3.8-27b/uncensored",
+        "redrouter/deepseek-v4.1-flash/uncensored",
+        "redrouter/deepseek-v4.1-flash-1017/none",
+        "redrouter/glm-5.3-flash/none",
+        "redrouter/glm-5.3/none",
+        "redrouter/qwen3.8-27b/none",
+        "redrouter/deepseek-v4-flash-0731/none",
+        "redrouter/deepseek-v4-flash-0423/none",
+        "redrouter/step-5-preview/none",
+        "redrouter/hy4-preview/none",
+        "redrouter/minimax-m3.1-flash/none",
+        "redrouter/kimi-k3.1-pro/none",
+        "redrouter/deepseek-v4.1-flash-1017/uncensored",
+        "redrouter/deepseek-v4.1-flash-1214/uncensored",
+        "redrouter/qwen4-35b-a3b/uncensored"
+      ],
+      "result": "Unauthenticated public list confirms all 18 request IDs and per-model reasoning_effort support. Prices from the public pricing page. No inference."
     }
   ]
 }

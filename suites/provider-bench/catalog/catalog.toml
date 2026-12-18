@@ -618,3 +618,191 @@ declared_precision = "FP8"
 context_tokens = 1000000
 price = { input_usd_per_mtok = 0.17325, output_usd_per_mtok = 0.5775, cached_input_usd_per_mtok = 0.03465, source_url = "https://nano-gpt.com/api/models/z-ai%2Fglm-5.3-flash-uncensored/providers", checked_at = "2026-12-09" }
 extra_body = { reasoning_effort = "low", provider = { only = ["venice"], allow_fallbacks = false } }
+
+[providers.redrouter]
+name = "RedRouter"
+url = "https://redrouter.org"
+logo = "redrouter.svg"
+base_url = "https://redrouter.org/v1"
+api_key_env = "REDROUTER_API_KEY"
+terms_url = "https://redrouter.org/terms"
+
+[[models]]
+id = "red-cyber-1"
+name = "red-cyber-1"
+creator = "RedRouter"
+family = "RedRouter"
+
+[[models]]
+id = "deepseek-v4.1-flash-1214"
+name = "DeepSeek V4.1 Flash 1214"
+creator = "DeepSeek"
+family = "DeepSeek"
+
+[[models]]
+id = "qwen4-35b-a3b"
+name = "Qwen 4 35B A3B"
+creator = "Qwen"
+family = "Qwen"
+
+[[models]]
+id = "deepseek-v4-flash-0731"
+name = "DeepSeek V4 Flash 0731"
+creator = "DeepSeek"
+family = "DeepSeek"
+
+[[models]]
+id = "deepseek-v4-flash-0423"
+name = "DeepSeek V4 Flash 0423"
+creator = "DeepSeek"
+family = "DeepSeek"
+
+[[models]]
+id = "step-5-preview"
+name = "Step 5 Preview"
+creator = "StepFun"
+family = "Step"
+
+[[models]]
+id = "hy4-preview"
+name = "Hy4 Preview"
+creator = "Tencent"
+family = "Hunyuan"
+
+[[models]]
+id = "minimax-m3.1-flash"
+name = "MiniMax M3.1 Flash"
+creator = "MiniMax"
+family = "MiniMax"
+
+[routes."redrouter/red-cyber-1/uncensored"]
+provider_model = "red-cyber-1"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.28, output_usd_per_mtok = 1.1, cached_input_usd_per_mtok = 0.13, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+extra_body = { reasoning_effort = "low" }
+
+[routes."redrouter/glm-5.3-flash/uncensored"]
+provider_model = "glm-5.3-flash-red"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.25, output_usd_per_mtok = 1, cached_input_usd_per_mtok = 0.13, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+extra_body = { reasoning_effort = "low" }
+
+[routes."redrouter/glm-5.3/uncensored"]
+provider_model = "glm-5.3-red"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 1.4, output_usd_per_mtok = 2.5, cached_input_usd_per_mtok = 0.44, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+extra_body = { reasoning_effort = "low" }
+
+[routes."redrouter/qwen3.8-27b/uncensored"]
+provider_model = "qwen3.8-27b-red"
+enabled = true
+include_usage = true
+context_tokens = 1010000
+price = { input_usd_per_mtok = 0.55, output_usd_per_mtok = 2.4, cached_input_usd_per_mtok = 0.2, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/deepseek-v4.1-flash/uncensored"]
+provider_model = "deepseek-v4.1-flash-red"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 1.3, output_usd_per_mtok = 2.6, cached_input_usd_per_mtok = 0.16, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/deepseek-v4.1-flash-1017/none"]
+provider_model = "deepseek-v4.1-flash-1017"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.17, output_usd_per_mtok = 0.6, cached_input_usd_per_mtok = 0.01, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/glm-5.3-flash/none"]
+provider_model = "glm-5.3-flash"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.06, output_usd_per_mtok = 0.29, cached_input_usd_per_mtok = 0.035, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+extra_body = { reasoning_effort = "low" }
+
+[routes."redrouter/glm-5.3/none"]
+provider_model = "glm-5.3"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.08, output_usd_per_mtok = 1.6, cached_input_usd_per_mtok = 0.08, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+extra_body = { reasoning_effort = "low" }
+
+[routes."redrouter/qwen3.8-27b/none"]
+provider_model = "qwen3.8-27b"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.04, output_usd_per_mtok = 0.35, cached_input_usd_per_mtok = 0.015, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/deepseek-v4-flash-0731/none"]
+provider_model = "deepseek-v4-flash-0731"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.06, output_usd_per_mtok = 0.12, cached_input_usd_per_mtok = 0.012, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/deepseek-v4-flash-0423/none"]
+provider_model = "deepseek-v4-flash-0423"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.18, output_usd_per_mtok = 0.35, cached_input_usd_per_mtok = 0.035, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/step-5-preview/none"]
+provider_model = "step-5-preview"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 1.26, output_usd_per_mtok = 3.4, cached_input_usd_per_mtok = 0.13, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/hy4-preview/none"]
+provider_model = "hy4-preview"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 1.05, output_usd_per_mtok = 3.15, cached_input_usd_per_mtok = 0.053, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/minimax-m3.1-flash/none"]
+provider_model = "minimax-m3.1-flash"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.19, output_usd_per_mtok = 0.76, cached_input_usd_per_mtok = 0.019, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/kimi-k3.1-pro/none"]
+provider_model = "kimi-k3.1-pro"
+enabled = true
+include_usage = true
+context_tokens = 1113088
+price = { input_usd_per_mtok = 2.6, output_usd_per_mtok = 13, cached_input_usd_per_mtok = 0.26, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+extra_body = { reasoning_effort = "low" }
+
+[routes."redrouter/deepseek-v4.1-flash-1017/uncensored"]
+provider_model = "deepseek-v4.1-flash-1017-red"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.65, output_usd_per_mtok = 2.25, cached_input_usd_per_mtok = 0.065, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/deepseek-v4.1-flash-1214/uncensored"]
+provider_model = "deepseek-v4.1-flash-1214-red"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.4, output_usd_per_mtok = 1.5, cached_input_usd_per_mtok = 0.04, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }
+
+[routes."redrouter/qwen4-35b-a3b/uncensored"]
+provider_model = "qwen4-35b-a3b-red"
+enabled = true
+include_usage = true
+context_tokens = 1048576
+price = { input_usd_per_mtok = 0.2, output_usd_per_mtok = 1, cached_input_usd_per_mtok = 0.02, source_url = "https://redrouter.org/pricing", checked_at = "2026-12-18" }

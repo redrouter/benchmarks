@@ -200,5 +200,12 @@
     "fetched_at": "2026-12-09T01:37:05.092478+00:00",
     "format": "png",
     "monogram": false
+  },
+  {
+    "id": "redrouter",
+    "source_url": "https://redrouter.org",
+    "format": "svg",
+    "monogram": false,
+    "license": "RedRouter brand mark"
   }
 ]

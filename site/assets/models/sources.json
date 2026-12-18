@@ -70,5 +70,17 @@
     "source_url": "https://openrouter.ai/images/icons/brands/nvidia.svg",
     "license": "Provider brand mark",
     "creator": "NVIDIA"
+  },
+  {
+    "id": "stepfun",
+    "creator": "StepFun",
+    "source_url": "https://github.com/lobehub/lobe-icons",
+    "license": "MIT"
+  },
+  {
+    "id": "redrouter",
+    "creator": "RedRouter",
+    "source_url": "https://redrouter.org",
+    "license": "RedRouter brand mark"
   }
 ]
