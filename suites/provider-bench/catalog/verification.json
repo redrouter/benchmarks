@@ -246,6 +246,15 @@
         "redrouter/qwen4-35b-a3b/uncensored"
       ],
       "result": "Unauthenticated public list confirms all 18 request IDs and per-model reasoning_effort support. Prices from the public pricing page. No inference."
+    },
+    {
+      "checked_at": "2026-12-18",
+      "url": "https://redrouter.org/v1/models",
+      "http_status": 200,
+      "routes": [
+        "redrouter/hy4-preview/none"
+      ],
+      "result": "HY4 Preview is absent after service retirement. Prior inference failures reported upstream HTTP 410 model_retired, and https://nano-gpt.com/api/v1/models no longer lists tencent/hy4-preview. Disable new measurements; retain historical results. No new inference probe."
     }
   ]
 }
