@@ -75,6 +75,8 @@ def load_records(root: Path, catalog: Catalog, now: datetime) -> list[dict]:
                     continue
                 try:
                     record = json.loads(line)
+                    if record["route_id"].split("/")[0] not in catalog.providers:
+                        continue
                     if record["methodology_version"] != METHODOLOGY_VERSION:
                         raise ValueError("Mixed methodology versions")
                     if record["route_id"] not in catalog.routes:

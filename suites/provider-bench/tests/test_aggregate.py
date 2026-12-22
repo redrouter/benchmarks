@@ -120,6 +120,17 @@ def test_raw_deduplication_conflicts_and_mixed_demo_rejected(catalog, record, tm
         load_records(tmp_path, catalog, DEMO_NOW)
 
 
+def test_records_of_removed_providers_are_ignored(catalog, record, tmp_path):
+    path = tmp_path / "a.jsonl"
+    retired = {**record, "route_id": "gone/model/none"}
+    path.write_text(json.dumps(record) + "\n" + json.dumps(retired) + "\n")
+    assert load_records(tmp_path, catalog, DEMO_NOW) == [record]
+    provider = record["route_id"].split("/")[0]
+    path.write_text(json.dumps({**record, "route_id": f"{provider}/unlisted/none"}) + "\n")
+    with pytest.raises(ValueError, match="Unknown route"):
+        load_records(tmp_path, catalog, DEMO_NOW)
+
+
 def test_history_uses_bucket_counts_and_trailing_window_percentiles(record):
     samples = []
     for run in range(3):
