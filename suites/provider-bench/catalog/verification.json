@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-18",
+  "checked_at": "2026-12-30",
   "method": "Unauthenticated public GETs and authenticated GET /v1/models; no inference calls.",
   "observations": [
     {
@@ -220,6 +220,12 @@
         "nanogpt-venice/glm-5.3-flash/uncensored"
       ],
       "result": "Public provider-selection metadata lists this supplier as available. Prices are the supplier-specific pin prices (per 1K multiplied by 1,000), including the gateway markup; not default or direct prices. Precision and context are supplier-declared. No inference or deployed weight verification."
+    },
+    {
+      "url": "https://api.plixt.ai/v1/models",
+      "http_status": 200,
+      "result": "IDs, context and modalities confirmed unauthenticated. GET /v1/pricing requires a key (401); prices taken from https://plixt.ai/pricing.",
+      "checked_at": "2026-12-30"
     }
   ]
 }
