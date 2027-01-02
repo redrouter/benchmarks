@@ -638,7 +638,7 @@ provider_model = "deepseek-v4.1-flash-abliterated"
 enabled = true
 include_usage = true
 context_tokens = 1048576
-price = { input_usd_per_mtok = 0.12, output_usd_per_mtok = 0.39, cached_input_usd_per_mtok = 0.03, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
+price = { input_usd_per_mtok = 0.3, output_usd_per_mtok = 1.2, cached_input_usd_per_mtok = 0.04, source_url = "https://plixt.ai/pricing", checked_at = "2027-01-02" }
 extra_body = { reasoning_effort = "low" }
 
 [routes."plixt/glm-5.3/uncensored"]
@@ -646,7 +646,7 @@ provider_model = "glm-5.3-abliterated"
 enabled = true
 include_usage = true
 context_tokens = 1048576
-price = { input_usd_per_mtok = 1.2, output_usd_per_mtok = 2.4, cached_input_usd_per_mtok = 0.18, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
+price = { input_usd_per_mtok = 2.4, output_usd_per_mtok = 4.8, cached_input_usd_per_mtok = 0.36, source_url = "https://plixt.ai/pricing", checked_at = "2027-01-02" }
 extra_body = { reasoning_effort = "low" }
 
 [routes."plixt/glm-5.3-flash/uncensored"]
@@ -654,7 +654,7 @@ provider_model = "glm-5.3-flash-abliterated"
 enabled = true
 include_usage = true
 context_tokens = 1048576
-price = { input_usd_per_mtok = 0.144, output_usd_per_mtok = 0.6, cached_input_usd_per_mtok = 0.03, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
+price = { input_usd_per_mtok = 0.28, output_usd_per_mtok = 1.2, cached_input_usd_per_mtok = 0.06, source_url = "https://plixt.ai/pricing", checked_at = "2027-01-02" }
 extra_body = { reasoning_effort = "low" }
 
 [routes."plixt/kimi-k3.1-pro/uncensored"]
@@ -662,7 +662,7 @@ provider_model = "kimi-k3.1-pro-abliterated"
 enabled = true
 include_usage = true
 context_tokens = 1048576
-price = { input_usd_per_mtok = 1.8, output_usd_per_mtok = 3.6, cached_input_usd_per_mtok = 0.18, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
+price = { input_usd_per_mtok = 3.0, output_usd_per_mtok = 11.0, cached_input_usd_per_mtok = 0.4, source_url = "https://plixt.ai/pricing", checked_at = "2027-01-02" }
 extra_body = { reasoning_effort = "low" }
 
 [routes."plixt/qwen4-35b-a3b/uncensored"]
@@ -670,5 +670,5 @@ provider_model = "qwen4-35b-abliterated"
 enabled = true
 include_usage = true
 context_tokens = 1048576
-price = { input_usd_per_mtok = 0.06, output_usd_per_mtok = 0.18, cached_input_usd_per_mtok = 0.008, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
+price = { input_usd_per_mtok = 0.12, output_usd_per_mtok = 0.36, cached_input_usd_per_mtok = 0.018, source_url = "https://plixt.ai/pricing", checked_at = "2027-01-02" }
 extra_body = { reasoning_effort = "low" }

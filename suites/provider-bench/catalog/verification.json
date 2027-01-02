@@ -224,8 +224,8 @@
     {
       "url": "https://api.plixt.ai/v1/models",
       "http_status": 200,
-      "result": "IDs, context and modalities confirmed unauthenticated. GET /v1/pricing requires a key (401); prices taken from https://plixt.ai/pricing.",
-      "checked_at": "2026-12-30"
+      "result": "IDs, names, context and modalities confirmed unauthenticated. GET /v1/pricing requires a key (401); pay-as-you-go list prices re-read from https://plixt.ai/pricing on 2027-01-02.",
+      "checked_at": "2027-01-02"
     }
   ]
 }
