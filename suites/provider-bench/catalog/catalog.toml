@@ -633,7 +633,7 @@ base_url = "https://api.plixt.ai/v1"
 api_key_env = "PLIXT_API_KEY"
 terms_url = "https://plixt.ai/terms"
 
-[routes."plixt/deepseek-v4.1-flash/abliterated"]
+[routes."plixt/deepseek-v4.1-flash/uncensored"]
 provider_model = "deepseek-v4.1-flash-abliterated"
 enabled = true
 include_usage = true
@@ -641,7 +641,7 @@ context_tokens = 1048576
 price = { input_usd_per_mtok = 0.12, output_usd_per_mtok = 0.39, cached_input_usd_per_mtok = 0.03, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
 extra_body = { reasoning_effort = "low" }
 
-[routes."plixt/glm-5.3/abliterated"]
+[routes."plixt/glm-5.3/uncensored"]
 provider_model = "glm-5.3-abliterated"
 enabled = true
 include_usage = true
@@ -649,7 +649,7 @@ context_tokens = 1048576
 price = { input_usd_per_mtok = 1.2, output_usd_per_mtok = 2.4, cached_input_usd_per_mtok = 0.18, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
 extra_body = { reasoning_effort = "low" }
 
-[routes."plixt/glm-5.3-flash/abliterated"]
+[routes."plixt/glm-5.3-flash/uncensored"]
 provider_model = "glm-5.3-flash-abliterated"
 enabled = true
 include_usage = true
@@ -657,7 +657,7 @@ context_tokens = 1048576
 price = { input_usd_per_mtok = 0.144, output_usd_per_mtok = 0.6, cached_input_usd_per_mtok = 0.03, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
 extra_body = { reasoning_effort = "low" }
 
-[routes."plixt/kimi-k3.1-pro/abliterated"]
+[routes."plixt/kimi-k3.1-pro/uncensored"]
 provider_model = "kimi-k3.1-pro-abliterated"
 enabled = true
 include_usage = true
@@ -665,7 +665,7 @@ context_tokens = 1048576
 price = { input_usd_per_mtok = 1.8, output_usd_per_mtok = 3.6, cached_input_usd_per_mtok = 0.18, source_url = "https://plixt.ai/pricing", checked_at = "2026-12-30" }
 extra_body = { reasoning_effort = "low" }
 
-[routes."plixt/qwen4-35b-a3b/abliterated"]
+[routes."plixt/qwen4-35b-a3b/uncensored"]
 provider_model = "qwen4-35b-abliterated"
 enabled = true
 include_usage = true
