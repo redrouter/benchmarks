@@ -207,5 +207,13 @@
     "format": "svg",
     "monogram": false,
     "license": "RedRouter brand mark"
+  },
+  {
+    "id": "plixt",
+    "source_url": "https://plixt.ai/static/icon-512.png",
+    "fetched_at": "2026-12-30T15:30:00+00:00",
+    "format": "svg",
+    "monogram": false,
+    "license": "Provider brand mark"
   }
 ]
